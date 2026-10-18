@@ -1,0 +1,226 @@
+[
+  {
+    "id": "SRC-SCAA-WATER",
+    "organization": "Specialty Coffee Association (SCA) / formerly SCAA",
+    "title": "Water Quality Standard (SCAA \"Water for Brewing Standards\" / SCA Water Quality Handbook)",
+    "url": "https://www.asc1inc.com/water-purification/coffee-espresso/",
+    "sourceType": "official_standard",
+    "publishedAt": null,
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-WATER-TDS",
+      "CLM-WATER-CA-HARDNESS",
+      "CLM-WATER-ALKALINITY",
+      "CLM-WATER-PH",
+      "CLM-WATER-CHLORINE",
+      "CLM-WATER-SODIUM"
+    ],
+    "notes": "Reproduces the SCAA published water-quality table (TDS target 150, range 75-250 mg/L; calcium hardness 68 / 17-85; alkalinity ~40; pH 6.5-7.5; sodium ~10; chlorine 0). Corroborated by the SCA Water Quality Handbook.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-SCA-GOLDEN-CUP",
+    "organization": "Specialty Coffee Association (SCA)",
+    "title": "SCAA Golden Cup Standard",
+    "url": "https://making-nice-coffee.com/PDF/resources/golden-cup-standard.pdf",
+    "sourceType": "official_standard",
+    "publishedAt": null,
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-GC-EXTRACTION",
+      "CLM-GC-STRENGTH",
+      "CLM-GC-RATIO"
+    ],
+    "notes": "Brew strength 11.5-13.5 g/L = 1.15-1.35%; extraction yield 18-22%; coffee-to-water ratio 55 g/L +/- 10%.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-SCA-STD-310",
+    "organization": "Specialty Coffee Association (SCA)",
+    "title": "SCA Standard 310-2021 (Filter Coffee Brewers) — brew ratio / strength / temperature",
+    "url": "https://www.iluminar.coffee/coffee-blog/introducing-the-art-of-espresso-extraction-a-guide-to-crafting-the-perfect-shot/",
+    "sourceType": "official_standard",
+    "publishedAt": "2021",
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-STD310-STRENGTH"
+    ],
+    "notes": "SCA 310-2021 sets 55 g coffee / 1.000 kg water, brew strength 1.15-1.55% TDS and slurry temperature 90-96 C. Scope: filter coffee brewers (excludes espresso). Reported via secondary reprint.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-SCA-CUPPING",
+    "organization": "Specialty Coffee Association (SCA)",
+    "title": "SCA Protocols & Best Practices — Arabica Cupping Form and Scoring Key",
+    "url": "https://www.scith.coffee/wp-content/uploads/2021/03/SCA-Protocols-_-Best-Practices.pdf",
+    "sourceType": "official_standard",
+    "publishedAt": null,
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-CUPPING-ATTRS",
+      "CLM-CUPPING-SPECIALTY"
+    ],
+    "notes": "Attributes rated 6.00-9.75 (theoretical 0-10); Final Score key: 80-84.99 = Very Good = Specialty; <80 = not specialty.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-SCA-CVA",
+    "organization": "Specialty Coffee Association (SCA)",
+    "title": "SCA adopts Coffee Value Assessment (CVA) cupping standards (SCA-102/103/104-2024)",
+    "url": "https://sca.coffee/sca-news/sca-new-cva-cupping-standards-7ga28",
+    "sourceType": "official_standard",
+    "publishedAt": "2024-11-04",
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-CUPPING-ATTRS"
+    ],
+    "notes": "CVA standards supersede the 2004 Cupping Protocol and Form. The site still teaches the legacy 2004-style 0-10 scoring; noted for future update.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-SCA-ESPRESSO-DEF",
+    "organization": "Specialty Coffee Association (SCA) — 25 Magazine Issue 3 (2017) reprint",
+    "title": "SCA definition of espresso (dose / temperature / pressure / time)",
+    "url": "https://www.iluminar.coffee/coffee-blog/introducing-the-art-of-espresso-extraction-a-guide-to-crafting-the-perfect-shot/",
+    "sourceType": "technical_document",
+    "publishedAt": "2017",
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-ESP-PRESSURE",
+      "CLM-ESP-TEMP",
+      "CLM-ESP-TIME",
+      "CLM-ESP-DOSE"
+    ],
+    "notes": "Legacy SCAA/SCA definition: 25-35 ml from 7-9 g (14-18 g double), water 90.5-96.1 C, 9-10 atm, 20-30 s. Secondary reprint; primary is SCA 25 Magazine (2017).",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-ILLY-ESPRESSO",
+    "organization": "illycaffe s.p.a.",
+    "title": "Espresso Preparation Guide (parameters)",
+    "url": "https://www.illy.com/content/dam/channels/website/professional/usa/professional-standtogether/Espresso-Preparation-Guide-Beans_5-2020.pdf",
+    "sourceType": "technical_document",
+    "publishedAt": "2020",
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-ESP-PRESSURE",
+      "CLM-ESP-TIME",
+      "CLM-ESP-DOSE"
+    ],
+    "notes": "Dose 7 g +/-0.5, pressure 9 bar +/-0.5, extraction 25-30 s, temperature ~190-197 F. Industry technical guide.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-EXPERTCAFE-ESPRESSO",
+    "organization": "Expert Cafe (technical guide)",
+    "title": "Home Espresso Guide — core espresso parameters",
+    "url": "https://www.expertcafe.be/en/guides/home-espresso-guide/",
+    "sourceType": "educational_reference",
+    "publishedAt": null,
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-ESP-RATIO",
+      "CLM-ESP-TEMP"
+    ],
+    "notes": "Modern specialty practice: 18 g in / 36 g out (1:2), 92-96 C, 25-35 s, 9 bar at the puck. Educational reference (not an official SCA standard).",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-ROEST-FIRSTCRACK",
+    "organization": "ROEST (roasting technology)",
+    "title": "Data Collection for Coffee Roasters — First Crack temperature",
+    "url": "https://www.roestcoffee.com/blog/collecting-data",
+    "sourceType": "educational_reference",
+    "publishedAt": "2022-07-04",
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-ROAST-FIRSTCRACK"
+    ],
+    "notes": "First Crack typically about 196 C (385 F). Corroborated by Expert Cafe (196-205 C).",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-EXPERTCAFE-FIRSTCRACK",
+    "organization": "Expert Cafe (technical guide)",
+    "title": "What is the first crack in roasting?",
+    "url": "https://www.expertcafe.be/en/faq/s5/first-crack-roasting/",
+    "sourceType": "educational_reference",
+    "publishedAt": null,
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-ROAST-FIRSTCRACK",
+      "CLM-ROAST-DEVELOPMENT"
+    ],
+    "notes": "First crack around 196-205 C bean temperature; DTR ~20% as a common development target.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-SONGER-ROAST",
+    "organization": "Songer & Associates / Tasting Coffee (technical paper)",
+    "title": "A Thermodynamic Approach to Roasting Parameters and Stages of Roast",
+    "url": "https://tastingcoffee.com/papers-full/a-thermodynamic-approach-to-roasting-parameters-and-stages-of-roast/",
+    "sourceType": "technical_document",
+    "publishedAt": null,
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-ROAST-DRYING",
+      "CLM-ROAST-SECONDCRACK"
+    ],
+    "notes": "Browning reactions begin ~160 C; second crack typically begins ~230 C; sugar caramelization complete ~230-240 C.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-FEBVAY-ROAST",
+    "organization": "Febvay & This (2021), CRC press chapter \"Roasting\"",
+    "title": "Roasting (temperature range and stages)",
+    "url": "https://doi.org/10.1201/9780429168703-72",
+    "sourceType": "scientific_paper",
+    "publishedAt": "2021-04-21",
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-ROAST-RANGE"
+    ],
+    "notes": "Coffee roasting at 160-250 C for 8-20 min; stages: drying, yellowing, first crack, development, second crack.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-FDA-CAFFEINE",
+    "organization": "U.S. Food and Drug Administration (FDA)",
+    "title": "Spilling the Beans: How Much Caffeine is Too Much?",
+    "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+    "sourceType": "official_standard",
+    "publishedAt": "2024-08-28",
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-CAFE-DAILY"
+    ],
+    "notes": "400 mg/day of caffeine is not generally associated with negative effects in most adults.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-MAYO-CAFFEINE",
+    "organization": "Mayo Clinic",
+    "title": "Caffeine content for coffee, tea, soda and more",
+    "url": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372",
+    "sourceType": "educational_reference",
+    "publishedAt": "2025-02-06",
+    "accessedAt": "2026-10-17",
+    "supports": [
+      "CLM-CAFE-ESPRESSO30"
+    ],
+    "notes": "Espresso 1 oz (30 ml) ~ 63 mg caffeine.",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "SRC-TANDF-ARABICA-CAFFEINE",
+    "organization": "Journal of Environmental Science and Health, Part B (2022)",
+    "title": "Variability of caffeine content in green and roasted Coffea arabica",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/03601234.2022.2159739",
+    "sourceType": "scientific_paper",
+    "publishedAt": "2022-12-02",
+    "accessedAt": "2026-10-17",
+    "supports": [],
+    "notes": "Confirms Arabica caffeine varies by origin and that Robusta contains more caffeine than Arabica. Does not by itself pin the site's exact 1.2-1.5% / 2.2-2.7% green-bean ranges.",
+    "verificationStatus": "verified"
+  }
+]

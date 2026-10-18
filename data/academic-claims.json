@@ -1,0 +1,442 @@
+[
+  {
+    "id": "CLM-WATER-TDS",
+    "topic": "Brewing water",
+    "claim": "Brewing water TDS target is 150 mg/L with an acceptable range of 75-250 mg/L (SCA water standard).",
+    "claimType": "industry_standard",
+    "value": "target 150; range 75-250",
+    "unit": "mg/L (ppm)",
+    "conditions": "SCAA/SCA water-quality standard for coffee brewing",
+    "sourceIds": [
+      "SRC-SCAA-WATER"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-WATER-CA-HARDNESS",
+    "topic": "Brewing water",
+    "claim": "Calcium hardness target is 68 mg/L with an acceptable range of 17-85 mg/L.",
+    "claimType": "industry_standard",
+    "value": "target 68; range 17-85",
+    "unit": "mg/L",
+    "conditions": "SCAA/SCA water-quality standard",
+    "sourceIds": [
+      "SRC-SCAA-WATER"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-WATER-ALKALINITY",
+    "topic": "Brewing water",
+    "claim": "Total alkalinity should be at or near 40 mg/L.",
+    "claimType": "industry_standard",
+    "value": "~40",
+    "unit": "mg/L",
+    "conditions": "SCAA/SCA water-quality standard",
+    "sourceIds": [
+      "SRC-SCAA-WATER"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-WATER-PH",
+    "topic": "Brewing water",
+    "claim": "Brewing water pH target is 7.0 with an acceptable range of 6.5-7.5.",
+    "claimType": "industry_standard",
+    "value": "target 7.0; range 6.5-7.5",
+    "unit": "pH",
+    "conditions": "SCAA/SCA water-quality standard",
+    "sourceIds": [
+      "SRC-SCAA-WATER"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-WATER-CHLORINE",
+    "topic": "Brewing water",
+    "claim": "Total chlorine should be 0 mg/L.",
+    "claimType": "industry_standard",
+    "value": "0",
+    "unit": "mg/L",
+    "conditions": "SCAA/SCA water-quality standard",
+    "sourceIds": [
+      "SRC-SCAA-WATER"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-WATER-SODIUM",
+    "topic": "Brewing water",
+    "claim": "Sodium should be at or near 10 mg/L.",
+    "claimType": "industry_standard",
+    "value": "~10",
+    "unit": "mg/L",
+    "conditions": "SCAA/SCA water-quality standard",
+    "sourceIds": [
+      "SRC-SCAA-WATER"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-GC-EXTRACTION",
+    "topic": "Extraction",
+    "claim": "The SCA Golden Cup extraction yield is 18-22%.",
+    "claimType": "industry_standard",
+    "value": "18-22",
+    "unit": "%",
+    "conditions": "Brewed (filter) coffee",
+    "sourceIds": [
+      "SRC-SCA-GOLDEN-CUP"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-GC-STRENGTH",
+    "topic": "Brew strength",
+    "claim": "The SCA Golden Cup brew strength is 11.5-13.5 g/L, i.e. 1.15-1.35% TDS.",
+    "claimType": "industry_standard",
+    "value": "1.15-1.35",
+    "unit": "% (TDS of brewed coffee)",
+    "conditions": "Brewed (filter) coffee",
+    "sourceIds": [
+      "SRC-SCA-GOLDEN-CUP"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-GC-RATIO",
+    "topic": "Brew ratio",
+    "claim": "The SCA Golden Cup coffee-to-water ratio is 55 g/L +/- 10%.",
+    "claimType": "industry_standard",
+    "value": "55 +/- 10%",
+    "unit": "g/L",
+    "conditions": "Brewed (filter) coffee",
+    "sourceIds": [
+      "SRC-SCA-GOLDEN-CUP"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-STD310-STRENGTH",
+    "topic": "Brew strength",
+    "claim": "SCA Standard 310-2021 targets a brew strength of 1.15-1.55% TDS for filter brewers.",
+    "claimType": "industry_standard",
+    "value": "1.15-1.55",
+    "unit": "%",
+    "conditions": "Filter coffee brewers (SCA 310-2021)",
+    "sourceIds": [
+      "SRC-SCA-STD-310"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": "Broader than the Golden Cup 1.15-1.35%; explains why lessons use a wider practical range."
+  },
+  {
+    "id": "CLM-ESP-PRESSURE",
+    "topic": "Espresso",
+    "claim": "Espresso is brewed at about 9 bar of pressure.",
+    "claimType": "industry_standard",
+    "value": "9",
+    "unit": "bar",
+    "conditions": "Standard commercial espresso extraction",
+    "sourceIds": [
+      "SRC-SCA-ESPRESSO-DEF",
+      "SRC-ILLY-ESPRESSO"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ESP-TEMP",
+    "topic": "Espresso",
+    "claim": "Espresso brew water is 90.5-96 C (practice commonly 92-96 C).",
+    "claimType": "industry_standard",
+    "value": "90.5-96",
+    "unit": "C",
+    "conditions": "At point of contact",
+    "sourceIds": [
+      "SRC-SCA-ESPRESSO-DEF",
+      "SRC-EXPERTCAFE-ESPRESSO"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ESP-TIME",
+    "topic": "Espresso",
+    "claim": "A standard espresso shot runs 25-30 seconds (legacy window 20-30 s).",
+    "claimType": "industry_standard",
+    "value": "25-30",
+    "unit": "seconds",
+    "conditions": "From pump activation to cutoff",
+    "sourceIds": [
+      "SRC-SCA-ESPRESSO-DEF",
+      "SRC-ILLY-ESPRESSO"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ESP-RATIO",
+    "topic": "Espresso",
+    "claim": "The modern espresso brew ratio is about 1:2 (e.g. 18 g in / 36 g out).",
+    "claimType": "practical_recommendation",
+    "value": "1:2",
+    "unit": "ratio",
+    "conditions": "Modern specialty practice",
+    "sourceIds": [
+      "SRC-EXPERTCAFE-ESPRESSO"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ESP-DOSE",
+    "topic": "Espresso",
+    "claim": "A single espresso dose is about 7-9 g (double 14-18 g legacy / 18-20 g modern).",
+    "claimType": "industry_standard",
+    "value": "7-9 (single)",
+    "unit": "g",
+    "conditions": "Espresso dose",
+    "sourceIds": [
+      "SRC-SCA-ESPRESSO-DEF",
+      "SRC-ILLY-ESPRESSO"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ESP-GRIND",
+    "topic": "Espresso",
+    "claim": "Espresso grind size is commonly around 200-350 microns.",
+    "claimType": "practical_recommendation",
+    "value": "200-350",
+    "unit": "microns",
+    "conditions": "Espresso (depends on grinder/basket)",
+    "sourceIds": [],
+    "verificationStatus": "needs_review",
+    "reviewNotes": "Widely taught practical range; no single standardized SCA numerical value located. Kept as taught; flagged for review."
+  },
+  {
+    "id": "CLM-CAFE-DAILY",
+    "topic": "Caffeine",
+    "claim": "Up to 400 mg of caffeine per day is not generally associated with negative effects in most adults.",
+    "claimType": "scientific_fact",
+    "value": "400",
+    "unit": "mg/day",
+    "conditions": "Healthy adults (EFSA/FDA)",
+    "sourceIds": [
+      "SRC-FDA-CAFFEINE"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-CAFE-ESPRESSO30",
+    "topic": "Caffeine",
+    "claim": "A 30 ml espresso contains about 63 mg of caffeine.",
+    "claimType": "scientific_fact",
+    "value": "~63",
+    "unit": "mg",
+    "conditions": "30 ml single espresso",
+    "sourceIds": [
+      "SRC-MAYO-CAFFEINE"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-CAFE-ARABICA",
+    "topic": "Caffeine",
+    "claim": "Arabica green coffee contains about 1.2-1.5% caffeine.",
+    "claimType": "scientific_fact",
+    "value": "1.2-1.5",
+    "unit": "% (green bean)",
+    "conditions": "Green bean, varies by origin",
+    "sourceIds": [
+      "SRC-TANDF-ARABICA-CAFFEINE"
+    ],
+    "verificationStatus": "needs_review",
+    "reviewNotes": "Arabica caffeine genuinely varies; the exact 1.2-1.5% band is commonly cited but was not pinned to a single verifiable document in this audit."
+  },
+  {
+    "id": "CLM-CAFE-ROBUSTA",
+    "topic": "Caffeine",
+    "claim": "Robusta green coffee contains about 2.2-2.7% caffeine.",
+    "claimType": "scientific_fact",
+    "value": "2.2-2.7",
+    "unit": "% (green bean)",
+    "conditions": "Green bean",
+    "sourceIds": [],
+    "verificationStatus": "needs_review",
+    "reviewNotes": "Commonly cited; robusta is higher than arabica (verified), but the exact 2.2-2.7% band was not pinned to a single verifiable document in this audit."
+  },
+  {
+    "id": "CLM-ROAST-FIRSTCRACK",
+    "topic": "Roasting",
+    "claim": "First crack occurs around 196-205 C bean temperature.",
+    "claimType": "scientific_fact",
+    "value": "196-205",
+    "unit": "C",
+    "conditions": "Bean temperature",
+    "sourceIds": [
+      "SRC-ROEST-FIRSTCRACK",
+      "SRC-EXPERTCAFE-FIRSTCRACK"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ROAST-DRYING",
+    "topic": "Roasting",
+    "claim": "The drying stage ends around 160 C bean temperature, where browning begins.",
+    "claimType": "scientific_fact",
+    "value": "~160",
+    "unit": "C",
+    "conditions": "Bean temperature",
+    "sourceIds": [
+      "SRC-SONGER-ROAST"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ROAST-RANGE",
+    "topic": "Roasting",
+    "claim": "Coffee is roasted in a range of about 160-250 C for roughly 8-20 minutes.",
+    "claimType": "scientific_fact",
+    "value": "160-250",
+    "unit": "C",
+    "conditions": "Across roast profiles",
+    "sourceIds": [
+      "SRC-FEBVAY-ROAST"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ROAST-SECONDCRACK",
+    "topic": "Roasting",
+    "claim": "Second crack typically begins around 230 C.",
+    "claimType": "scientific_fact",
+    "value": "~230",
+    "unit": "C",
+    "conditions": "Bean temperature",
+    "sourceIds": [
+      "SRC-SONGER-ROAST"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-ROAST-DEVELOPMENT",
+    "topic": "Roasting",
+    "claim": "A common development time ratio (DTR) target is about 20% of total roast time.",
+    "claimType": "practical_recommendation",
+    "value": "~20",
+    "unit": "%",
+    "conditions": "Time after first crack / total time",
+    "sourceIds": [
+      "SRC-EXPERTCAFE-FIRSTCRACK"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": "Practical target, not a fixed standard."
+  },
+  {
+    "id": "CLM-CUPPING-ATTRS",
+    "topic": "Sensory",
+    "claim": "SCA cupping rates fragrance/aroma, flavor, aftertaste, acidity, body, balance, uniformity, clean cup, sweetness, overall, minus defects.",
+    "claimType": "industry_standard",
+    "value": "",
+    "unit": "",
+    "conditions": "SCA 2004 cupping protocol (superseded by CVA 2024)",
+    "sourceIds": [
+      "SRC-SCA-CUPPING",
+      "SRC-SCA-CVA"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": "The 2024 CVA supersedes the 2004 protocol; the site still teaches the legacy form."
+  },
+  {
+    "id": "CLM-CUPPING-SPECIALTY",
+    "topic": "Sensory",
+    "claim": "A cupping Final Score of 80 or above qualifies coffee as Specialty Grade.",
+    "claimType": "industry_standard",
+    "value": ">=80",
+    "unit": "points (100 scale)",
+    "conditions": "SCA scoring key",
+    "sourceIds": [
+      "SRC-SCA-CUPPING"
+    ],
+    "verificationStatus": "verified",
+    "reviewNotes": ""
+  },
+  {
+    "id": "CLM-CUPPING-TIME",
+    "topic": "Sensory",
+    "claim": "Cuppers typically wait 8-15 minutes after adding water before tasting/evaluating.",
+    "claimType": "practical_recommendation",
+    "value": "8-15",
+    "unit": "minutes",
+    "conditions": "SCA cupping procedure",
+    "sourceIds": [],
+    "verificationStatus": "needs_review",
+    "reviewNotes": "The SCA protocol breaks the crust at ~4 min and evaluates thereafter; the 8-15 min figure is a teaching simplification. Flagged for review."
+  },
+  {
+    "id": "CLM-MILK-TEMP",
+    "topic": "Milk",
+    "claim": "Steamed milk is best at about 55-65 C (proteins degrade and sweetness drops above ~70 C).",
+    "claimType": "practical_recommendation",
+    "value": "55-65",
+    "unit": "C",
+    "conditions": "Steaming milk for espresso drinks",
+    "sourceIds": [],
+    "verificationStatus": "needs_review",
+    "reviewNotes": "Widely taught industry practice; no single SCA numerical standard located. Kept as taught."
+  },
+  {
+    "id": "CLM-CAPP-RATIO",
+    "topic": "Drinks",
+    "claim": "A traditional cappuccino uses roughly equal parts espresso : steamed milk : foam (1:1:1).",
+    "claimType": "practical_recommendation",
+    "value": "1:1:1",
+    "unit": "ratio",
+    "conditions": "Traditional Italian cappuccino",
+    "sourceIds": [],
+    "verificationStatus": "needs_review",
+    "reviewNotes": "Traditional convention varies (1:1:1 vs 1:2:1 traditions). Kept as taught."
+  },
+  {
+    "id": "CLM-FIRST-COFFEEHOUSE",
+    "topic": "History",
+    "claim": "The first coffeehouses appeared in Mecca / the Arabian Peninsula in the early 16th century.",
+    "claimType": "educational_explanation",
+    "value": "",
+    "unit": "",
+    "conditions": "Contested by historians",
+    "sourceIds": [],
+    "verificationStatus": "needs_review",
+    "reviewNotes": "Widely repeated but contested (Mecca, Cairo, Damascus and Constantinople 1554 are all cited). Kept as taught; flagged for review."
+  },
+  {
+    "id": "CLM-SPECIES-SHARE",
+    "topic": "Botany",
+    "claim": "Arabica (~60-70%) and Robusta (~30-40%) dominate world coffee production.",
+    "claimType": "scientific_fact",
+    "value": "Arabica 60-70 / Robusta 30-40",
+    "unit": "% of production",
+    "conditions": "Global production",
+    "sourceIds": [],
+    "verificationStatus": "needs_review",
+    "reviewNotes": "Broadly accepted market share; year-specific exact figures not verified against ICO data in this audit."
+  }
+]

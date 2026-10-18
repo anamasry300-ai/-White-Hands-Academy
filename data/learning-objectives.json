@@ -1,0 +1,731 @@
+[
+  {
+    "id": "LO-A1-0",
+    "lessonId": "A1-0",
+    "objective": {
+      "ar": "يميّز الطالب بين القهوة المختصة والقهوة التجارية ويسرد قصة اكتشاف القهوة.",
+      "en": "Distinguish specialty from commercial coffee and retell the discovery story of coffee."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "EX-A-9"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A1-1",
+    "lessonId": "A1-1",
+    "objective": {
+      "ar": "يحدد الطالب النوعين المسيطرين على الإنتاج (أرابيكا/روبوستا) ونسبهما التقريبية.",
+      "en": "Identify the two dominant coffee species (Arabica/Robusta) and their approximate shares."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "QZ-A1-1",
+      "EX-A-0",
+      "EX-A-6"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A1-2",
+    "lessonId": "A1-2",
+    "objective": {
+      "ar": "يتتبع الطالب انتشار القهوة من إثيوبيا/اليمن إلى العالم.",
+      "en": "Trace the spread of coffee from Ethiopia/Yemen across the world."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Remember",
+    "assessmentQuestionIds": [
+      "QZ-A1-2",
+      "EX-A-1"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A1-3",
+    "lessonId": "A1-3",
+    "objective": {
+      "ar": "يسمّي الطالب طبقات ثمرة القهوة ويحدد الطبقة التي تصبح chaff.",
+      "en": "Name the layers of the coffee cherry and identify the layer that becomes chaff."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Remember",
+    "assessmentQuestionIds": [
+      "EX-A-7"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A1-4",
+    "lessonId": "A1-4",
+    "objective": {
+      "ar": "يشرح الطالب دور القهوة في السياقات الثقافية والدينية.",
+      "en": "Explain coffee's role in cultural and religious contexts."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A2-0",
+    "lessonId": "A2-0",
+    "objective": {
+      "ar": "يشرح الطالب عملية الاستخلاص والمتغيرات المؤثرة، ويذكر أن نطاق SCA الأمثل 18-22%.",
+      "en": "Explain the extraction process and its variables, and state the SCA optimal range of 18-22%."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "QZ-A2-0",
+      "EX-A-2"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A2-1",
+    "lessonId": "A2-1",
+    "objective": {
+      "ar": "يختار الطالب أدوات التحضير المناسبة لطريقة تحضير معينة.",
+      "en": "Select appropriate brewing equipment for a given brew method."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [
+      "QZ-A2-1",
+      "EX-A-8"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A2-2",
+    "lessonId": "A2-2",
+    "objective": {
+      "ar": "يطبّق الطالب نسبة القهوة للماء الصحيحة حسب طريقة التحضير.",
+      "en": "Apply the correct coffee-to-water ratio for a given brew method."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [
+      "EX-B-8"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A2-3",
+    "lessonId": "A2-3",
+    "objective": {
+      "ar": "يصف الطالب خطوات تحضير V60 بما فيها زمن الـ bloom ودرجة الحرارة.",
+      "en": "Describe V60 brewing steps including bloom time and water temperature."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [
+      "QZ-A2-3",
+      "EX-A-3",
+      "EX-B-7"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A2-4",
+    "lessonId": "A2-4",
+    "objective": {
+      "ar": "يقارن الطالب بين طرق القهوة الباردة (Cold Brew / Iced).",
+      "en": "Compare cold coffee methods (cold brew vs iced)."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A3-0",
+    "lessonId": "A3-0",
+    "objective": {
+      "ar": "يصف الطالب معايير الإسبريسو (9 بار، 92-96°م، 25-30 ثانية، 1:2).",
+      "en": "Describe espresso parameters (9 bar, 92-96 C, 25-30 s, 1:2 ratio)."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A3-1",
+    "lessonId": "A3-1",
+    "objective": {
+      "ar": "يبخّر الطالب الحليب إلى القوام ودرجة الحرارة الصحيحة (55-65°م).",
+      "en": "Steam milk to the correct texture and temperature (55-65 C)."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [
+      "QZ-A3-1",
+      "EX-A-4"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A3-2",
+    "lessonId": "A3-2",
+    "objective": {
+      "ar": "يطبّق الطالب نسبة الكابتشينو التقليدية 1:1:1.",
+      "en": "Apply the traditional cappuccino ratio of 1:1:1."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [
+      "QZ-A3-2",
+      "EX-A-5"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A3-3",
+    "lessonId": "A3-3",
+    "objective": {
+      "ar": "يفرّق الطالب بين الماكياتو والأفوجاتو والفلات وايت.",
+      "en": "Differentiate macchiato, affogato and flat white."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A3-4",
+    "lessonId": "A3-4",
+    "objective": {
+      "ar": "ينفّذ الطالب صبّات لاتيه أرت أساسية.",
+      "en": "Perform basic latte-art pours."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-A3-5",
+    "lessonId": "A3-5",
+    "objective": {
+      "ar": "يصف الطالب خطوات تنظيف وصيانة آلة الإسبريسو.",
+      "en": "Describe espresso machine cleaning and maintenance steps."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-0",
+    "lessonId": "B1-0",
+    "objective": {
+      "ar": "يشرح الطالب مراحل التحميص ويحدد أن الكراك الأول ~196°م.",
+      "en": "Explain the roast stages and identify first crack at ~196 C."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "EX-C-7"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-1",
+    "lessonId": "B1-1",
+    "objective": {
+      "ar": "يفسّر الطالب منحنى التحميص وRoR.",
+      "en": "Interpret a roast curve and RoR."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [
+      "QZ-B1-1",
+      "EX-B-0"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-2",
+    "lessonId": "B1-2",
+    "objective": {
+      "ar": "يربط الطالب درجة التحميص بدرجة الطحن والاستخلاص.",
+      "en": "Relate roast level to grind and extraction."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [
+      "QZ-B1-2",
+      "EX-B-1"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-3",
+    "lessonId": "B1-3",
+    "objective": {
+      "ar": "يواءم الطالب منحنى التحميص مع كثافة البن والمنشأ.",
+      "en": "Match a roast curve to bean density and origin."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-4",
+    "lessonId": "B1-4",
+    "objective": {
+      "ar": "يقارن الطالب بين معدات التحميص.",
+      "en": "Compare roasting equipment."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-5",
+    "lessonId": "B1-5",
+    "objective": {
+      "ar": "يوازن الطالب بين التحميص الحرفي والتجاري.",
+      "en": "Weigh artisan vs commercial roasting."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Evaluate",
+    "assessmentQuestionIds": [
+      "EX-C-9"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-6",
+    "lessonId": "B1-6",
+    "objective": {
+      "ar": "يتعرّف الطالب على أصول إفريقيا وصفاتها.",
+      "en": "Identify African origins and their flavor traits."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Remember",
+    "assessmentQuestionIds": [
+      "QZ-B1-6"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-7",
+    "lessonId": "B1-7",
+    "objective": {
+      "ar": "يتعرّف الطالب على أصول أمريكا اللاتينية وصفاتها.",
+      "en": "Identify Latin American origins and their traits."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Remember",
+    "assessmentQuestionIds": [
+      "QZ-B1-7"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B1-8",
+    "lessonId": "B1-8",
+    "objective": {
+      "ar": "يتعرّف الطالب على أصول آسيا وطريقة Giling Basah.",
+      "en": "Identify Asian origins and the Giling Basah method."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Remember",
+    "assessmentQuestionIds": [
+      "QZ-B1-8"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B2-0",
+    "lessonId": "B2-0",
+    "objective": {
+      "ar": "يميّز الطالب بين TDS ماء التحضير (ppm) وقوة استخلاص القهوة (%)، ويكون TDS الماء حسب SCA: 150 هدفًا و75-250 مدى مقبول.",
+      "en": "Distinguish brewing-water TDS (ppm) from brew strength (%), and state the SCA water TDS: 150 target, 75-250 acceptable."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "QZ-B2-0",
+      "EX-B-2"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B2-1",
+    "lessonId": "B2-1",
+    "objective": {
+      "ar": "يقيس الطالب TDS بالانكسار ويحسب نسبة الاستخلاص.",
+      "en": "Measure TDS with a refractometer and compute extraction yield."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [
+      "QZ-B2-1",
+      "EX-B-3"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B2-2",
+    "lessonId": "B2-2",
+    "objective": {
+      "ar": "يختار الطالب نظام معالجة الماء المناسب (كربون + تبادل أيوني).",
+      "en": "Select a suitable water treatment (carbon + ion exchange)."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [
+      "QZ-B2-2",
+      "EX-B-5"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B2-3",
+    "lessonId": "B2-3",
+    "objective": {
+      "ar": "يحضّر الطالب وصفة ماء من الماء المقطر + الأملاح.",
+      "en": "Prepare a water recipe from distilled water plus minerals."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B2-4",
+    "lessonId": "B2-4",
+    "objective": {
+      "ar": "يشرح الطالب أثر العسر والقلوية على الاستخلاص.",
+      "en": "Explain the impact of hardness and alkalinity on extraction."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B2-5",
+    "lessonId": "B2-5",
+    "objective": {
+      "ar": "يواءم الطالب الملف المائي مع طريقة التحضير.",
+      "en": "Match a water profile to the brew method."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B3-0",
+    "lessonId": "B3-0",
+    "objective": {
+      "ar": "يشرح الطالب توزيع حجم الجزيئات وأثر الطاحونة.",
+      "en": "Explain particle-size distribution and grinder effects."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "QZ-B3-0",
+      "EX-B-4",
+      "EX-B-6"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B3-1",
+    "lessonId": "B3-1",
+    "objective": {
+      "ar": "يطبّق الطالب معادلة الاستخلاص لضبط الفنجان.",
+      "en": "Apply the extraction formula to dial in a cup."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B3-2",
+    "lessonId": "B3-2",
+    "objective": {
+      "ar": "يستخدم الطالب سجل تحضير لتشخيص جودة الفنجان.",
+      "en": "Use a brew log to diagnose cup quality."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B3-3",
+    "lessonId": "B3-3",
+    "objective": {
+      "ar": "يصف الطالب معايير ونسب التحضير بالكميات الكبيرة.",
+      "en": "Describe batch-brew parameters and ratios."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B3-4",
+    "lessonId": "B3-4",
+    "objective": {
+      "ar": "يقارن الطالب بين الأقراص المسطّحة والمخروطية.",
+      "en": "Compare flat vs conical burrs."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-B3-5",
+    "lessonId": "B3-5",
+    "objective": {
+      "ar": "ينفّذ الطالب تسلسل ضبط منهجي (Dialing In).",
+      "en": "Execute a systematic dial-in sequence."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C1-0",
+    "lessonId": "C1-0",
+    "objective": {
+      "ar": "ينفّذ الطالب خطوات الكابينج وفق البروتوكول.",
+      "en": "Perform the cupping protocol steps."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [
+      "QZ-C1-0",
+      "EX-C-0"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C1-1",
+    "lessonId": "C1-1",
+    "objective": {
+      "ar": "يستخدم الطالب عجلة النكهات لوصف القهوة.",
+      "en": "Use the flavor wheel to describe coffee."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C1-2",
+    "lessonId": "C1-2",
+    "objective": {
+      "ar": "يصف الطالب صفات التقييم وحد النجمة الخاصة (≥80).",
+      "en": "Describe SCA scoring attributes and the specialty threshold (>=80)."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "QZ-C1-2",
+      "EX-C-1",
+      "EX-B-9"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C1-3",
+    "lessonId": "C1-3",
+    "objective": {
+      "ar": "يحدد الطالب عيوب القهوة.",
+      "en": "Identify coffee defects."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C1-4",
+    "lessonId": "C1-4",
+    "objective": {
+      "ar": "يجري الطالب تحليلًا حسيًا منظمًا.",
+      "en": "Conduct a structured sensory analysis."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [
+      "EX-C-8"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C1-5",
+    "lessonId": "C1-5",
+    "objective": {
+      "ar": "يوصي الطالب بحلول للعيوب.",
+      "en": "Recommend solutions for defects."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Evaluate",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C2-0",
+    "lessonId": "C2-0",
+    "objective": {
+      "ar": "يشرح الطالب المعالجة الطبيعية وأثرها على النكهة.",
+      "en": "Explain natural processing and its flavor impact."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "QZ-C2-0",
+      "EX-C-2"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C2-1",
+    "lessonId": "C2-1",
+    "objective": {
+      "ar": "يشرح الطالب المعالجة المغسولة وأثرها على النكهة.",
+      "en": "Explain washed processing and its flavor impact."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "QZ-C2-1",
+      "EX-C-3"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C2-2",
+    "lessonId": "C2-2",
+    "objective": {
+      "ar": "يفرّق الطالب بين أنواع المعالجة بالعسل.",
+      "en": "Distinguish honey-processing types."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [
+      "QZ-C2-2",
+      "EX-C-4"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C2-3",
+    "lessonId": "C2-3",
+    "objective": {
+      "ar": "يصف الطالب تخزين البن الأخضر والمحمّص ونضارته.",
+      "en": "Describe green/roasted coffee storage and freshness."
+    },
+    "skillType": "conceptual",
+    "bloomLevel": "Understand",
+    "assessmentQuestionIds": [
+      "EX-C-6"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C2-4",
+    "lessonId": "C2-4",
+    "objective": {
+      "ar": "يقيّم الطالب طرق المعالجة التجريبية.",
+      "en": "Evaluate experimental processing methods."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Evaluate",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C2-5",
+    "lessonId": "C2-5",
+    "objective": {
+      "ar": "يربط الطالب بين المعالجة ونتائج النكهة.",
+      "en": "Connect processing to flavor outcomes."
+    },
+    "skillType": "analytical",
+    "bloomLevel": "Analyze",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C3-0",
+    "lessonId": "C3-0",
+    "objective": {
+      "ar": "يضع الطالب مخططًا لتخطيط المقهى.",
+      "en": "Draft a cafe layout/plan."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Create",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C3-1",
+    "lessonId": "C3-1",
+    "objective": {
+      "ar": "يحسب الطالب التكاليف وهوامش الربح.",
+      "en": "Calculate costs and profit margins."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C3-2",
+    "lessonId": "C3-2",
+    "objective": {
+      "ar": "يطبّق الطالب معايير خدمة العملاء.",
+      "en": "Apply customer-service standards."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Apply",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C3-3",
+    "lessonId": "C3-3",
+    "objective": {
+      "ar": "يخطط الطالب جلسات تدريب/كابينج للفريق.",
+      "en": "Plan team training/cupping sessions."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Create",
+    "assessmentQuestionIds": [
+      "QZ-C3-3",
+      "EX-C-5"
+    ],
+    "verificationStatus": "needs_review"
+  },
+  {
+    "id": "LO-C3-4",
+    "lessonId": "C3-4",
+    "objective": {
+      "ar": "يصمّم الطالب نهج تسويق للمقهى.",
+      "en": "Design a marketing approach for a cafe."
+    },
+    "skillType": "procedural",
+    "bloomLevel": "Create",
+    "assessmentQuestionIds": [],
+    "verificationStatus": "needs_review"
+  }
+]

@@ -1,0 +1,708 @@
+[
+  {
+    "id": "QZ-A1-1",
+    "type": "quiz",
+    "objectiveId": "LO-A1-1",
+    "claimId": "CLM-SPECIES-SHARE",
+    "currentAnswer": "Two (Arabica ~60-70%, Robusta ~30-40%)",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يفرق المستهلكون عادة بين أرابيكا (الأنعم والأكثر حلاوة) وروبوستا (الأقوى والأكثر كافيين)، وهما النوعان المسيطران على الإنتاج التجاري العالمي.",
+      "en": "Two species dominate world production: Arabica (smoother, sweeter) and Robusta (stronger, more caffeine)."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-A1-2",
+    "type": "quiz",
+    "objectiveId": "LO-A1-2",
+    "claimId": "CLM-FIRST-COFFEEHOUSE",
+    "currentAnswer": "Mecca, early 16th century",
+    "sourceId": null,
+    "explanation": {
+      "ar": "تذكر كثير من المراجع أن أول المقاهي ظهرت في الجزيرة العربية (مكة/اليمن) مطلع القرن السادس عشر، مع خلاف تاريخي حول الموقع الأول بالتحديد.",
+      "en": "Many references cite the first coffeehouses in Arabia (Mecca/Yemen) in the early 16th century; the exact first site is historically contested."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-A2-0",
+    "type": "quiz",
+    "objectiveId": "LO-A2-0",
+    "claimId": "CLM-GC-EXTRACTION",
+    "currentAnswer": "18-22%",
+    "sourceId": "SRC-SCA-GOLDEN-CUP",
+    "explanation": {
+      "ar": "نطاق الاستخلاص الأمثل وفق SCA هو 18-22%؛ أقل من ذلك استخلاص ناقص وأكثر منها استخلاص زائد.",
+      "en": "SCA optimal extraction yield is 18-22%; below is under-extraction and above is over-extraction."
+    },
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "QZ-A2-1",
+    "type": "quiz",
+    "objectiveId": "LO-A2-1",
+    "claimId": null,
+    "currentAnswer": "V60 — simplest and most controllable",
+    "sourceId": null,
+    "explanation": {
+      "ar": "V60 طريقة صب بسيطة وقابلة للتحكم، لذلك تُنصح للمبتدئين.",
+      "en": "V60 is a simple, controllable pour-over, recommended for beginners."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-A2-3",
+    "type": "quiz",
+    "objectiveId": "LO-A2-3",
+    "claimId": null,
+    "currentAnswer": "30 seconds",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يُترك الـ bloom نحو 30 ثانية لإتاحة تصريف الغازات قبل الصب الكامل.",
+      "en": "Allow about 30 seconds of bloom to let CO2 escape before continuing the pour."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-A3-1",
+    "type": "quiz",
+    "objectiveId": "LO-A3-1",
+    "claimId": "CLM-MILK-TEMP",
+    "currentAnswer": "55-65 C",
+    "sourceId": null,
+    "explanation": {
+      "ar": "ينصح بتبخير الحليب إلى 55-65°م؛ فوق ~70°م تتدهور البروتينات ويفقد الحليب حلاوته.",
+      "en": "Steam milk to 55-65 C; above ~70 C proteins degrade and sweetness drops."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-A3-2",
+    "type": "quiz",
+    "objectiveId": "LO-A3-2",
+    "claimId": "CLM-CAPP-RATIO",
+    "currentAnswer": "1:1:1",
+    "sourceId": null,
+    "explanation": {
+      "ar": "الكابتشينو التقليدي بنسب متساوية: إسبريسو : حليب مخملي : رغوة.",
+      "en": "Traditional cappuccino uses equal parts espresso : steamed milk : foam."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-B1-1",
+    "type": "quiz",
+    "objectiveId": "LO-B1-1",
+    "claimId": null,
+    "currentAnswer": "Rate of Rise",
+    "sourceId": null,
+    "explanation": {
+      "ar": "RoR = معدل ارتفاع حرارة البن خلال التحميص (درجة/دقيقة).",
+      "en": "RoR = Rate of Rise, the bean-temperature increase per minute during roasting."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-B1-2",
+    "type": "quiz",
+    "objectiveId": "LO-B1-2",
+    "claimId": null,
+    "currentAnswer": "Finer",
+    "sourceId": null,
+    "explanation": {
+      "ar": "البن الفاتح أكثر كثافة ويحتاج طحنًا أدق لسرعة استخلاص مناسبة.",
+      "en": "Light-roast beans are denser and need a finer grind for adequate extraction."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-B1-6",
+    "type": "quiz",
+    "objectiveId": "LO-B1-6",
+    "claimId": null,
+    "currentAnswer": "Ethiopia",
+    "sourceId": null,
+    "explanation": {
+      "ar": "غابات كيفا في إثيوبيا هي الموطن الأصلي للبن العربي.",
+      "en": "The Kaffa forests of Ethiopia are the original home of Arabica coffee."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-B1-7",
+    "type": "quiz",
+    "objectiveId": "LO-B1-7",
+    "claimId": null,
+    "currentAnswer": "Costa Rica",
+    "sourceId": null,
+    "explanation": {
+      "ar": "تشتهر كوستاريكا بمنع زراعة الروبوستا وبالمعالجة بالعسل للحفاظ على جودة الأرابيكا.",
+      "en": "Costa Rica is known for restricting Robusta cultivation and for its honey processing."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-B1-8",
+    "type": "quiz",
+    "objectiveId": "LO-B1-8",
+    "claimId": null,
+    "currentAnswer": "Giling Basah (Wet-Hulled)",
+    "sourceId": null,
+    "explanation": {
+      "ar": "Giling Basah طريقة إندونيسية تزيل القشرة عند رطوبة 30-40%.",
+      "en": "Giling Basah is an Indonesian wet-hulling method that removes the hull at 30-40% moisture."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-B2-0",
+    "type": "quiz",
+    "objectiveId": "LO-B2-0",
+    "claimId": "CLM-WATER-TDS",
+    "currentAnswer": "75-250 ppm, target 150 ppm",
+    "sourceId": "SRC-SCAA-WATER",
+    "explanation": {
+      "ar": "هذا TDS ماء التحضير بالـ ppm وفق معيار SCA (هدف 150، مدى 75-250)، وليس قوة استخلاص القهوة التي تُقاس بنسبة %.",
+      "en": "This is brewing-water TDS in ppm per the SCA standard (target 150, range 75-250) — not brew strength, which is a percentage."
+    },
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "QZ-B2-1",
+    "type": "quiz",
+    "objectiveId": "LO-B2-1",
+    "claimId": null,
+    "currentAnswer": "Refractometer",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يقاس TDS للقهوة المستخلصة بجهاز الانكسار (Refractometer).",
+      "en": "Dissolved solids in brewed coffee are measured with a refractometer."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-B2-2",
+    "type": "quiz",
+    "objectiveId": "LO-B2-2",
+    "claimId": null,
+    "currentAnswer": "Activated carbon + ion exchange",
+    "sourceId": null,
+    "explanation": {
+      "ar": "الكربون النشط يزيل الكلور، والتبادل الأيوني يضبط العسر والقلوية — كافيان لمعظم المقاهي.",
+      "en": "Activated carbon removes chlorine and ion exchange adjusts hardness/alkalinity — sufficient for most cafes."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-B3-0",
+    "type": "quiz",
+    "objectiveId": "LO-B3-0",
+    "claimId": "CLM-ESP-GRIND",
+    "currentAnswer": "200-350 microns",
+    "sourceId": null,
+    "explanation": {
+      "ar": "مدى طحن الإسبريسو العملي عادة نحو 200-350 ميكرون.",
+      "en": "Practical espresso grind is commonly around 200-350 microns."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-C1-0",
+    "type": "quiz",
+    "objectiveId": "LO-C1-0",
+    "claimId": "CLM-CUPPING-TIME",
+    "currentAnswer": "8-15 minutes",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يُترك المشروب بضع دقائق قبل التقييم؛ البروتوكول الرسمي يكسر القشرة عند ~4 دقائق ويكمل التقييم بعدها.",
+      "en": "Samples rest before evaluation; the official protocol breaks the crust at ~4 minutes then evaluates."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-C1-2",
+    "type": "quiz",
+    "objectiveId": "LO-C1-2",
+    "claimId": "CLM-CUPPING-SPECIALTY",
+    "currentAnswer": "80+ out of 100",
+    "sourceId": "SRC-SCA-CUPPING",
+    "explanation": {
+      "ar": "وفق مفتاح التقييم في SCA، الدرجة 80 أو أعلى تعني قهوة من فئة النخبة (Specialty).",
+      "en": "Per the SCA scoring key, a Final Score of 80 or above qualifies as Specialty Grade."
+    },
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "QZ-C2-0",
+    "type": "quiz",
+    "objectiveId": "LO-C2-0",
+    "claimId": null,
+    "currentAnswer": "2-4 weeks",
+    "sourceId": null,
+    "explanation": {
+      "ar": "تُجفَّف الكرز طبيعيًا في الشمس عادة 2-4 أسابيع حتى الرطوبة المناسبة.",
+      "en": "Natural (dry) processing sun-dries the cherry for about 2-4 weeks."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-C2-1",
+    "type": "quiz",
+    "objectiveId": "LO-C2-1",
+    "claimId": null,
+    "currentAnswer": "24-36 hours",
+    "sourceId": null,
+    "explanation": {
+      "ar": "في المعالجة المغسولة تُخمَّر الحبوب عادة 24-36 ساعة قبل الغسل.",
+      "en": "Washed processing typically ferments for about 24-36 hours before washing."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-C2-2",
+    "type": "quiz",
+    "objectiveId": "LO-C2-2",
+    "claimId": null,
+    "currentAnswer": "Yellow, red, black",
+    "sourceId": null,
+    "explanation": {
+      "ar": "تصنَّف المعالجة بالعسل حسب كمية اللب المتبقي: أصفر/أحمر/أسود.",
+      "en": "Honey processing is classed by retained mucilage: yellow / red / black."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "QZ-C3-3",
+    "type": "quiz",
+    "objectiveId": "LO-C3-3",
+    "claimId": null,
+    "currentAnswer": "Weekly",
+    "sourceId": null,
+    "explanation": {
+      "ar": "كابينج أسبوعي مع الفريق يبني الاتساق ويضبط الجودة.",
+      "en": "Weekly team cupping builds consistency and quality control."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-0",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A1-1",
+    "claimId": "CLM-SPECIES-SHARE",
+    "currentAnswer": "Arabica & Robusta",
+    "sourceId": null,
+    "explanation": {
+      "ar": "النوعان المسيطران على الإنتاج التجاري هما الأرابيكا والروبوستا.",
+      "en": "Arabica and Robusta dominate commercial production."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-1",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A1-2",
+    "claimId": "CLM-FIRST-COFFEEHOUSE",
+    "currentAnswer": "Mecca",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يُذكر أن أول المقاهي ظهرت في الجزيرة العربية (مكة) مطلع القرن السادس عشر — تاريخ محل نقاش.",
+      "en": "The first coffeehouses are said to have appeared in Arabia (Mecca) in the early 16th century — a contested history."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-2",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A2-0",
+    "claimId": "CLM-GC-EXTRACTION",
+    "currentAnswer": "18-22%",
+    "sourceId": "SRC-SCA-GOLDEN-CUP",
+    "explanation": {
+      "ar": "نسبة الاستخلاص الأمثل وفق SCA هي 18-22%.",
+      "en": "SCA optimal extraction yield is 18-22%."
+    },
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "EX-A-3",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A2-3",
+    "claimId": null,
+    "currentAnswer": "30 seconds",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يُترك الـ bloom في V60 نحو 30 ثانية.",
+      "en": "Bloom in V60 is left about 30 seconds."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-4",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A3-1",
+    "claimId": "CLM-MILK-TEMP",
+    "currentAnswer": "55-65 C",
+    "sourceId": null,
+    "explanation": {
+      "ar": "درجة تبخير الحليب المثالية 55-65°م.",
+      "en": "Ideal milk steaming temperature is 55-65 C."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-5",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A3-2",
+    "claimId": "CLM-CAPP-RATIO",
+    "currentAnswer": "1:1:1",
+    "sourceId": null,
+    "explanation": {
+      "ar": "نسبة الكابتشينو التقليدية 1:1:1.",
+      "en": "Traditional cappuccino ratio is 1:1:1."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-6",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A1-1",
+    "claimId": "CLM-SPECIES-SHARE",
+    "currentAnswer": "Two",
+    "sourceId": null,
+    "explanation": {
+      "ar": "نوعان يسيطران على الإنتاج العالمي (أرابيكا وروبوستا).",
+      "en": "Two species dominate world production (Arabica and Robusta)."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-7",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A1-3",
+    "claimId": null,
+    "currentAnswer": "Silver Skin",
+    "sourceId": null,
+    "explanation": {
+      "ar": "الغشاء الفضي (Silver Skin) هو ما يتحول إلى chaff أثناء التحميص.",
+      "en": "The silver skin becomes chaff during roasting."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-8",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A2-1",
+    "claimId": null,
+    "currentAnswer": "V60",
+    "sourceId": null,
+    "explanation": {
+      "ar": "V60 طريقة بسيطة وقابلة للتحكم، مناسبة للمبتدئين.",
+      "en": "V60 is simple and controllable, good for beginners."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-A-9",
+    "type": "exam",
+    "level": "A",
+    "objectiveId": "LO-A1-0",
+    "claimId": null,
+    "currentAnswer": "Arabic",
+    "sourceId": null,
+    "explanation": {
+      "ar": "كلمة \"Coffee\" مشتقة من العربية (قهوة).",
+      "en": "The word \"Coffee\" derives from Arabic (qahwa)."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-0",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-B1-1",
+    "claimId": null,
+    "currentAnswer": "Rate of Rise",
+    "sourceId": null,
+    "explanation": {
+      "ar": "RoR تعني معدل ارتفاع الحرارة.",
+      "en": "RoR means Rate of Rise."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-1",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-B1-2",
+    "claimId": null,
+    "currentAnswer": "Finer",
+    "sourceId": null,
+    "explanation": {
+      "ar": "البن الفاتح أكثف ويحتاج طحنًا أدق.",
+      "en": "Light roast is denser and needs a finer grind."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-2",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-B2-0",
+    "claimId": "CLM-WATER-TDS",
+    "currentAnswer": "75-250 ppm",
+    "sourceId": "SRC-SCAA-WATER",
+    "explanation": {
+      "ar": "مدى TDS المقبول لماء التحضير وفق SCA هو 75-250 ppm (الهدف 150).",
+      "en": "Acceptable brewing-water TDS per SCA is 75-250 ppm (target 150)."
+    },
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "EX-B-3",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-B2-1",
+    "claimId": null,
+    "currentAnswer": "Refractometer",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يُقاس TDS بجهاز الانكسار.",
+      "en": "TDS is measured with a refractometer."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-4",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-B3-0",
+    "claimId": "CLM-ESP-GRIND",
+    "currentAnswer": "200-350 microns",
+    "sourceId": null,
+    "explanation": {
+      "ar": "مدى طحن الإسبريسو عادة 200-350 ميكرون.",
+      "en": "Espresso grind is commonly 200-350 microns."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-5",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-B2-2",
+    "claimId": null,
+    "currentAnswer": "Activated carbon + ion exchange",
+    "sourceId": null,
+    "explanation": {
+      "ar": "النظامان الأساسيان لمعالجة مياه المقاهي.",
+      "en": "The two core cafe water treatments."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-6",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-B3-0",
+    "claimId": null,
+    "currentAnswer": "Finer = longer time",
+    "sourceId": null,
+    "explanation": {
+      "ar": "الطحن الأدق يزيد مقاومة الطبقة فيطول زمن الاستخلاص.",
+      "en": "Finer grind increases resistance and lengthens extraction time."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-7",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-A2-3",
+    "claimId": "CLM-GC-RATIO",
+    "currentAnswer": "90-96 C",
+    "sourceId": "SRC-SCA-GOLDEN-CUP",
+    "explanation": {
+      "ar": "SCA يوصي بحرارة ماء 92-96°م عند التلامس؛ 90-96 نطاق مقارب.",
+      "en": "SCA recommends 92-96 C at contact; 90-96 is a close range."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-8",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-A2-2",
+    "claimId": "CLM-GC-RATIO",
+    "currentAnswer": "1:16",
+    "sourceId": "SRC-SCA-GOLDEN-CUP",
+    "explanation": {
+      "ar": "نسبة Golden Cup هي 55 غ/ل أي ~1:18 (±10%)، و1:16 يقع ضمن النطاق العملي.",
+      "en": "Golden Cup ratio is 55 g/L (~1:18, +/-10%); 1:16 sits within practical range."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-B-9",
+    "type": "exam",
+    "level": "B",
+    "objectiveId": "LO-C1-2",
+    "claimId": null,
+    "currentAnswer": "Certified coffee taster",
+    "sourceId": null,
+    "explanation": {
+      "ar": "Q Grader هو مُقيّم قهوة معتمد من CQI.",
+      "en": "A Q Grader is a CQI-certified coffee taster."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-0",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-C1-0",
+    "claimId": "CLM-CUPPING-TIME",
+    "currentAnswer": "8-15 minutes",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يُترك المشروب قبل التقييم؛ البروتوكول الرسمي يكسر القشرة ~4 دقائق ثم يقيّم.",
+      "en": "Samples rest before evaluation; the protocol breaks the crust at ~4 min then evaluates."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-1",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-C1-2",
+    "claimId": "CLM-CUPPING-SPECIALTY",
+    "currentAnswer": "80+",
+    "sourceId": "SRC-SCA-CUPPING",
+    "explanation": {
+      "ar": "درجة 80 أو أعلى تعني فئة النخبة.",
+      "en": "A score of 80 or above means Specialty Grade."
+    },
+    "reviewStatus": "verified"
+  },
+  {
+    "id": "EX-C-2",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-C2-0",
+    "claimId": null,
+    "currentAnswer": "2-4 weeks",
+    "sourceId": null,
+    "explanation": {
+      "ar": "تستغرق المعالجة الطبيعية 2-4 أسابيع تجفيفًا.",
+      "en": "Natural processing dries for 2-4 weeks."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-3",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-C2-1",
+    "claimId": null,
+    "currentAnswer": "24-36 hours",
+    "sourceId": null,
+    "explanation": {
+      "ar": "تخمير المعالجة المغسولة 24-36 ساعة.",
+      "en": "Washed fermentation is 24-36 hours."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-4",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-C2-2",
+    "claimId": null,
+    "currentAnswer": "Yellow, red, black",
+    "sourceId": null,
+    "explanation": {
+      "ar": "أنواع المعالجة بالعسل: أصفر/أحمر/أسود.",
+      "en": "Honey processing types: yellow/red/black."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-5",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-C3-3",
+    "claimId": null,
+    "currentAnswer": "Weekly",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يُنصح بكابينج أسبوعي مع الفريق.",
+      "en": "Weekly team cupping is recommended."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-6",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-C2-3",
+    "claimId": null,
+    "currentAnswer": "Below 60%",
+    "sourceId": null,
+    "explanation": {
+      "ar": "رطوبة التخزين المثالية للبن الأخضر أقل من ~60%.",
+      "en": "Ideal green-bean storage humidity is below ~60%."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-7",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-B1-0",
+    "claimId": null,
+    "currentAnswer": "Release CO2",
+    "sourceId": null,
+    "explanation": {
+      "ar": "الهدف من Degassing هو تحرير ثاني أكسيد الكربون بعد التحميص.",
+      "en": "Degassing releases CO2 after roasting."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-8",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-C1-4",
+    "claimId": null,
+    "currentAnswer": "Antioxidant",
+    "sourceId": null,
+    "explanation": {
+      "ar": "حمض الكلوروجينيك (CGA) مركّب مضاد للأكسدة في القهوة.",
+      "en": "Chlorogenic acid (CGA) is an antioxidant compound in coffee."
+    },
+    "reviewStatus": "needs_review"
+  },
+  {
+    "id": "EX-C-9",
+    "type": "exam",
+    "level": "C",
+    "objectiveId": "LO-B1-5",
+    "claimId": null,
+    "currentAnswer": "Jabez Burns",
+    "sourceId": null,
+    "explanation": {
+      "ar": "يُنسب أول محمصة أسطوانية تجارية إلى Jabez Burns.",
+      "en": "The first commercial drum roaster is attributed to Jabez Burns."
+    },
+    "reviewStatus": "needs_review"
+  }
+]

@@ -3,6 +3,33 @@
 let lang = 'ar';
 let curTab = '';
 let ambientAudio = null;
+let theme = 'light';
+
+/* ===== Theme (light / dark) ===== */
+function setAttr(el, key, val){
+  if(el && typeof el.setAttribute === 'function'){ try{ el.setAttribute(key, val); }catch(e){} }
+}
+function applyTheme(t){
+  theme = (t === 'dark') ? 'dark' : 'light';
+  setAttr(document.documentElement, 'data-theme', theme);
+  try{ localStorage.setItem('wha_theme', theme); }catch(e){}
+  const btn = document.getElementById('themeToggle');
+  if(btn){
+    btn.textContent = theme === 'dark' ? '☀' : '◐';
+    setAttr(btn, 'aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    setAttr(btn, 'title', theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن');
+  }
+  setAttr(document.querySelector('meta[name="theme-color"]'), 'content', theme === 'dark' ? '#131211' : '#14161c');
+}
+function toggleTheme(){ applyTheme(theme === 'dark' ? 'light' : 'dark'); }
+function initTheme(){
+  let saved = null;
+  try{ saved = localStorage.getItem('wha_theme'); }catch(e){}
+  if(saved !== 'dark' && saved !== 'light'){
+    saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(saved);
+}
 
 /* ===== Auth (local‑storage only) ===== */
 let firebaseReady = false;
@@ -129,6 +156,19 @@ function pageTransition(callback){
 function initUI(){
   initTilt();
   initMagnetic();
+  initFocusable();
+}
+/* Make clickable card divs keyboard-focusable and announced as controls */
+function initFocusable(){
+  try {
+    document.querySelectorAll('[data-nav]:not(button):not(a)').forEach(el => {
+      if(!el) return;
+      try { el.tabIndex = 0; } catch(e){}
+      if(typeof el.setAttribute === 'function' && !(typeof el.getAttribute === 'function' && el.getAttribute('role'))) {
+        try { el.setAttribute('role','button'); } catch(e){}
+      }
+    });
+  } catch(e){}
 }
 
 /* ===== Event Delegation for Navigation ===== */
@@ -147,6 +187,18 @@ document.addEventListener('click', function(e) {
   else if (a === 'journey') rT('journey');
   else if (a === 'home') rT('home');
   else if (a === 'back') history.back();
+});
+
+/* ===== Keyboard activation for interactive div controls ===== */
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+  let t = e.target;
+  if (!t || !t.closest) return;
+  if (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') return;
+  let el = t.closest('[data-nav],.exam-opt,.exam-dot');
+  if (!el) return;
+  e.preventDefault();
+  if (typeof el.click === 'function') el.click();
 });
 
 /* ===== Ambient Audio Toggle ===== */
@@ -176,7 +228,7 @@ const XP_LEVELS = [
   {name:{ar:'بن محمص',en:'Roasted Bean'}, xp:800, ic:'🟤'},
   {name:{ar:'باريستا',en:'Barista'}, xp:1200, ic:'☕'},
   {name:{ar:'ماستر قهوة',en:'Coffee Master'}, xp:1700, ic:'👑'},
-  {name:{ar:'معتمد SCA',en:'SCA Certified'}, xp:2300, ic:'🎓'},
+  {name:{ar:'خبير SCA',en:'SCA Expert'}, xp:2300, ic:'🎓'},
   {name:{ar:'أسطورة قهوة',en:'Coffee Legend'}, xp:3000, ic:'🏆'}
 ];
 const BADGE_DEFS = [
@@ -195,7 +247,6 @@ const BADGE_DEFS = [
 /* --- User Data Management (localStorage) --- */
 let curUser = null;
 const ADMIN_USER = 'A7m3d';
-const ADMIN_PASS = 'A7m3d3wad';
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function yesterday(){
   let d=new Date();d.setDate(d.getDate()-1);
@@ -222,74 +273,12 @@ function saveCurUser(u){
   try { localStorage.setItem('wha_curUser', JSON.stringify(u)) } catch(e){}
 }
 function isAdmin(){ return curUser && curUser.role==='admin' }
-async function registerUser(name,email,pass){
-  if(!name||!email||!pass) return {err:__({ar:'جميع الحقول مطلوبة',en:'All fields required'})};
-  let users = JSON.parse(localStorage.getItem('wha_users')||'[]');
-  if(users.find(u=>u.email===email.trim().toLowerCase())) return {err:__({ar:'البريد مسجل بالفعل',en:'Email already registered'})};
-  if(pass.length<3) return {err:__({ar:'كلمة المرور قصيرة جداً',en:'Password too short'})};
-  let e=email.trim().toLowerCase();
-  if(e===ADMIN_USER.toLowerCase()) return {err:__({ar:'هذا البريد محجوز للمسؤول',en:'This email is reserved for admin'})};
-  let isFirst = users.length===0;
-  let u = {
-    id:'u_'+Date.now(), name:name.trim(), email:e, pass:pass, role:isFirst?'admin':'pending',
-    xp:0, streak:0, lastLogin:'', levelIdx:0, completedLessons:[], completedModules:[],
-    passedExams:[], badges:[], perfectScores:[], joinDate:todayStr(), lessonTimestamps:[]
-  };
-  if(isFirst){ saveCurUser(u); }
-  users.push(u);
-  localStorage.setItem('wha_users', JSON.stringify(users));
-  if(isFirst) return {ok:true, u, msg:__({ar:'🎉 تم إنشاء حساب المسؤول!',en:'🎉 Admin account created!'})};
-  return {pending:true, msg:__({ar:'📋 تم التسجيل! في انتظار موافقة المشرف.',en:'📋 Registered! Waiting for admin approval.'})};
-}
-async function loginUser(email,pass){
-  if(!email||!pass) return {err:__({ar:'البريد وكلمة المرور مطلوبان',en:'Email and password required'})};
-  // Admin login via username A7m3d
-  if(email.trim().toLowerCase()===ADMIN_USER.toLowerCase()){
-    if(pass!==ADMIN_PASS) return {err:__({ar:'كلمة مرور المسؤول غير صحيحة',en:'Invalid admin password'})};
-    let admins = JSON.parse(localStorage.getItem('wha_users')||'[]');
-    let u = admins.find(x=>x.email===ADMIN_USER);
-    if(!u){
-      u = {id:'u_admin', name:'Admin', email:ADMIN_USER, role:'admin', xp:0, streak:0, lastLogin:'', levelIdx:0, completedLessons:[], completedModules:[], passedExams:[], badges:[], perfectScores:[], joinDate:todayStr(), lessonTimestamps:[]};
-      admins.push(u);
-      localStorage.setItem('wha_users',JSON.stringify(admins));
-    }
-    if(u.role!=='admin'){u.role='admin';localStorage.setItem('wha_users',JSON.stringify(admins.map(x=>x.id===u.id?u:x)))}
-    saveCurUser(u);
-    let today=todayStr(), addedXP=false;
-    if(u.lastLogin!==today){
-      if(u.lastLogin===yesterday()){ u.streak=(u.streak||0)+1; u.xp=(u.xp||0)+XP_REWARDS.streak; addedXP=true; }
-      else u.streak=1;
-      u.lastLogin=today;
-      let all=JSON.parse(localStorage.getItem('wha_users')||'[]');
-      let idx=all.findIndex(x=>x.id===u.id);
-      if(idx>=0){all[idx]=u;localStorage.setItem('wha_users',JSON.stringify(all))}
-      saveCurUser(u);
-    }
-    return {ok:true, u, streakBonus:addedXP};
-  }
-  // Normal user login
-  let users = JSON.parse(localStorage.getItem('wha_users')||'[]');
-  let u = users.find(x=>x.email===email.trim().toLowerCase());
-  if(!u) return {err:__({ar:'البريد غير مسجل',en:'Email not found'})};
-  if(u.pass!==pass) return {err:__({ar:'بريد أو كلمة مرور غير صحيحة',en:'Invalid email or password'})};
-  if(u.role==='banned') return {err:__({ar:'🚫 تم حظر حسابك.',en:'🚫 Your account has been banned.'})};
-  if(u.role==='pending') return {err:__({ar:'⏳ حسابك قيد المراجعة.',en:'⏳ Account pending review.'})};
-  saveCurUser(u);
-  let today=todayStr(), addedXP=false;
-  if(u.lastLogin!==today){
-    if(u.lastLogin===yesterday()){ u.streak=(u.streak||0)+1; u.xp=(u.xp||0)+XP_REWARDS.streak; addedXP=true; }
-    else u.streak=1;
-    u.lastLogin=today;
-    let all=JSON.parse(localStorage.getItem('wha_users')||'[]');
-    let idx=all.findIndex(x=>x.id===u.id);
-    if(idx>=0){all[idx]=u;localStorage.setItem('wha_users',JSON.stringify(all))}
-    saveCurUser(u);
-  }
-  return {ok:true, u, streakBonus:addedXP};
-}
 async function logoutUser(){
   localStorage.removeItem('wha_curUser');
-  curUser = null;
+  let u={id:'guest_'+Date.now(), name:'زائر', email:'guest@local', role:'guest', xp:0, streak:0, lastLogin:'', levelIdx:0, completedLessons:[], completedModules:[], passedExams:[], badges:[], perfectScores:[], joinDate:todayStr(), lessonTimestamps:[]};
+  saveCurUser(u);
+  updateHeaderUser();
+  to(__({ar:'تم التحول إلى وضع الزائر',en:'Switched to guest mode'}));
 }
 async function approveUser(id, emailHint){
   return localUpdateUser(id,{role:'active'}, emailHint);
@@ -369,94 +358,31 @@ function isLessonDone(u,level,mi,li){
   return(u.completedLessons||[]).includes(key);
 }
 
-/* --- Auth UI --- */
-let authErrTimer=null;
-function showAuth(){
-  let ov=document.createElement('div');ov.id='authOverlay';ov.className='auth-overlay';
-  ov.innerHTML='<div class="auth-card glass-gold">'+
-    '<div class="auth-tabs"><button class="auth-tab act" id="authTabLogin" onclick="showAuthForm(\'login\')">'+
-    __({ar:'تسجيل الدخول',en:'Login'})+'</button><button class="auth-tab" id="authTabReg" onclick="showAuthForm(\'reg\')">'+
-    __({ar:'إنشاء حساب',en:'Register'})+'</button></div>'+
-    '<div id="authBody">'+
-    '<div class="auth-ic floating">☕</div>'+
-    '<h2>'+__({ar:'مرحباً بك في الأكاديمية',en:'Welcome to the Academy'})+'</h2>'+
-    '<p class="auth-p">'+__({ar:'سجل الدخول لمتابعة تقدمك أو أنشئ حساباً جديداً',en:'Login to track progress or create a new account'})+'</p>'+
-    '<div id="authFields"><div class="auth-field"><input type="text" id="authName" placeholder="'+__({ar:'الاسم',en:'Name'})+'" autocomplete="name"></div>'+
-    '<div class="auth-field"><input type="email" id="authEmail" placeholder="'+__({ar:'البريد الإلكتروني',en:'Email'})+'" autocomplete="email"></div>'+
-    '<div class="auth-field"><input type="password" id="authPass" placeholder="'+__({ar:'كلمة المرور',en:'Password'})+'" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doAuth()"></div>'+
-    '<div class="auth-err" id="authErr"></div>'+
-    '<button class="btn btn-accent magnetic-btn" onclick="doAuth()" style="width:100%">'+__({ar:'دخول',en:'Login'})+' 🔓</button></div></div></div>';
-  document.body.insertBefore(ov,document.body.firstChild);
-  setTimeout(()=>{let el=$('authEmail');if(el)el.focus()},150);
-}
-function showAuthForm(mode){
-  $('authTabLogin').classList.toggle('act',mode==='login');
-  $('authTabReg').classList.toggle('act',mode==='reg');
-  let btn=$('authBody').querySelector('.btn-accent');
-  if(mode==='reg'){
-    $('authName').style.display='block';
-    btn.textContent=__({ar:'تسجيل',en:'Register'})+ ' 🚀';
-    $('authBody').querySelector('h2').textContent=__({ar:'إنشاء حساب جديد',en:'Create Account'});
-    $('authBody').querySelector('.auth-p').textContent=__({ar:'سجل حسابك — أول مسؤول يوافق على الطلبات الجديدة',en:'Register — admin must approve new accounts'});
-  } else {
-    $('authName').style.display='none';
-    btn.textContent=__({ar:'دخول',en:'Login'})+ ' 🔓';
-    $('authBody').querySelector('h2').textContent=__({ar:'مرحباً بعودتك',en:'Welcome Back'});
-    $('authBody').querySelector('.auth-p').textContent=__({ar:'سجل الدخول لمتابعة تقدمك',en:'Login to continue your progress'});
-  }
-}
-async function doAuth(){
-  let isReg=$('authTabReg').classList.contains('act');
-  let email=$('authEmail'), pass=$('authPass'), err=$('authErr');
-  let btn=$('authBody').querySelector('.btn-accent');
-  if(btn){btn.disabled=true;btn.textContent='⏳...'}
-  if(isReg){
-    let name=$('authName'), r=await registerUser(name.value,email.value,pass.value);
-    if(r.err){err.textContent=r.err;err.style.display='block';if(btn){btn.disabled=false;btn.textContent=__({ar:'تسجيل',en:'Register'})+' 🚀'};return}
-    if(r.pending){
-      err.innerHTML=r.msg;err.style.display='block';err.style.color='var(--accent-dark)';
-      err.style.background='rgba(201,168,76,.1)';
-      if(pass)pass.value='';if(name)name.value='';email.value='';
-      if(btn){btn.disabled=false;btn.textContent=__({ar:'تسجيل',en:'Register'})+' 🚀'}
-      return;
-    }
-    finishAuth(r.u,false,r.msg);
-  } else {
-    let r=await loginUser(email.value,pass.value);
-    if(r.err){err.textContent=r.err;err.style.display='block';if(pass)pass.value='';if(btn){btn.disabled=false;btn.textContent=__({ar:'دخول',en:'Login'})+' 🔓'};return}
-    finishAuth(r.u,r.streakBonus);
-  }
-}
-function finishAuth(u,streakBonus,msg){
-  let ov=$('authOverlay');if(ov)ov.remove();
-  saveCurUser(u);
-  if(msg) to(msg);
-  else if(streakBonus) to('🔥 '+__({ar:'مكافأة تسجيل الدخول: +'+XP_REWARDS.streak+' XP',en:'Login streak bonus: +'+XP_REWARDS.streak+' XP'}));
-  updateHeaderUser();
-  rT(curTab||'home');
-}
 function updateHeaderUser(){
   let u=getCurUser(), el=$('userMenu');
   if(!el) return;
   if(u){
     let lvl=XP_LEVELS[u.levelIdx||0];
     el.innerHTML='<div class="user-badge" onclick="rT(\'profile\')">'+
-      '<span class="user-avatar">'+u.name[0].toUpperCase()+'</span>'+
-      '<span class="user-name">'+u.name+'</span>'+
+      '<span class="user-avatar">'+userInitial(u)+'</span>'+
+      '<span class="user-name">'+userName(u)+'</span>'+
       '<span class="user-lvl">'+lvl.ic+' '+(u.xp||0)+' XP</span>'+
       (u.role==='admin'?'<span class="user-admin-badge">ADMIN</span>':'')+
       '</div>';
   } else {
-    el.innerHTML='<button class="lang-btn" onclick="showAuth()" style="opacity:.7">🔐</button>';
+    let u={id:'guest_'+Date.now(), name:'زائر', email:'guest@local', role:'guest', xp:0, streak:0, lastLogin:'', levelIdx:0, completedLessons:[], completedModules:[], passedExams:[], badges:[], perfectScores:[], joinDate:todayStr(), lessonTimestamps:[]};
+    saveCurUser(u);
+    el.innerHTML='<div class="user-badge" onclick="rT(\'profile\')"><span class="user-avatar">'+userInitial(u)+'</span><span class="user-name">'+userName(u)+'</span><span class="user-lvl">'+(XP_LEVELS[0].ic)+' '+(u.xp||0)+' XP</span></div>';
   }
 }
 
 function __(o){return o[lang] || o.en || ''}
 
 function setLang(l){
-  lang = l;
-  document.documentElement.lang = l === 'ar' ? 'ar' : 'en';
-  document.dir = l === 'ar' ? 'rtl' : 'ltr';
+  lang = (l === 'en') ? 'en' : 'ar';
+  try{ localStorage.setItem('wha_lang', lang); }catch(e){}
+  document.documentElement.lang = lang === 'ar' ? 'ar' : 'en';
+  document.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('act', b.id === 'lang-' + l));
   document.querySelectorAll('[data-ar],[data-en]').forEach(el => {
     if(el.dataset[l]) el.innerHTML = el.dataset[l];
@@ -465,7 +391,9 @@ function setLang(l){
 }
 
 function $(id){return document.getElementById(id)}
-function esc(s){return s.replace(/'/g,"\\'")}
+function esc(s){return String(s).replace(/'/g,"\\'")}
+function userName(u){ return (u && u.name != null && String(u.name).length) ? String(u.name) : (lang==='ar'?'زائر':'Guest'); }
+function userInitial(u){ return userName(u).charAt(0).toUpperCase(); }
 function to(m){let t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
 
 /* === Premium Coffee Photography from Unsplash === */
@@ -534,6 +462,36 @@ function imgPath(key,w=600,q=80){
 }
 function photo(key){return imgPath(key,800,80)}
 function photoSmall(key){return imgPath(key,600,80)}
+
+const REF_SOURCES = [
+  {id:"SRC-SCAA-WATER",org:"Specialty Coffee Association (SCA) / formerly SCAA",title:"Water Quality Standard (SCAA \"Water for Brewing Standards\" / SCA Water Quality Handbook)",url:"https://www.asc1inc.com/water-purification/coffee-espresso/",type:"official_standard",year:""},
+  {id:"SRC-SCA-GOLDEN-CUP",org:"Specialty Coffee Association (SCA)",title:"SCAA Golden Cup Standard",url:"https://making-nice-coffee.com/PDF/resources/golden-cup-standard.pdf",type:"official_standard",year:""},
+  {id:"SRC-SCA-STD-310",org:"Specialty Coffee Association (SCA)",title:"SCA Standard 310-2021 (Filter Coffee Brewers) — brew ratio / strength / temperature",url:"https://www.iluminar.coffee/coffee-blog/introducing-the-art-of-espresso-extraction-a-guide-to-crafting-the-perfect-shot/",type:"official_standard",year:"2021"},
+  {id:"SRC-SCA-CUPPING",org:"Specialty Coffee Association (SCA)",title:"SCA Protocols & Best Practices — Arabica Cupping Form and Scoring Key",url:"https://www.scith.coffee/wp-content/uploads/2021/03/SCA-Protocols-_-Best-Practices.pdf",type:"official_standard",year:""},
+  {id:"SRC-SCA-CVA",org:"Specialty Coffee Association (SCA)",title:"SCA adopts Coffee Value Assessment (CVA) cupping standards (SCA-102/103/104-2024)",url:"https://sca.coffee/sca-news/sca-new-cva-cupping-standards-7ga28",type:"official_standard",year:"2024-11-04"},
+  {id:"SRC-SCA-ESPRESSO-DEF",org:"Specialty Coffee Association (SCA) — 25 Magazine Issue 3 (2017) reprint",title:"SCA definition of espresso (dose / temperature / pressure / time)",url:"https://www.iluminar.coffee/coffee-blog/introducing-the-art-of-espresso-extraction-a-guide-to-crafting-the-perfect-shot/",type:"technical_document",year:"2017"},
+  {id:"SRC-ILLY-ESPRESSO",org:"illycaffe s.p.a.",title:"Espresso Preparation Guide (parameters)",url:"https://www.illy.com/content/dam/channels/website/professional/usa/professional-standtogether/Espresso-Preparation-Guide-Beans_5-2020.pdf",type:"technical_document",year:"2020"},
+  {id:"SRC-EXPERTCAFE-ESPRESSO",org:"Expert Cafe (technical guide)",title:"Home Espresso Guide — core espresso parameters",url:"https://www.expertcafe.be/en/guides/home-espresso-guide/",type:"educational_reference",year:""},
+  {id:"SRC-ROEST-FIRSTCRACK",org:"ROEST (roasting technology)",title:"Data Collection for Coffee Roasters — First Crack temperature",url:"https://www.roestcoffee.com/blog/collecting-data",type:"educational_reference",year:"2022-07-04"},
+  {id:"SRC-EXPERTCAFE-FIRSTCRACK",org:"Expert Cafe (technical guide)",title:"What is the first crack in roasting?",url:"https://www.expertcafe.be/en/faq/s5/first-crack-roasting/",type:"educational_reference",year:""},
+  {id:"SRC-SONGER-ROAST",org:"Songer & Associates / Tasting Coffee (technical paper)",title:"A Thermodynamic Approach to Roasting Parameters and Stages of Roast",url:"https://tastingcoffee.com/papers-full/a-thermodynamic-approach-to-roasting-parameters-and-stages-of-roast/",type:"technical_document",year:""},
+  {id:"SRC-FEBVAY-ROAST",org:"Febvay & This (2021), CRC press chapter \"Roasting\"",title:"Roasting (temperature range and stages)",url:"https://doi.org/10.1201/9780429168703-72",type:"scientific_paper",year:"2021-04-21"},
+  {id:"SRC-FDA-CAFFEINE",org:"U.S. Food and Drug Administration (FDA)",title:"Spilling the Beans: How Much Caffeine is Too Much?",url:"https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",type:"official_standard",year:"2024-08-28"},
+  {id:"SRC-MAYO-CAFFEINE",org:"Mayo Clinic",title:"Caffeine content for coffee, tea, soda and more",url:"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372",type:"educational_reference",year:"2025-02-06"},
+  {id:"SRC-TANDF-ARABICA-CAFFEINE",org:"Journal of Environmental Science and Health, Part B (2022)",title:"Variability of caffeine content in green and roasted Coffea arabica",url:"https://www.tandfonline.com/doi/full/10.1080/03601234.2022.2159739",type:"scientific_paper",year:"2022-12-02"},
+];
+
+const REF_PENDING = [
+  {id:"CLM-ESP-GRIND",topic:"Espresso",claim:"Espresso grind size is commonly around 200-350 microns.",note:"Widely taught practical range; no single standardized SCA numerical value located. Kept as taught; flagged for review."},
+  {id:"CLM-CAFE-ARABICA",topic:"Caffeine",claim:"Arabica green coffee contains about 1.2-1.5% caffeine.",note:"Arabica caffeine genuinely varies; the exact 1.2-1.5% band is commonly cited but was not pinned to a single verifiable document in this audit."},
+  {id:"CLM-CAFE-ROBUSTA",topic:"Caffeine",claim:"Robusta green coffee contains about 2.2-2.7% caffeine.",note:"Commonly cited; robusta is higher than arabica (verified), but the exact 2.2-2.7% band was not pinned to a single verifiable document in this audit."},
+  {id:"CLM-CUPPING-TIME",topic:"Sensory",claim:"Cuppers typically wait 8-15 minutes after adding water before tasting/evaluating.",note:"The SCA protocol breaks the crust at ~4 min and evaluates thereafter; the 8-15 min figure is a teaching simplification. Flagged for review."},
+  {id:"CLM-MILK-TEMP",topic:"Milk",claim:"Steamed milk is best at about 55-65 C (proteins degrade and sweetness drops above ~70 C).",note:"Widely taught industry practice; no single SCA numerical standard located. Kept as taught."},
+  {id:"CLM-CAPP-RATIO",topic:"Drinks",claim:"A traditional cappuccino uses roughly equal parts espresso : steamed milk : foam (1:1:1).",note:"Traditional convention varies (1:1:1 vs 1:2:1 traditions). Kept as taught."},
+  {id:"CLM-FIRST-COFFEEHOUSE",topic:"History",claim:"The first coffeehouses appeared in Mecca / the Arabian Peninsula in the early 16th century.",note:"Widely repeated but contested (Mecca, Cairo, Damascus and Constantinople 1554 are all cited). Kept as taught; flagged for review."},
+  {id:"CLM-SPECIES-SHARE",topic:"Botany",claim:"Arabica (~60-70%) and Robusta (~30-40%) dominate world coffee production.",note:"Broadly accepted market share; year-specific exact figures not verified against ICO data in this audit."},
+];
+
 
 
 
@@ -812,11 +770,11 @@ L['A2-2'] = {ar:`<h3>⚖️ النسب الذهبية — مفتاح الاتس�
 <table><tr><th>طريقة التحضير</th><th>النسبة (قهوة:ماء)</th><th>مثال (15 جرام)</th></tr><tr><td>V60 / Chemex</td><td>1:15 – 1:17</td><td>15g : 240-255g</td></tr><tr><td>AeroPress</td><td>1:14 – 1:16</td><td>15g : 210-240g</td></tr><tr><td>French Press</td><td>1:12 – 1:15</td><td>15g : 180-225g</td></tr><tr><td>إسبريسو</td><td>1:2 – 1:3</td><td>18g : 36-54g</td></tr><tr><td>Cold Brew</td><td>1:8 – 1:10</td><td>100g : 800-1000g</td></tr><tr><td>Moka Pot</td><td>1:7 – 1:10</td><td>20g : 140-200g</td></tr></table>
 <h3>🧮 كيف تختار النسبة المناسبة؟</h3><p><strong>النسبة الأخف (1:17):</strong> تبرز الحموضة والنكهات الزهرية — مثالية للبن الإثيوبي خفيف التحميص.<br><strong>النسبة المتوسطة (1:15):</strong> توازن بين الحموضة والقوام — مناسبة لمعظم أنواع البن.<br><strong>النسبة الأثقل (1:13):</strong> تبرز القوام والجسم والمرارة — مناسبة للبن الداكن أو قهوة الطوافات.</p>
 <div class="hl"><strong>📊 قاعدة الـ 60 جرام:</strong> ابدأ بـ 60 جرام بن لكل 1 لتر ماء (1:16.7). اضبط حسب الذوق: زود القهوة للحصول على طعم أقوى، قللها للطعم الأخف. سجل نسبك المفضلة لكل بن!</div>
-<div class="info-box"><strong>🔬 العلاقة بـ TDS:</strong> كلما زادت كمية القهوة (نسبة أثقل)، زاد TDS — والعكس صحيح. الهدف: TDS 1.2-1.5% للقهوة المقطرة، و TDS 8-12% للإسبريسو.</div>`, en:`<h3>⚖️ Golden Ratios — The Key to Consistency</h3><p>The coffee-to-water ratio is the <strong>most impactful variable</strong> in cup flavor. The SCA-recommended baseline is <strong>60g coffee per 1 liter of water</strong> (1:16.7). But each brewing method has its optimal ratio.</p>
+<div class="info-box"><strong>🔬 العلاقة بـ TDS:</strong> كلما زادت كمية القهوة (نسبة أثقل)، زاد TDS — والعكس صحيح. الهدف: قوة استخلاص 1.15-1.35% للقهوة المقطرة، و TDS 8-12% للإسبريسو.</div>`, en:`<h3>⚖️ Golden Ratios — The Key to Consistency</h3><p>The coffee-to-water ratio is the <strong>most impactful variable</strong> in cup flavor. The SCA-recommended baseline is <strong>60g coffee per 1 liter of water</strong> (1:16.7). But each brewing method has its optimal ratio.</p>
 <table><tr><th>Method</th><th>Ratio (coffee:water)</th><th>Example (15g)</th></tr><tr><td>V60 / Chemex</td><td>1:15 – 1:17</td><td>15g : 240-255g</td></tr><tr><td>AeroPress</td><td>1:14 – 1:16</td><td>15g : 210-240g</td></tr><tr><td>French Press</td><td>1:12 – 1:15</td><td>15g : 180-225g</td></tr><tr><td>Espresso</td><td>1:2 – 1:3</td><td>18g : 36-54g</td></tr><tr><td>Cold Brew</td><td>1:8 – 1:10</td><td>100g : 800-1000g</td></tr><tr><td>Moka Pot</td><td>1:7 – 1:10</td><td>20g : 140-200g</td></tr></table>
 <h3>🧮 How to Choose the Right Ratio?</h3><p><strong>Lighter ratio (1:17):</strong> Highlights acidity and floral notes — ideal for light-roast Ethiopian beans.<br><strong>Medium ratio (1:15):</strong> Balanced — suitable for most coffee types.<br><strong>Heavier ratio (1:13):</strong> Emphasizes body and bitterness — ideal for dark roasts.</p>
 <div class="hl"><strong>📊 The 60g Rule:</strong> Start with 60g coffee per 1L water (1:16.7). Adjust to taste: increase coffee for stronger flavor, decrease for lighter. Log your preferred ratios for each coffee!</div>
-<div class="info-box"><strong>🔬 TDS Relationship:</strong> The more coffee (heavier ratio), the higher the TDS — and vice versa. Target: 1.2-1.5% TDS for drip coffee, 8-12% for espresso.</div>`};
+<div class="info-box"><strong>🔬 TDS Relationship:</strong> The more coffee (heavier ratio), the higher the TDS — and vice versa. Target: 1.15-1.35% brew strength for drip coffee, 8-12% TDS for espresso.</div>`};
 
 L['A2-3'] = {ar:`<h3>🛠️ تحضير V60 خطوة بخطوة</h3>
 <div class="img-c"><img src="${photo('v60')}" alt="" loading="lazy"><div class="cap">🛠️ تحضير V60 خطوة بخطوة — من الغليان إلى التقديم</div></div>
@@ -890,17 +848,17 @@ L['B1-2'] = {ar:`<h3>🔬 تأثير التحميص على الاستخلاص</h
 
 L['B2-0'] = {ar:`<h3>💧 كيمياء الماء</h3><p>القهوة 98-99% ماء. العناصر المؤثرة: الكالسيوم (Ca²⁺) للجسم والقوام، المغنيسيوم (Mg²⁺) للنكهات الزهرية، البيكربونات (HCO₃⁻) لتخفيف الحموضة.</p>
 <div class="img-c"><img src="${photo('water')}" alt="" loading="lazy"><div class="cap">💧 الماء — المكوّن الرئيسي في فنجانك</div></div>
-<div class="info-box"><strong>📊 قياسات SCA لماء القهوة:</strong> TDS: 150-175 ppm · العسر: 60-120 ppm · القلوية: 40-80 ppm · pH: 6.5-7.5</div>`, en:`<h3>💧 Water Chemistry</h3><p>Coffee is 98-99% water. Key elements: Calcium (Ca²⁺) for body, Magnesium (Mg²⁺) for floral notes, Bicarbonate (HCO₃⁻) buffers acidity.</p>
+<div class="info-box"><strong>📊 قياسات SCA لماء القهوة:</strong> TDS: المستهدف 150 ppm (المدى المقبول 75-250 ppm) · العسر: 60-120 ppm · القلوية: 40-80 ppm · pH: 6.5-7.5<br><small>تنبيه: هذا TDS الماء (ppm). أما قوة استخلاص القهوة (Brew Strength) فتُقاس كنسبة % (1.15-1.35%)، ونسبة الاستخلاص (Extraction Yield) 18-22%.</small></div>`, en:`<h3>💧 Water Chemistry</h3><p>Coffee is 98-99% water. Key elements: Calcium (Ca²⁺) for body, Magnesium (Mg²⁺) for floral notes, Bicarbonate (HCO₃⁻) buffers acidity.</p>
 <div class="img-c"><img src="${photo('water')}" alt="" loading="lazy"><div class="cap">💧 Water — The Main Ingredient in Your Cup</div></div>
-<div class="info-box"><strong>📊 SCA Water Standards:</strong> TDS: 150-175 ppm · Hardness: 60-120 ppm · Alkalinity: 40-80 ppm · pH: 6.5-7.5</div>`};
+<div class="info-box"><strong>📊 SCA Water Standards:</strong> TDS: target 150 ppm (acceptable 75-250 ppm) · Hardness: 60-120 ppm · Alkalinity: 40-80 ppm · pH: 6.5-7.5<br><small>Note: this is water TDS (ppm). Brew strength is measured as a percentage (1.15-1.35%), and extraction yield is 18-22%.</small></div>`};
 
-L['B2-1'] = {ar:`<h3>📊 TDS — مفتاح الاتساق</h3><p>TDS (Total Dissolved Solids) = إجمالي المواد الصلبة الذائبة. النسبة المثلى للقهوة المقطرة: 1.2-1.5%. يقاس بجهاز Refractometer.</p><div class="hl"><strong>مثال:</strong> 250 مل قهوة TDS=1.4% = 3.5 جرام مواد صلبة. إذا استخدمت 20 جرام بن، الاستخلاص = 3.5÷20×100 = 17.5%.</div>`, en:`<h3>📊 TDS — Key to Consistency</h3><p>TDS (Total Dissolved Solids) = total dissolved solids. Optimal for drip coffee: 1.2-1.5%. Measured with a Refractometer.</p><div class="hl"><strong>Example:</strong> 250ml coffee at 1.4% TDS = 3.5g solids. Using 20g coffee, extraction yield = 3.5/20x100 = 17.5%.</div>`};
+L['B2-1'] = {ar:`<h3>📊 TDS — مفتاح الاتساق</h3><p>TDS (Total Dissolved Solids) = إجمالي المواد الصلبة الذائبة. النسبة المثلى لقوة الاستخلاص للقهوة المقطرة: 1.15-1.35%. يقاس بجهاز Refractometer.</p><div class="hl"><strong>مثال:</strong> 250 مل قهوة TDS=1.4% = 3.5 جرام مواد صلبة. إذا استخدمت 20 جرام بن، الاستخلاص = 3.5÷20×100 = 17.5%.</div>`, en:`<h3>📊 TDS — Key to Consistency</h3><p>TDS (Total Dissolved Solids) = total dissolved solids. Optimal brew strength for drip coffee: 1.15-1.35%. Measured with a Refractometer.</p><div class="hl"><strong>Example:</strong> 250ml coffee at 1.4% TDS = 3.5g solids. Using 20g coffee, extraction yield = 3.5/20x100 = 17.5%.</div>`};
 
 L['B2-2'] = {ar:`<h3>🛠️ أنظمة معالجة المياه</h3>
 <div class="img-c"><img src="${photo('water')}" alt="" loading="lazy"><div class="cap">💧 مراحل تنقية الماء — من الصنبور إلى الفنجان</div></div>
-<table><tr><th>النظام</th><th>المميزات</th></tr><tr><td>كربون نشط</td><td>رخيص، يزيل الكلور والروائح</td></tr><tr><td>تبادل أيوني</td><td>يضبط العسر والقلوية</td></tr><tr><td>RO + إعادة تمعدن</td><td>تحكم كامل، غالي</td></tr></table><div class="ok-box"><strong>💡 توصية:</strong> لمعظم المقاهي: كربون نشط + فلتريوم أيوني يكفي للوصول إلى TDS 150-175 ppm.</div>`, en:`<h3>🛠️ Water Treatment Systems</h3>
+<table><tr><th>النظام</th><th>المميزات</th></tr><tr><td>كربون نشط</td><td>رخيص، يزيل الكلور والروائح</td></tr><tr><td>تبادل أيوني</td><td>يضبط العسر والقلوية</td></tr><tr><td>RO + إعادة تمعدن</td><td>تحكم كامل، غالي</td></tr></table><div class="ok-box"><strong>💡 توصية:</strong> لمعظم المقاهي: كربون نشط + فلتريوم أيوني يكفي للوصول إلى TDS قريب من 150 ppm.</div>`, en:`<h3>🛠️ Water Treatment Systems</h3>
 <div class="img-c"><img src="${photo('water')}" alt="" loading="lazy"><div class="cap">💧 Water Purification — From Tap to Cup</div></div>
-<table><tr><th>System</th><th>Pros</th></tr><tr><td>Activated Carbon</td><td>Cheap, removes chlorine</td></tr><tr><td>Ion Exchange</td><td>Adjusts hardness &amp; alkalinity</td></tr><tr><td>RO + Remineralization</td><td>Full control, expensive</td></tr></table><div class="ok-box"><strong>💡 Recommendation:</strong> Most cafes: carbon + ion exchange filter to reach TDS 150-175 ppm.</div>`};
+<table><tr><th>System</th><th>Pros</th></tr><tr><td>Activated Carbon</td><td>Cheap, removes chlorine</td></tr><tr><td>Ion Exchange</td><td>Adjusts hardness &amp; alkalinity</td></tr><tr><td>RO + Remineralization</td><td>Full control, expensive</td></tr></table><div class="ok-box"><strong>💡 Recommendation:</strong> Most cafes: carbon + ion exchange filter to reach a TDS near 150 ppm.</div>`};
 
 L['B3-0'] = {ar:`<h3>⚙️ توزيع حجم الطحن (PSD)</h3><p>كل درجة طحن تنتج توزيعاً من الأحجام. المطحنة الجيدة تنتج توزيعاً ضيقاً. المطحنة الرديئة تنتج غبار ناعم (Fines) وحبيبات خشنة (Boulders).</p>
 <div class="img-c"><img src="${photo('beans')}" alt="" loading="lazy"><div class="cap">⚙️ توزيع حجم الطحن — مفتاح الاستخلاص المتساوي</div></div>
@@ -912,12 +870,12 @@ L['B3-1'] = {ar:`<h3>⚙️ الاستخلاص المتقدم — التحكم �
 <div class="info-box"><strong>📊 معادلة الاستخلاص:</strong><br>Extraction Yield (%) = (TDS × وزن المشروب) ÷ وزن القهوة الجافة × 100<br><br><strong>مثال:</strong> 20 جرام قهوة → 300 مل مشروب TDS=1.4%<br>= (0.014 × 300) ÷ 20 × 100 = 4.2 ÷ 20 × 100 = <strong>21%</strong> ✅ ضمن النطاق المثالي</div>
 <h3>📈 خريطة التحكم في الاستخلاص (Brewing Control Chart)</h3><table><tr><th>المنطقة</th><th>النطاق</th><th>الطعم</th><th>الحل</th></tr><tr><td>استخلاص ناقص</td><td>&lt; 18%</td><td>حامض، مالح، خفيف</td><td>اطحن أدق / سخّن الماء / زوّد الوقت</td></tr><tr><td>النطاق المثالي</td><td>18-22%</td><td>متوازن، حلو، كامل</td><td>—</td></tr><tr><td>استخلاص زائد</td><td>&gt; 22%</td><td>مر، جاف، قابض</td><td>اطحن أخشن / برّد الماء / قلّل الوقت</td></tr></table>
 <h3>🛠️ كيف تضبط الاستخلاص؟</h3><p>عند مواجهة مشكلة في الطعم، اتبع هذا التسلسل:<br>• <strong>طعم حامض (استخلاص ناقص):</strong> اطحن أدق أولاً — هذا أسهل تغيير. إذا ما زال حامضاً، زوّد حرارة الماء 1-2°م.<br>• <strong>طعم مر (استخلاص زائد):</strong> اطحن أخشن أولاً — سيقلّل وقت التلامس. إذا ما زال مراً، قلّل حرارة الماء.<br>• <strong>طعم مالح أو عكر:</strong> تأكد من توزيع الطحن بالتساوي (WDT) وضغط القهوة بشكل متساوٍ.</p>
-<div class="hl"><strong>📊 نطاق TDS المثالي:</strong><br>• قهوة مقطرة: 1.2-1.5% TDS<br>• إسبريسو: 8-12% TDS<br>• Cold Brew: 1.3-1.8% TDS<br>• AeroPress: 1.3-1.7% TDS</div>
+<div class="hl"><strong>📊 نطاق TDS المثالي:</strong><br>• قهوة مقطرة: 1.15-1.35% TDS<br>• إسبريسو: 8-12% TDS<br>• Cold Brew: 1.3-1.8% TDS<br>• AeroPress: 1.3-1.7% TDS</div>
 <div class="ok-box"><strong>💡 تقنية متقدمة:</strong> استخدم TDS متر (Refractometer) لقياس TDS بدقة. سجل كل متغير (طحن، حرارة، نسبة، وقت) لكل قهوة تقدمها. بعد 50 تسجيل، ستبدأ برؤية أنماط واضحة.</div>`, en:`<h3>⚙️ Advanced Extraction — TDS Control</h3><p>Extraction Yield is the <strong>percentage of dissolved solids</strong> from dry coffee in the final beverage. This is the <strong>golden formula</strong> that separates average baristas from professionals.</p>
 <div class="info-box"><strong>📊 Extraction Formula:</strong><br>Extraction Yield (%) = (TDS × Beverage Weight) ÷ Dry Coffee Weight × 100<br><br><strong>Example:</strong> 20g coffee → 300ml brew at 1.4% TDS<br>= (0.014 × 300) ÷ 20 × 100 = 4.2 ÷ 20 × 100 = <strong>21%</strong> ✅ Within optimal range</div>
 <h3>📈 Brewing Control Chart</h3><table><tr><th>Zone</th><th>Range</th><th>Taste</th><th>Fix</th></tr><tr><td>Under-extracted</td><td>&lt; 18%</td><td>Sour, salty, thin</td><td>Grind finer / hotter water / longer time</td></tr><tr><td>Optimal</td><td>18-22%</td><td>Balanced, sweet, full</td><td>—</td></tr><tr><td>Over-extracted</td><td>&gt; 22%</td><td>Bitter, dry, astringent</td><td>Grind coarser / cooler water / shorter time</td></tr></table>
 <h3>🛠️ How to Dial In?</h3><p>When troubleshooting flavor, follow this sequence:<br>• <strong>Sour (under-extracted):</strong> Grind finer first — this is the easiest change. If still sour, increase water temp 1-2°C.<br>• <strong>Bitter (over-extracted):</strong> Grind coarser first — reduces contact time. If still bitter, lower water temp.<br>• <strong>Salty or uneven:</strong> Ensure even grind distribution (WDT) and level tamping.</p>
-<div class="hl"><strong>📊 Ideal TDS Range:</strong><br>• Drip coffee: 1.2-1.5% TDS<br>• Espresso: 8-12% TDS<br>• Cold Brew: 1.3-1.8% TDS<br>• AeroPress: 1.3-1.7% TDS</div>
+<div class="hl"><strong>📊 Ideal TDS Range:</strong><br>• Drip coffee: 1.15-1.35% TDS<br>• Espresso: 8-12% TDS<br>• Cold Brew: 1.3-1.8% TDS<br>• AeroPress: 1.3-1.7% TDS</div>
 <div class="ok-box"><strong>💡 Advanced Tip:</strong> Use a Refractometer to measure TDS precisely. Log every variable (grind, temp, ratio, time) for each coffee you serve. After 50 logs, patterns will emerge clearly.</div>`};
 
 L['B3-2'] = {ar:`<h3>📊 تحسين جودة الفنجان — علم الضبط</h3><p>تحسين الجودة ليس موهبة — إنه <strong>نظام</strong>. الباريستا المحترف يسجل كل متغير ويربطه بنتيجة التذوق. هذا هو الفرق بين التخمين والعلم.</p>
@@ -1446,7 +1404,7 @@ qz('B1-2','💬 هل البن الفاتح يحتاج طحناً أدق أم أ�
 qz('B1-6','💬 في أي دولة تقع غابات كافّا — الموطن الأصلي للبن الأرابيكا؟ (الإجابة: إثيوبيا)','💬 In which country are the Kaffa forests — the original home of Arabica coffee? (Answer: Ethiopia)');
 qz('B1-7','💬 أي دولة تمنع قانونياً زراعة روبوستا وتشتهر بمعالجة العسل؟ (الإجابة: كوستاريكا)','💬 Which country legally bans Robusta farming and is famous for honey processing? (Answer: Costa Rica)');
 qz('B1-8','💬 ما اسم المعالجة الفريدة في إندونيسيا التي تنزع القشرة عند رطوبة 30-40%؟ (الإجابة: Giling Basah — Wet-Hulled)','💬 What is the unique Indonesian processing method that removes the hull at 30-40% moisture? (Answer: Giling Basah — Wet-Hulled)');
-qz('B2-0','💬 ما هو نطاق TDS المثالي للقهوة المقطرة حسب SCA؟ (الإجابة: 150-175 ppm)','💬 What is the ideal TDS range for drip coffee per SCA? (Answer: 150-175 ppm)');
+qz('B2-0','💬 ما نطاق TDS المقبول لماء التحضير حسب معيار SCA؟ (الإجابة: 75-250 ppm — المستهدف 150 ppm. ملاحظة: هذا TDS الماء بالـ ppm وليس قوة استخلاص القهوة التي تُقاس كنسبة %)','💬 What is the acceptable TDS range for brewing water per the SCA standard? (Answer: 75-250 ppm — target 150 ppm. Note: this is water TDS in ppm, not brew strength which is measured as a percentage %)');
 qz('B2-1','💬 بأي جهاز يقاس TDS؟ (الإجابة: Refractometer — جهاز قياس الانكسار)','💬 What device measures TDS? (Answer: Refractometer)');
 qz('B2-2','💬 ما هما النظامان الكافيان لمعالجة مياه المقاهي؟ (الإجابة: كربون نشط + تبادل أيوني)','💬 What two systems are sufficient for cafe water treatment? (Answer: Activated carbon + ion exchange)');
 qz('B3-0','💬 ما هو مدى طحن الإسبريسو بالميكرون؟ (الإجابة: 200-350 ميكرون)','💬 What is the espresso grind range in microns? (Answer: 200-350 microns)');
@@ -1534,12 +1492,12 @@ const EX = {
       {ar:'نفس درجة الطحن',en:'Same as dark'},
       {ar:'متوسط',en:'Medium'}
     ],ans:0},
-    {q:{ar:'ما نطاق TDS المثالي للقهوة المقطرة حسب SCA؟',en:'Ideal TDS range for drip coffee per SCA?'},opts:[
-      {ar:'50-100 ppm',en:'50-100 ppm'},
+    {q:{ar:'ما نطاق TDS المقبول لماء التحضير حسب معيار SCA؟',en:'Acceptable TDS range for brewing water per the SCA standard?'},opts:[
+      {ar:'75-250 ppm',en:'75-250 ppm'},
       {ar:'150-175 ppm',en:'150-175 ppm'},
-      {ar:'200-250 ppm',en:'200-250 ppm'},
-      {ar:'300-400 ppm',en:'300-400 ppm'}
-    ],ans:1},
+      {ar:'300-400 ppm',en:'300-400 ppm'},
+      {ar:'500-800 ppm',en:'500-800 ppm'}
+    ],ans:0},
     {q:{ar:'بأي جهاز يقاس TDS؟',en:'What device measures TDS?'},opts:[
       {ar:'ميزان حرارة',en:'Thermometer'},
       {ar:'مقياس انكسار (Refractometer)',en:'Refractometer'},
@@ -2407,8 +2365,8 @@ function userGreeting(){
   if(!u) return '';
   let lvl=XP_LEVELS[u.levelIdx||0];
   return '<div class="user-progress-card"><div class="user-progress-inner">'+
-    '<div class="user-progress-avatar">'+u.name[0].toUpperCase()+'</div>'+
-    '<div class="user-progress-info"><div class="user-progress-name">'+u.name+'</div>'+
+    '<div class="user-progress-avatar">'+userInitial(u)+'</div>'+
+    '<div class="user-progress-info"><div class="user-progress-name">'+userName(u)+'</div>'+
     '<div class="user-progress-title">'+lvl.ic+' '+__(lvl.name)+'</div>'+
     '<div class="user-progress-bar-wrap"><div class="user-progress-bar"><div class="user-progress-fill" style="width:'+xpPct(u)+'%"></div></div>'+
     '<span class="user-progress-xp">'+u.xp+' XP</span></div></div>'+
@@ -2416,21 +2374,166 @@ function userGreeting(){
     '<div class="ups-item"><span class="ups-n">'+(u.badges||[]).length+'</span><span class="ups-l">'+__({ar:'وسام',en:'Badges'})+'</span></div>'+
     '<div class="ups-item"><span class="ups-n">🔥'+(u.streak||0)+'</span><span class="ups-l">'+__({ar:'أيام',en:'Days'})+'</span></div></div></div>';
 }
+function firstIncompleteLesson(){
+  let u = getCurUser();
+  let lvls = Object.keys(LV);
+  for(let a=0;a<lvls.length;a++){
+    let lv = lvls[a];
+    let mods = CM.filter(m=>m.level===lv);
+    for(let mi=0;mi<mods.length;mi++){
+      for(let li=0;li<mods[mi].lessons.length;li++){
+        if(!isLessonDone(u,lv,mi,li)) return {level:lv,mi:mi,li:li,m:mods[mi]};
+      }
+    }
+  }
+  return null;
+}
+function continueTarget(){
+  let p = firstIncompleteLesson();
+  if(p) return {level:p.level,mi:p.mi,li:p.li,m:p.m,title:p.m.lessons[p.li].title};
+  let m0 = CM[0];
+  return {level:m0.level,mi:0,li:0,m:m0,title:m0.lessons[0].title};
+}
+function homeStat(n,l){
+  return '<div class="stat-card"><div class="num">'+n+'</div><div class="lbl">'+l+'</div></div>';
+}
 function sHome(){
+  let u = getCurUser();
+  let lvls = Object.keys(LV);
+  let totalMods = CM.length;
   let totalLessons = CM.reduce((s,m)=>s+m.lessons.length,0);
-  return userGreeting() + '<div class="hero glow-gold gradient-border"><div class="hero-glow"></div><h2>' + __({ar:'أكاديمية الأيادي البيضاء',en:'White Hands Academy'}) + '</h2><div class="gold-divider"></div><p>' + __({ar:'نرتقي بفن القهوة من البداية إلى الاحتراف — تدريب معتمد وفق معايير SCA العالمية',en:'Elevating coffee artistry from start to mastery — SCA-aligned certified training'}) + '</p></div><div class="jrny-cta glass-gold gradient-border" data-nav="journey" style="cursor:pointer;margin-bottom:32px;padding:28px 24px;border-radius:var(--radius-lg);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:all .4s" onclick="rT(\'journey\')"><span style="font-size:3rem">☕</span><h3 style="font-family:var(--font-display);font-size:1.3rem">' + __({ar:'🌍 رحلة القهوة',en:'🌍 Coffee Journey'}) + '</h3><p style="color:var(--text-muted);font-size:.85rem;max-width:500px">' + __({ar:'قصة القهوة عبر 1200 عام — من أساطير إثيوبيا إلى أكاديمية الأيادي البيضاء',en:'The story of coffee across 1200 years — from Ethiopian legends to White Hands Academy'}) + '</p><span class="btn btn-accent magnetic-btn" style="margin-top:4px">' + __({ar:'ابدأ الرحلة 🚀',en:'Start the Journey 🚀'}) + '</span></div><div class="stats"><div class="stat-card glass"><div class="num stat-glow">3</div><div class="lbl">' + __({ar:'مستويات',en:'Levels'}) + '</div></div><div class="stat-card glass"><div class="num stat-glow">9</div><div class="lbl">' + __({ar:'وحدات',en:'Modules'}) + '</div></div><div class="stat-card glass"><div class="num stat-glow">' + totalLessons + '</div><div class="lbl">' + __({ar:'درس',en:'Lessons'}) + '</div></div><div class="stat-card glass"><div class="num stat-glow">SCA</div><div class="lbl">' + __({ar:'معتمد',en:'Certified'}) + '</div></div></div><div class="gold-divider" style="width:200px;margin:32px auto"></div><h2 class="sec-title">' + __({ar:'مسارات التعلم',en:'Learning Paths'}) + '</h2><p class="sec-sub">' + __({ar:'اختر مستواك وابدأ رحلتك في عالم القهوة',en:'Choose your level and start your coffee journey'}) + '</p><div class="grid-3">' + Object.keys(LV).map(k=>{
-    let lv=LV[k],mods=CM.filter(m=>m.level===k),tl=mods.reduce((s,m)=>s+m.lessons.length,0);
-    return '<div class="card lvl-card tilt-card" data-nav="sModules" data-level="'+k+'"><div class="tilt-inner"><div class="tilt-glare"></div><span class="lvl-ic">' + lv.ic + '</span><h3>' + __(lv.name) + '</h3><div class="lvl-sub">' + __(lv.desc) + '</div><div class="lvl-stats"><div><div class="n">' + mods.length + '</div><div class="l">' + __({ar:'وحدات',en:'Mods'}) + '</div></div><div><div class="n">' + tl + '</div><div class="l">' + __({ar:'دروس',en:'Les'}) + '</div></div></div></div></div>';
-  }).join('') + '</div>';
+  let doneLessons = u ? (u.completedLessons||[]).length : 0;
+  let pct = totalLessons>0 ? Math.round(doneLessons/totalLessons*100) : 0;
+  let started = doneLessons>0;
+  let ct = continueTarget();
+  let h = '';
+
+  h += '<section class="home-hero"><div class="hero has-media">' +
+    '<div class="hero-media" style="background-image:url('+imgPath('barista')+')"></div>' +
+    '<div class="hero-glow"></div>' +
+    '<p class="hero-eyebrow">'+__({ar:'قهوة مختصة • تدريب عملي • تقييم حسي',en:'Specialty Coffee • Hands-on Training • Sensory Evaluation'})+'</p>' +
+    '<h2>'+__({ar:'أكاديمية الأيادي البيضاء',en:'White Hands Academy'})+'</h2>' +
+    '<div class="gold-divider"></div>' +
+    '<p>'+__({ar:'منصة عربية لتعلّم القهوة المختصة خطوة بخطوة — من أصل الحبّة وعلومها إلى التحضير والتذوّق وإدارة المقهى. المحتوى مبنيّ على معايير SCA العالمية.',en:'An Arabic-first platform for learning specialty coffee step by step — from bean origin and science through brewing, sensory evaluation and cafe management. Content is built on global SCA standards.'})+'</p>' +
+    '<div class="hero-ctas">' +
+      '<button class="btn btn-accent" data-nav="sModule" data-level="'+ct.level+'" data-mi="'+ct.mi+'" data-li="'+ct.li+'">'+(started?__({ar:'تابع التعلّم',en:'Continue learning'}):__({ar:'ابدأ التعلّم',en:'Start learning'}))+' ➡</button>' +
+      '<button class="btn btn-ghost" onclick="rT(\'curriculum\')">'+__({ar:'تصفّح المنهج',en:'Browse curriculum'})+'</button>' +
+    '</div></div></section>';
+
+  if(started && u){
+    let lvl = XP_LEVELS[u.levelIdx||0];
+    h += '<section class="progress-panel"><div class="pp-head">' +
+      '<div class="pp-avatar">'+userInitial(u)+'</div>' +
+      '<div class="pp-meta"><div class="pp-name">'+esc(userName(u))+'</div>' +
+      '<div class="pp-lvl">'+lvl.ic+' '+__(lvl.name)+' · '+(u.xp||0)+' XP</div></div>' +
+      '<button class="btn btn-sm btn-ghost" onclick="rT(\'profile\')">'+__({ar:'لوحتي',en:'Dashboard'})+' ⭐</button>' +
+      '</div>' +
+      '<div class="pp-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div class="pp-bar-fill" style="width:'+pct+'%"></div></div>' +
+      '<div class="pp-stats">' +
+        '<div class="pp-stat"><span class="pp-n">'+doneLessons+'</span><span class="pp-l">'+__({ar:'درس مكتمل',en:'Lessons done'})+'</span></div>' +
+        '<div class="pp-stat"><span class="pp-n">'+(totalLessons-doneLessons)+'</span><span class="pp-l">'+__({ar:'درس متبقٍ',en:'Lessons left'})+'</span></div>' +
+        '<div class="pp-stat"><span class="pp-n">'+((u.badges||[]).length)+'</span><span class="pp-l">'+__({ar:'وسام',en:'Badges'})+'</span></div>' +
+        '<div class="pp-stat"><span class="pp-n">🔥'+(u.streak||0)+'</span><span class="pp-l">'+__({ar:'أيام متتالية',en:'Day streak'})+'</span></div>' +
+      '</div>' +
+      '<div class="pp-resume">' +
+        '<div class="pp-resume-txt">'+__({ar:'التالي:',en:'Next:'})+' <strong>'+__(ct.title)+'</strong></div>' +
+        '<button class="btn btn-sm btn-accent" data-nav="sModule" data-level="'+ct.level+'" data-mi="'+ct.mi+'" data-li="'+ct.li+'">'+__({ar:'أكمل',en:'Resume'})+' ➡</button>' +
+      '</div></section>';
+  } else {
+    h += '<section class="start-panel">' +
+      '<div class="sp-ic">🌱</div>' +
+      '<div class="sp-body">' +
+      '<h3>'+__({ar:'ابدأ رحلتك مع القهوة',en:'Start your coffee journey'})+'</h3>' +
+      '<p>'+__({ar:'لا يوجد تقدّم مسجّل بعد على هذا الجهاز. اختر درسك الأول وستُحفظ تقدّمك تلقائيًا.',en:'No progress recorded on this device yet. Open your first lesson and your progress is saved automatically.'})+'</p>' +
+      '<button class="btn btn-accent" data-nav="sModule" data-level="'+ct.level+'" data-mi="'+ct.mi+'" data-li="'+ct.li+'">'+__({ar:'ابدأ الدرس الأول',en:'Start the first lesson'})+' ➡</button>' +
+      '</div></section>';
+  }
+
+  h += '<section class="home-stats">'+homeStat(lvls.length,__({ar:'مستويات',en:'Levels'}))+homeStat(totalMods,__({ar:'وحدات',en:'Modules'}))+homeStat(totalLessons,__({ar:'درساً',en:'Lessons'}))+homeStat(REF_SOURCES.length,__({ar:'مرجعاً',en:'References'}))+'</section>';
+
+  h += '<section class="home-section"><h2 class="sec-title">'+__({ar:'مسارات التعلّم',en:'Learning Paths'})+'</h2><p class="sec-sub">'+__({ar:'ثلاثة مستويات متدرجة — اختر نقطة البدء المناسبة لك.',en:'Three progressive levels — pick the starting point that fits you.'})+'</p><div class="grid-3">';
+  h += lvls.map(k=>{
+    let lv = LV[k];
+    let mods = CM.filter(m=>m.level===k);
+    let tl = mods.reduce((s,m)=>s+m.lessons.length,0);
+    let dn = u ? mods.reduce((s,m,mi)=>s+m.lessons.filter((_,i)=>isLessonDone(u,k,mi,i)).length,0) : 0;
+    let p = tl>0 ? Math.round(dn/tl*100) : 0;
+    return '<div class="card lvl-card" data-nav="sModules" data-level="'+k+'">' +
+      '<span class="lvl-ic">'+lv.ic+'</span>' +
+      '<h3>'+__(lv.name)+'</h3>' +
+      '<div class="lvl-sub">'+__(lv.desc)+'</div>' +
+      '<div class="lvl-bar"><div class="lvl-bar-fill" style="width:'+p+'%"></div></div>' +
+      '<div class="lvl-stats">' +
+        '<div><div class="n">'+mods.length+'</div><div class="l">'+__({ar:'وحدات',en:'Modules'})+'</div></div>' +
+        '<div><div class="n">'+tl+'</div><div class="l">'+__({ar:'دروس',en:'Lessons'})+'</div></div>' +
+        '<div><div class="n">'+p+'%</div><div class="l">'+__({ar:'مكتمل',en:'Done'})+'</div></div>' +
+      '</div></div>';
+  }).join('') + '</div></section>';
+
+  h += '<section class="home-section"><h2 class="sec-title">'+__({ar:'المهارات التي ستكتسبها',en:'Skills You Will Build'})+'</h2><p class="sec-sub">'+__({ar:'كل وحدة تغطي مهارة عملية حقيقية في مسار القهوة المختصة.',en:'Each module covers a real, practical skill on the specialty-coffee path.'})+'</p><div class="skills-grid">';
+  h += CM.map(m=>{
+    let lv = LV[m.level];
+    return '<button class="skill-chip" data-nav="sModule" data-level="'+m.level+'" data-mi="'+CM.filter(x=>x.level===m.level).indexOf(m)+'" data-li="0">' +
+      '<span class="sc-ic">'+m.icon+'</span>' +
+      '<span class="sc-txt"><span class="sc-t">'+__(m.title)+'</span>' +
+      '<span class="sc-s">'+lv.ic+' '+__(lv.name)+'</span></span></button>';
+  }).join('') + '</div></section>';
+
+  h += '<section class="home-section" id="refs"><h2 class="sec-title">'+__({ar:'المراجع والمصادر',en:'References & Sources'})+'</h2>' +
+    '<p class="sec-sub">'+__({ar:'المحتوى مبنيّ على معايير ومعارف منشورة رسمياً. هذه قائمة بالمصادر المستخدمة، وميّزنا ما تم التحقق منه عمّا هو قيد المراجعة الأكاديمية.',en:'Content is built on officially published standards and knowledge. Below is the source list, separating what has been verified from what is still under academic review.'})+'</p>' +
+    '<div class="ref-counts"><span class="ref-pill ref-ok">'+__({ar:'مصادر موثّقة',en:'Verified sources'})+': '+REF_SOURCES.length+'</span>' +
+    '<span class="ref-pill ref-warn">'+__({ar:'قيد المراجعة',en:'Under review'})+': '+REF_PENDING.length+'</span></div>';
+  h += '<ul class="refs-list">' + REF_SOURCES.map(s=>{
+    return '<li class="ref-item"><div class="ref-main">' +
+      '<a class="ref-title" href="'+s.url+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a>' +
+      '<div class="ref-org">'+esc(s.org)+(s.year?' · '+esc(s.year):'')+'</div></div>' +
+      '<span class="ref-badge ref-ok">'+__(typeLabel(s.type))+'</span></li>';
+  }).join('') + '</ul>';
+  h += '<details class="ref-pending"><summary>'+__({ar:'عناصر قيد المراجعة الأكاديمية',en:'Items under academic review'})+' ('+REF_PENDING.length+')</summary>' +
+    '<p class="ref-note">'+__({ar:'هذه قيم تعليمية شائعة لم نتمكّن من ربطها بمصدر رسمي واحد في هذه المراجعة. نعرضها كما تُدرَّس ونميّزها بوضوح.',en:'These are commonly taught values we could not pin to a single official source in this review. They are shown as taught and clearly marked.'})+'</p>' +
+    '<ul class="refs-list">' + REF_PENDING.map(c=>{
+      return '<li class="ref-item"><div class="ref-main"><div class="ref-title">'+esc(c.claim)+'</div>' +
+      '<div class="ref-org">'+esc(c.topic)+'</div></div><span class="ref-badge ref-warn">'+__({ar:'قيد المراجعة',en:'Review'})+'</span></li>';
+    }).join('') + '</ul></details></section>';
+
+  h += '<footer class="site-footer">' +
+    '<div class="sf-brand"><strong>'+__({ar:'أكاديمية أيادي البيضاء',en:'White Hands Academy'})+'</strong>' +
+    '<span>'+__({ar:'منصة تعليمية في القهوة المختصة — من البداية إلى الاحتراف.',en:'A specialty-coffee education platform — from start to mastery.'})+'</span></div>' +
+    '<nav class="sf-links">' +
+      '<button onclick="rT(\'home\')">'+__({ar:'الرئيسية',en:'Home'})+'</button>' +
+      '<button onclick="rT(\'curriculum\')">'+__({ar:'المنهج',en:'Curriculum'})+'</button>' +
+      '<button onclick="rT(\'journey\')">'+__({ar:'رحلة القهوة',en:'Coffee Journey'})+'</button>' +
+      '<button onclick="rT(\'exams\')">'+__({ar:'الاختبارات',en:'Exams'})+'</button>' +
+      '<button onclick="rT(\'profile\')">'+__({ar:'لوحتي',en:'Dashboard'})+'</button>' +
+      '<button onclick="document.getElementById(\'refs\')&&document.getElementById(\'refs\').scrollIntoView()">'+__({ar:'المراجع',en:'References'})+'</button>' +
+    '</nav>' +
+    '<div class="sf-meta">'+__({ar:'اللغة',en:'Language'})+': '+(lang==='ar'?'العربية':'English')+' · '+__({ar:'يعمل دون اتصال بعد أول زيارة',en:'Works offline after your first visit'})+'</div>' +
+    '</footer>';
+
+  return h;
+}
+function typeLabel(t){
+  return {official_standard:{ar:'معيار رسمي',en:'Official standard'},
+    technical_document:{ar:'وثيقة تقنية',en:'Technical document'},
+    scientific_paper:{ar:'ورقة علمية',en:'Scientific paper'},
+    educational_reference:{ar:'مرجع تعليمي',en:'Educational reference'}}[t] || {ar:'مرجع',en:'Reference'};
 }
 
+function cardStatus(done, total){
+  if(done <= 0) return { s:'new',  ar:'لم تبدأ',   en:'Not started', ic:'○' };
+  if(done >= total && total > 0) return { s:'done', ar:'مكتمل', en:'Completed', ic:'✓' };
+  return { s:'prog', ar:'قيد التقدّم', en:'In progress', ic:'◐' };
+}
 function sCurriculum(){
   let u = getCurUser();
   return '<h2 class="sec-title">' + __({ar:'📚 المنهج الدراسي',en:'📚 Curriculum'}) + '</h2><p class="sec-sub">' + __({ar:'اختر مستواك لاستعراض الوحدات والدروس',en:'Choose your level to browse modules and lessons'}) + '</p><div class="grid-3">' + Object.keys(LV).map(k=>{
     let lv=LV[k],mods=CM.filter(m=>m.level===k),tl=mods.reduce((s,m)=>s+m.lessons.length,0);
     let doneT = u ? mods.reduce((s,m,mi2)=>s+m.lessons.filter((_,i)=>isLessonDone(u,k,mi2,i)).length,0) : 0;
     let pct = tl > 0 ? Math.round(doneT/tl*100) : 0;
-    return '<div class="card lvl-card tilt-card" data-nav="sModules" data-level="'+k+'"><div class="tilt-inner"><div class="tilt-glare"></div><div class="lvl-glow" style="--glow-c:'+(k==='A'?'rgba(76,175,80,.08)':k==='B'?'rgba(255,152,0,.08)':'rgba(156,39,176,.08)')+'"></div><span class="lvl-ic">' + lv.ic + '</span><h3>' + __(lv.name) + '</h3><div class="lvl-sub">' + __(lv.desc) + '</div><div class="lvl-bar"><div class="lvl-bar-fill" style="width:'+pct+'%"></div></div><div class="lvl-stats"><div><div class="n">' + mods.length + '</div><div class="l">' + __({ar:'وحدات',en:'Mods'}) + '</div></div><div><div class="n">' + tl + '</div><div class="l">' + __({ar:'دروس',en:'Les'}) + '</div></div><div><div class="n">' + pct + '%</div><div class="l">' + __({ar:'مكتمل',en:'Done'}) + '</div></div></div></div></div>';
+    let st = cardStatus(doneT, tl);
+    return '<div class="card lvl-card tilt-card" data-nav="sModules" data-level="'+k+'"><div class="tilt-inner"><div class="tilt-glare"></div><div class="lvl-glow" style="--glow-c:'+(k==='A'?'rgba(76,175,80,.08)':k==='B'?'rgba(255,152,0,.08)':'rgba(156,39,176,.08)')+'"></div><span class="lvl-ic">' + lv.ic + '</span><h3>' + __(lv.name) + '</h3><div class="lvl-sub">' + __(lv.desc) + '</div>' +
+    '<span class="stat-pill st-' + st.s + '">' + st.ic + ' ' + __({ar:st.ar,en:st.en}) + '</span>' +
+    '<div class="lvl-bar"><div class="lvl-bar-fill" style="width:'+pct+'%"></div></div><div class="lvl-stats"><div><div class="n">' + mods.length + '</div><div class="l">' + __({ar:'وحدات',en:'Mods'}) + '</div></div><div><div class="n">' + tl + '</div><div class="l">' + __({ar:'دروس',en:'Les'}) + '</div></div><div><div class="n">' + pct + '%</div><div class="l">' + __({ar:'مكتمل',en:'Done'}) + '</div></div></div></div></div>';
   }).join('') + '</div>';
 }
 
@@ -2447,7 +2550,8 @@ function sModules(level){
     let off = circ - (pct/100)*circ;
     let allDone = doneL === totalL && totalL > 0;
     let ringCl = allDone ? 'complete' : '';
-    return '<div class="card mod-card tilt-card" data-nav="sModule" data-level="'+level+'" data-mi="'+mi+'"><div class="tilt-inner"><div class="tilt-glare"></div><div class="card-img"><div class="card-bg" style="background-image:url('+m.img+')"></div><div class="card-ov"></div><div class="card-ic">' + m.icon + '</div><h3>' + __(m.title) + '</h3><div class="ls-count">' + doneL + '/' + totalL + ' ' + __({ar:'دروس',en:'les'}) + '</div></div><div class="card-body"><p>' + __(m.desc) + '</p><div class="meta"><div><div class="n">' + totalL + '</div><div class="l">' + __({ar:'دروس',en:'Lessons'}) + '</div></div></div>' +
+    let st = cardStatus(doneL, totalL);
+    return '<div class="card mod-card tilt-card" data-nav="sModule" data-level="'+level+'" data-mi="'+mi+'"><div class="tilt-inner"><div class="tilt-glare"></div><div class="card-img"><div class="card-bg" style="background-image:url('+m.img+')"></div><div class="card-ov"></div><div class="card-ic">' + m.icon + '</div><h3>' + __(m.title) + '</h3><div class="ls-count">' + doneL + '/' + totalL + ' ' + __({ar:'دروس',en:'les'}) + '</div></div><div class="card-body"><span class="stat-pill st-' + st.s + '">' + st.ic + ' ' + __({ar:st.ar,en:st.en}) + '</span><p>' + __(m.desc) + '</p><div class="meta"><div><div class="n">' + totalL + '</div><div class="l">' + __({ar:'دروس',en:'Lessons'}) + '</div></div></div>' +
     '<div class="mod-prog-ring ' + ringCl + '"><svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19"/><circle class="fill" cx="22" cy="22" r="19" stroke-dasharray="' + circ + '" stroke-dashoffset="' + off + '"/></svg><span class="pct">' + pct + '%</span><span class="check">✓</span></div>' +
     '</div></div></div>';
   }).join('') + '</div>';
@@ -2455,6 +2559,11 @@ function sModules(level){
   setTimeout(initUI,100);
 }
 
+function readingMinutes(html){
+  let txt = String(html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  let words = txt ? txt.split(' ').length : 0;
+  return Math.max(1, Math.round(words/200));
+}
 function sModule(level, mi, li){
   li = li || 0;
   let mods = CM.filter(x => x.level === level);
@@ -2486,7 +2595,15 @@ function sModule(level, mi, li){
     (hasD ? '<div class="ls-item" data-nav="sModule" data-level="'+level+'" data-mi="'+mi+'" data-li="'+total+'"><div class="ls-node"><div class="ls-dot"></div></div><div class="ls-tit">🍹 ' + __({ar:'المشروبات',en:'Drinks'}) + '</div></div>' : '') +
     '</div></div>';
   // Main content
-  let main = '<div class="ls-main"><div class="ls-hero" style="background-image:url('+hero+')"><div class="ls-hero-ov"></div><div class="ls-hero-inner"><div class="ls-badge">' + lv.ic + ' ' + __(lv.name) + ' / ' + __(m.title) + '</div><h2>' + __(l.title) + '</h2></div></div>' +
+  let crumb = '<nav class="ls-crumb" aria-label="breadcrumb">' +
+    '<button data-nav="home">' + __({ar:'الرئيسية',en:'Home'}) + '</button><span class="cr-sep">/</span>' +
+    '<button data-nav="curriculum">' + __({ar:'المنهج',en:'Curriculum'}) + '</button><span class="cr-sep">/</span>' +
+    '<button data-nav="sModules" data-level="' + level + '">' + lv.ic + ' ' + __(lv.name) + '</button><span class="cr-sep">/</span>' +
+    '<button data-nav="sModule" data-level="' + level + '" data-mi="' + mi + '" data-li="0">' + __(m.title) + '</button><span class="cr-sep">/</span>' +
+    '<span class="cr-cur">' + (li + 1) + '. ' + __(l.title) + '</span></nav>';
+  let rmin = readingMinutes(story + body);
+  let main = '<div class="ls-main">' + crumb + '<div class="ls-hero" style="background-image:url('+hero+')"><div class="ls-hero-ov"></div><div class="ls-hero-inner"><div class="ls-badge">' + lv.ic + ' ' + __(lv.name) + ' / ' + __(m.title) + '</div><h2>' + __(l.title) + '</h2>' +
+    '<div class="ls-meta"><span>' + __({ar:'الدرس',en:'Lesson'}) + ' ' + (li + 1) + '/' + total + '</span><span>·</span><span>⏱ ' + rmin + ' ' + __({ar:'دقيقة قراءة',en:'min read'}) + '</span></div></div></div>' +
     '<div class="ls-body">' + (story + body || '<p class="empty-msg">' + __({ar:'جاري تجهيز المحتوى...',en:'Preparing content...'}) + '</p>') + '</div>' +
     '<div class="ls-nav"><div class="ls-nav-inner">' +
     (li>0?'<button class="btn btn-sm" data-nav="sModule" data-level="'+level+'" data-mi="'+mi+'" data-li="'+(li-1)+'">⬅ ' + __({ar:'السابق',en:'Prev'}) + '</button>':'<div></div>') +
@@ -2595,16 +2712,16 @@ function renderExamInProgress(){
     if(i < curExamIdx) cls += ' done';
     else if(i === curExamIdx) cls += ' act';
     if(curExamQ[i].selected >= 0) cls += ' answered';
-    h += '<div class="' + cls + '" onclick="goToQ('+i+')">' + (i+1) + '</div>';
+    h += '<div class="' + cls + '" role="button" tabindex="0" title="' + __({ar:'الذهاب إلى السؤال',en:'Go to question'}) + ' ' + (i+1) + '" onclick="goToQ('+i+')">' + (i+1) + '</div>';
   }
   h += '</div></div>';
   h += '<div class="exam-main">';
   h += '<div class="exam-question-num">' + __({ar:'سؤال',en:'Question'}) + ' ' + (curExamIdx+1) + ' / ' + total + '</div>';
   h += '<h3 class="exam-question-text">' + __(q.q) + '</h3>';
-  h += '<div class="exam-options">';
-  q.opts.forEach((o,i) => {
+  h += '<div class="exam-options" role="radiogroup" aria-label="' + __({ar:'خيارات الإجابة',en:'Answer options'}) + '">';
+  (q.opts||[]).forEach((o,i) => {
     let sel = item.selected === i ? ' selected' : '';
-    h += '<div class="exam-opt' + sel + '" onclick="selectAns('+i+')">' +
+    h += '<div class="exam-opt' + sel + '" role="radio" tabindex="0" aria-checked="' + (item.selected === i ? 'true' : 'false') + '" onclick="selectAns('+i+')">' +
       '<div class="exam-opt-radio' + sel + '"></div>' +
       '<span>' + __(o) + '</span></div>';
   });
@@ -2645,6 +2762,8 @@ function submitExam(){
   if(u && correct>=7){
     let lv=LV[curExamLevel];
     u.passedExams=(u.passedExams||[]);
+    u.examScores=(u.examScores||{});
+    if(correct>(u.examScores[curExamLevel]||0)) u.examScores[curExamLevel]=correct;
     if(!u.passedExams.includes(curExamLevel)){
       u.passedExams.push(curExamLevel);
       let xpAmt=curExamLevel==='A'?XP_REWARDS.examA:curExamLevel==='B'?XP_REWARDS.examB:XP_REWARDS.examC;
@@ -2656,11 +2775,9 @@ function submitExam(){
     }
     // Perfect score badge
     if(correct===10) awardBadge(u,'exam_perfect');
-    // True master: all 3 exams with 10/10
-    if((u.passedExams||[]).length===3 && !hasBadge(u,'true_master')){
-      let allPerfect=true;
-      ['A','B','C'].forEach(l=>{if(!u.passedExams.includes(l)||!(EX[l]||[]).length) allPerfect=false;});
-      if(allPerfect) awardBadge(u,'true_master');
+    // True master: require a saved 10/10 on each of A, B, C
+    if(!hasBadge(u,'true_master') && ['A','B','C'].every(l=>u.examScores[l]===10)){
+      awardBadge(u,'true_master');
     }
     saveCurUser(u);
   }
@@ -2681,6 +2798,22 @@ function renderExamResult(){
   h += '<div class="exam-result-pct">' + pct + '%</div>';
   h += '<div class="exam-result-bar"><div class="exam-result-fill" style="width:'+pct+'%;background:'+(passed?'var(--accent)':'#e74c3c')+'"></div></div>';
   h += '<p class="exam-result-msg">' + (passed ? __({ar:'أنت مؤهل الآن للحصول على شهادة إتمام المستوى',en:'You are now eligible for a level certificate'}) : __({ar:'حاول مرة أخرى لتحسين نتيجتك',en:'Try again to improve your score'})) + '</p>';
+  h += '<details class="exam-review"><summary>'+__({ar:'مراجعة الإجابات',en:'Review answers'})+' ('+curExamScore+'/'+total+')</summary><div class="rv-list">';
+  curExamQ.forEach((item,qi)=>{
+    let q = item.q || {};
+    let opts = q.opts || null;
+    let ansIdx = (typeof q.ans === 'number') ? q.ans : -1;
+    let selIdx = item.selected;
+    let isOk = selIdx === ansIdx && ansIdx >= 0;
+    let correctOpt = (opts && ansIdx >= 0 && opts[ansIdx]) ? __(opts[ansIdx]) : '';
+    let selOpt = (opts && selIdx >= 0 && opts[selIdx]) ? __(opts[selIdx]) : __({ar:'بدون إجابة',en:'No answer'});
+    h += '<div class="rv-item '+(isOk?'rv-ok':'rv-bad')+'">' +
+      '<div class="rv-head"><span class="rv-mark">'+(isOk?'✓':'✕')+'</span><span class="rv-q">'+(qi+1)+'. '+(q.q?__(q.q):'')+'</span></div>' +
+      '<div class="rv-line">'+__({ar:'إجابتك',en:'Your answer'})+': <strong>'+esc(selOpt)+'</strong></div>' +
+      (isOk||!correctOpt?'':'<div class="rv-line">'+__({ar:'الإجابة الصحيحة',en:'Correct answer'})+': <strong>'+esc(correctOpt)+'</strong></div>') +
+      '</div>';
+  });
+  h += '</div></details>';
   h += '<div class="exam-result-btns">';
   if(passed){
     h += '<button class="btn btn-accent" onclick="showExamCertificate()">🎓 ' + __({ar:'الحصول على الشهادة',en:'Get Certificate'}) + '</button>';
@@ -2697,6 +2830,25 @@ function resetExam(){
   curExamIdx = 0;
   curExamScore = null;
   rT('exams');
+}
+
+function openCertOverlay(ov){
+  if(ov){
+    if(typeof ov.setAttribute === 'function'){
+      try{
+        ov.setAttribute('role','dialog');
+        ov.setAttribute('aria-modal','true');
+        ov.setAttribute('aria-label', __({ar:'شهادة',en:'Certificate'}));
+      }catch(e){}
+    }
+    ov.tabIndex = -1;
+    if(typeof ov.addEventListener === 'function'){
+      ov.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && typeof ov.remove === 'function') ov.remove(); });
+    }
+    ov.onclick = function(ev){ if(ev.target === ov && typeof ov.remove === 'function') ov.remove(); };
+  }
+  document.body.appendChild(ov);
+  if(ov && typeof ov.focus === 'function'){ try{ ov.focus(); }catch(e){} }
 }
 
 function showExamCertificate(){
@@ -2720,7 +2872,7 @@ function showExamCertificate(){
     '<button class="btn btn-sm btn-accent magnetic-btn" onclick="window.print()">🖨️ ' + __({ar:'طباعة',en:'Print'}) + '</button>' +
     '<button class="btn btn-sm btn-ghost magnetic-btn" onclick="this.closest(\'.cert-overlay\').remove()">✕ ' + __({ar:'إغلاق',en:'Close'}) + '</button>' +
     '</div>';
-  document.body.appendChild(ov);
+  openCertOverlay(ov);
 }
 
 function showCertificate(level, mi){
@@ -2739,13 +2891,13 @@ function showCertificate(level, mi){
     '<div class="cert-name">' + __({ar:'طالب أكاديمية الأيادي البيضاء',en:'White Hands Academy Student'}) + '</div>' +
     '<p class="cert-p2">' + __({ar:'قد أكمل بنجاح وحدة',en:'has successfully completed the module'}) + '</p>' +
     '<div class="cert-mod">' + lv.ic + ' ' + __(m.title) + '</div>' +
-    '<p class="cert-p3">' + __({ar:'وفق معايير SCA الدولية لتدريب الباريستا',en:'Aligned with SCA international barista training standards'}) + '</p>' +
+    '<p class="cert-p3">' + __({ar:'شهادة إتمام صادرة عن أكاديمية الأيادي البيضاء',en:'Certificate of Completion issued by White Hands Academy'}) + '</p>' +
     '<div class="cert-gold-line"></div>' +
     '<div class="cert-foot"><div><strong>' + __({ar:'التاريخ',en:'Date'}) + '</strong><br>' + dStr + '</div><div><strong>' + __({ar:'المستوى',en:'Level'}) + '</strong><br>' + __(lv.name) + '</div><div><strong>' + __({ar:'الدروس',en:'Lessons'}) + '</strong><br>' + m.lessons.length + '</div></div>' +
     '<button class="btn btn-sm magnetic-btn" onclick="this.closest(\'.cert-overlay\').remove()">' + __({ar:'✕ إغلاق',en:'✕ Close'}) + '</button>' +
     '<button class="btn btn-sm btn-accent magnetic-btn" onclick="window.print()" style="margin-top:6px">🖨️ ' + __({ar:'طباعة',en:'Print'}) + '</button>' +
     '</div>';
-  document.body.appendChild(ov);
+  openCertOverlay(ov);
 }
 
 function sJourney(){
@@ -2803,8 +2955,8 @@ function sJourney(){
     {yr:'2024',enYr:'2024',ic:'🤲',img:'j10',
       title:{ar:'أكاديمية الأيادي البيضاء',en:'White Hands Academy'},
       story:[{ar:'في عام 2024، انطلقت أكاديمية الأيادي البيضاء — أول منصة تعليمية عربية متكاملة لتدريب الباريستا. من البذرة إلى الفنجان، نأخذك في رحلة تعلم شاملة: 3 مستويات، 9 وحدات، عشرات الدروس التفاعلية، واختبارات تقيس مستواك.',en:'In 2024, White Hands Academy launched — the first integrated Arabic barista training platform. From seed to cup, we take you on a comprehensive learning journey: 3 levels, 9 modules, dozens of interactive lessons, and exams that measure your progress.'},
-       {ar:'رسالتنا: نشر ثقافة القهوة المختصة باللغة العربية، بمحتوى تعليمي احترافي معتمد على منهج SCA العالمي. نحن نؤمن أن القهوة ليست مجرد مشروب — إنها علم وفن وثقافة تستحق أن تُدرَّس بأعلى معايير الجودة.',en:'Our mission: spreading specialty coffee culture in Arabic, with professional educational content aligned with global SCA standards. We believe coffee is not just a drink — it is a science, an art, and a culture that deserves to be taught at the highest quality standards.'}],
-      facts:[{ar:'3 مستويات — A • B • C',en:'3 Levels — A • B • C'},{ar:'منهج متوافق مع SCA',en:'SCA-aligned curriculum'},{ar:'شهادات إتمام معتمدة',en:'Official completion certificates'}]}
+       {ar:'رسالتنا: نشر ثقافة القهوة المختصة باللغة العربية، بمحتوى تعليمي احترافي مبنيّ على معايير SCA العالمية. نحن نؤمن أن القهوة ليست مجرد مشروب — إنها علم وفن وثقافة تستحق أن تُدرَّس بأعلى معايير الجودة.',en:'Our mission: spreading specialty coffee culture in Arabic, with professional educational content based on global SCA standards. We believe coffee is not just a drink — it is a science, an art, and a culture that deserves to be taught at the highest quality standards.'}],
+      facts:[{ar:'3 مستويات — A • B • C',en:'3 Levels — A • B • C'},{ar:'محتوى مبنيّ على مراجع SCA',en:'Content based on SCA references'},{ar:'شهادات إتمام من الأكاديمية',en:'Academy completion certificates'}]}
   ];
   let h = '<div class="hero"><div class="hero-glow"></div><h2>' + __({ar:'☕ رحلة القهوة',en:'☕ Coffee Journey'}) + '</h2><div class="gold-divider"></div><p>' + __({ar:'ارتحل معنا عبر 1200 عام من تاريخ القهوة — من غابات إثيوبيا إلى فناجينكم',en:'Travel with us through 1,200 years of coffee history — from Ethiopian forests to your cup'}) + '</p></div>';
   h += '<div class="img-c img-c-timeline" style="margin:0 0 40px"><img src="' + photo('coffee_timeline') + '" alt="" loading="lazy"><div class="cap">' + __({ar:'🗺️ خريطة القهوة عبر الزمن — من البذرة إلى فنجانك',en:'🗺️ Coffee Journey Map — From Seed to Your Cup'}) + '</div></div>';
@@ -2893,8 +3045,8 @@ function renderAdminHTML(){
     h+='<div class="admin-user-list">';
     pending.forEach(p=>{
       h+='<div class="admin-user-item pending">'+
-        '<div class="admin-user-ava">'+p.name[0].toUpperCase()+'</div>'+
-        '<div class="admin-user-info"><div class="admin-user-name">'+p.name+'</div><div class="admin-user-email">'+p.email+'</div><div class="admin-user-date">'+__({ar:'تاريخ التسجيل:',en:'Joined:'})+' '+p.joinDate+'</div></div>'+
+        '<div class="admin-user-ava">'+userInitial(p)+'</div>'+
+        '<div class="admin-user-info"><div class="admin-user-name">'+(p.name||'—')+'</div><div class="admin-user-email">'+(p.email||'—')+'</div><div class="admin-user-date">'+__({ar:'تاريخ التسجيل:',en:'Joined:'})+' '+p.joinDate+'</div></div>'+
         '<div class="admin-user-actions">'+
         '<button class="btn btn-sm btn-success" onclick="approveUser(\''+p.id+'\',\''+esc(p.email)+'\').then(()=>loadAdminData())">✓ '+__({ar:'موافقة',en:'Approve'})+'</button>'+
         '<button class="btn btn-sm btn-ghost" style="color:#e74c3c" onclick="rejectUser(\''+p.id+'\',\''+esc(p.email)+'\').then(()=>loadAdminData())">✕ '+__({ar:'رفض',en:'Reject'})+'</button></div></div>';
@@ -2915,8 +3067,8 @@ function renderAdminHTML(){
       let badgeCount=(p.badges||[]).length;
       let lastSeen=p.lastLogin?p.lastLogin:'—';
       h+='<div class="admin-user-item '+statusCls+'" onclick="toggleUserDetail(\''+p.id+'\')" style="cursor:pointer">'+
-        '<div class="admin-user-ava">'+p.name[0].toUpperCase()+'</div>'+
-        '<div class="admin-user-info"><div class="admin-user-name">'+p.name+'</div><div class="admin-user-email">'+p.email+'</div>'+
+        '<div class="admin-user-ava">'+userInitial(p)+'</div>'+
+        '<div class="admin-user-info"><div class="admin-user-name">'+(p.name||'—')+'</div><div class="admin-user-email">'+(p.email||'—')+'</div>'+
         '<div class="admin-user-meta">'+
         '<span>🎯 '+(p.xp||0)+' XP</span><span>🔥 '+(p.streak||0)+'</span><span>📚 '+(p.completedLessons||[]).length+'</span>'+
         '<span>📦 '+modsDone+'</span><span>📝 '+examsPassed+'</span><span>🏅 '+badgeCount+'</span>'+
@@ -2968,38 +3120,100 @@ function sAdmin(){
 }
 
 /* ===== Profile / Dashboard ===== */
+function examBestScore(u, level){ return (u && u.examScores && u.examScores[level] != null) ? u.examScores[level] : null; }
+function levelPassState(u, level){
+  let s = examBestScore(u, level);
+  if(s == null) return { state:'none', score:null, passed:false };
+  if(s >= 10) return { state:'perfect', score:s, passed:true };
+  if(s >= 7) return { state:'passed', score:s, passed:true };
+  return { state:'retry', score:s, passed:false };
+}
+function passPill(st){
+  if(st.state==='perfect') return '<span class="ref-pill ref-ok">🏅 10/10</span>';
+  if(st.state==='passed')  return '<span class="ref-pill ref-ok">✓ '+st.score+'/10</span>';
+  if(st.state==='retry')   return '<span class="ref-pill ref-warn">'+st.score+'/10</span>';
+  return '<span class="ref-pill ref-mute">'+__({ar:'لم يُؤدَّ',en:'Not taken'})+'</span>';
+}
 function sProfile(){
-  let u=getCurUser();
-  if(!u) return '<p style="text-align:center;padding:40px;color:var(--text-muted)">'+__({ar:'الرجاء تسجيل الدخول',en:'Please login'})+'</p>';
-  let lvl=XP_LEVELS[u.levelIdx||0];
-  let h='<div class="profile-wrap">';
-  // Hero
-  h+='<div class="profile-hero"><div class="profile-hero-glow"></div><div class="profile-avatar-lg">'+u.name[0].toUpperCase()+'</div>'+
-    '<h2>'+u.name+'</h2><p class="profile-title">'+lvl.ic+' '+__(lvl.name)+'</p>'+
-    '<div class="profile-xp-bar"><div class="profile-xp-fill" style="width:'+xpPct(u)+'%"></div></div>'+
-    '<div class="profile-xp-info">'+u.xp+' XP'+(xpToNext(u)>0?' · '+xpToNext(u)+' '+__({ar:'للمستوى التالي',en:'to next level'}):' · '+__({ar:'المستوى الأقصى!',en:'MAX LEVEL!'}))+'</div>'+
-    '<div class="profile-stats-row"><div><span class="ps-n">'+(u.completedLessons||[]).length+'</span><span class="ps-l">'+__({ar:'درس مكتمل',en:'Lessons'})+'</span></div>'+
-    '<div><span class="ps-n">'+(u.completedModules||[]).length+'</span><span class="ps-l">'+__({ar:'وحدة',en:'Modules'})+'</span></div>'+
-    '<div><span class="ps-n">'+(u.passedExams||[]).length+'</span><span class="ps-l">'+__({ar:'اختبار',en:'Exams'})+'</span></div>'+
-    '<div><span class="ps-n">🔥'+(u.streak||0)+'</span><span class="ps-l">'+__({ar:'أيام',en:'Streak'})+'</span></div></div></div>';
-  // Badges
-  h+='<div class="profile-section"><h3>'+__({ar:'🏅 الأوسمة',en:'🏅 Badges'})+'</h3><div class="badge-grid">';
+  let u = getCurUser();
+  if(!u) return '<p class="empty-msg">'+__({ar:'الرجاء تسجيل الدخول',en:'Please sign in'})+'</p>';
+  let lvl = XP_LEVELS[u.levelIdx||0];
+  let lvls = Object.keys(LV);
+  let totalLessons = CM.reduce((s,m)=>s+m.lessons.length,0);
+  let doneLessons = (u.completedLessons||[]).length;
+  let overallPct = totalLessons>0 ? Math.round(doneLessons/totalLessons*100) : 0;
+  let ct = continueTarget();
+  let h = '<div class="dash">';
+
+  h += '<section class="dash-hero"><div class="dh-main">' +
+    '<div class="pp-avatar">'+userInitial(u)+'</div>' +
+    '<div class="dh-meta"><h2>'+esc(userName(u))+'</h2>' +
+    '<p class="pp-lvl">'+lvl.ic+' '+__(lvl.name)+(u.role==='admin'?' · ADMIN':'')+'</p>' +
+    '<p class="dh-join">'+__({ar:'عضو منذ',en:'Member since'})+' '+esc(u.joinDate||'—')+'</p></div>' +
+    '</div>' +
+    '<div class="dh-continue">' +
+    '<div class="pp-bar" role="progressbar" aria-valuenow="'+overallPct+'" aria-valuemin="0" aria-valuemax="100"><div class="pp-bar-fill" style="width:'+overallPct+'%"></div></div>' +
+    '<div class="dh-ctxt">'+__({ar:'التقدّم الكلي',en:'Overall progress'})+': <strong>'+overallPct+'%</strong> · '+doneLessons+'/'+totalLessons+' '+__({ar:'درس',en:'lessons'})+'</div>' +
+    '<button class="btn btn-sm btn-accent" data-nav="sModule" data-level="'+ct.level+'" data-mi="'+ct.mi+'" data-li="'+ct.li+'">'+__({ar:'تابع من حيث توقفت',en:'Resume where you left'})+' ➡</button>' +
+    '</div></section>';
+
+  h += '<section class="dash-stats">' +
+    '<div class="pp-stat"><span class="pp-n">'+(u.xp||0)+'</span><span class="pp-l">XP</span></div>' +
+    '<div class="pp-stat"><span class="pp-n">🔥'+(u.streak||0)+'</span><span class="pp-l">'+__({ar:'أيام متتالية',en:'Day streak'})+'</span></div>' +
+    '<div class="pp-stat"><span class="pp-n">'+doneLessons+'</span><span class="pp-l">'+__({ar:'درس مكتمل',en:'Lessons done'})+'</span></div>' +
+    '<div class="pp-stat"><span class="pp-n">'+((u.completedModules||[]).length)+'</span><span class="pp-l">'+__({ar:'وحدة مكتملة',en:'Modules done'})+'</span></div>' +
+    '<div class="pp-stat"><span class="pp-n">'+((u.badges||[]).length)+'</span><span class="pp-l">'+__({ar:'وسام',en:'Badges'})+'</span></div>' +
+    '</section>';
+
+  h += '<section class="dash-section"><h3 class="dash-h">'+__({ar:'التقدّم حسب المستوى',en:'Progress by level'})+'</h3><div class="level-progress">';
+  h += lvls.map(k=>{
+    let lv = LV[k];
+    let mods = CM.filter(m=>m.level===k);
+    let tl = mods.reduce((s,m)=>s+m.lessons.length,0);
+    let dn = mods.reduce((s,m,mi)=>s+m.lessons.filter((_,i)=>isLessonDone(u,k,mi,i)).length,0);
+    let p = tl>0 ? Math.round(dn/tl*100) : 0;
+    let st = levelPassState(u, k);
+    return '<div class="lp-row" data-nav="sModules" data-level="'+k+'">' +
+      '<div class="lp-head"><span class="lp-ic">'+lv.ic+'</span>' +
+      '<span class="lp-name">'+__(lv.name)+'</span>' +
+      '<span class="lp-frac">'+dn+'/'+tl+'</span>' + passPill(st) + '</div>' +
+      '<div class="pp-bar"><div class="pp-bar-fill" style="width:'+p+'%"></div></div>' +
+      '</div>';
+  }).join('') + '</div></section>';
+
+  h += '<section class="dash-section"><h3 class="dash-h">'+__({ar:'الاختبارات',en:'Exams'})+'</h3><div class="exam-status">';
+  h += lvls.map(k=>{
+    let lv = LV[k];
+    let st = levelPassState(u, k);
+    return '<div class="es-row">' +
+      '<div class="es-l"><span class="lp-ic">'+lv.ic+'</span><span>'+__(lv.name)+'</span></div>' +
+      '<div class="es-r">'+passPill(st) +
+      '<button class="btn btn-sm '+(st.passed?'btn-ghost':'btn-accent')+'" onclick="startExam(\''+k+'\')">'+(st.passed?__({ar:'أعد المحاولة',en:'Retake'}):__({ar:'ابدأ',en:'Start'}))+'</button></div>' +
+      '</div>';
+  }).join('') + '</div></section>';
+
+  h += '<section class="dash-section"><h3 class="dash-h">'+__({ar:'🏅 الأوسمة',en:'🏅 Badges'})+' <span class="dash-count">'+((u.badges||[]).length)+'/'+BADGE_DEFS.length+'</span></h3><div class="badge-grid">';
   BADGE_DEFS.forEach(b=>{
-    let owned=hasBadge(u,b.id);
-    h+='<div class="badge-item'+(owned?' owned':'')+'"><div class="badge-ic">'+b.ic+'</div><div class="badge-name">'+__(b.name)+'</div><div class="badge-desc">'+__(b.desc)+'</div></div>';
+    let owned = hasBadge(u,b.id);
+    h += '<div class="badge-item'+(owned?' owned':' locked')+'"><div class="badge-ic">'+b.ic+'</div><div class="badge-name">'+__(b.name)+'</div><div class="badge-desc">'+__(b.desc)+'</div></div>';
   });
-  h+='</div></div>';
-  // Completed lessons
-  h+='<div class="profile-section"><h3>'+__({ar:'📖 تقدمي',en:'📖 My Progress'})+'</h3><div class="progress-mod-list">';
+  h += '</div></section>';
+
+  h += '<section class="dash-section"><h3 class="dash-h">'+__({ar:'تقدمي في الوحدات',en:'Module progress'})+'</h3><div class="progress-mod-list">';
   CM.forEach((m,mi)=>{
-    let lessonsDone=m.lessons.filter((_,li)=>isLessonDone(u,m.level,mi,li)).length;
-    let pct=Math.round(lessonsDone/m.lessons.length*100);
-    h+='<div class="progress-mod-item"><div class="pm-top"><span class="pm-ic">'+m.icon+'</span><span class="pm-title">'+__(m.title)+'</span><span class="pm-pct">'+lessonsDone+'/'+m.lessons.length+'</span></div>'+
+    let lvlOf = m.level;
+    let miIn = CM.filter(x=>x.level===lvlOf).indexOf(m);
+    let lessonsDone = m.lessons.filter((_,li)=>isLessonDone(u,lvlOf,miIn,li)).length;
+    let pct = Math.round(lessonsDone/m.lessons.length*100);
+    h += '<div class="progress-mod-item" data-nav="sModule" data-level="'+lvlOf+'" data-mi="'+miIn+'" data-li="0">' +
+      '<div class="pm-top"><span class="pm-ic">'+m.icon+'</span><span class="pm-title">'+__(m.title)+'</span>' +
+      '<span class="pm-pct">'+lessonsDone+'/'+m.lessons.length+'</span></div>' +
       '<div class="pm-bar"><div class="pm-fill" style="width:'+pct+'%"></div></div></div>';
   });
-  h+='</div></div>';
-  h+='<button class="btn btn-ghost" onclick="logoutUser();showAuth();rT(\'home\')" style="margin:30px auto;display:block">🚪 '+__({ar:'تسجيل الخروج',en:'Logout'})+'</button>';
-  h+='</div>';
+  h += '</div></section>';
+
+  h += '<button class="btn btn-ghost dash-logout" onclick="logoutUser();rT(\'home\')">🚪 '+__({ar:'تسجيل الخروج',en:'Logout'})+'</button>';
+  h += '</div>';
   return h;
 }
 
@@ -3020,8 +3234,8 @@ const AI = {
     {tags:['طعم','flavor','نكهة','taste','sweet','حلو','مر','bitter','حامض','sour','fruity','فواكه'],ar:'👅 **نكهات القهوة** — تختلف حسب: أصل البن، درجة التحميص، طريقة التحضير. الفواكه والتوت ← بن إثيوبي. الشوكولاتة والمكسرات ← بن برازيلي. الزهور والياسمين ← بن كيني. الحموضة الزائدة ← تحميص فاتح أو استخلاص زائد.',en:'👅 **Coffee Flavors** — Vary by: origin, roast level, brewing method. Fruits & berries ← Ethiopian. Chocolate & nuts ← Brazilian. Floral & jasmine ← Kenyan. Excess acidity ← under-roasted or over-extracted.'},
     {tags:['باريستا','barista','skill','مهارات'],ar:'👨‍🍳 **مهارات الباريستا** — 1) ضبط الطاحونة (Grinder Calibration) 2) توزيع البن (Distribution) 3) الضغط (Tamping) بقوة ~15kg 4) تحضير الإسبريسو 5) تبخير الحليب 6) اللاتيه آرت. أكاديمية الأيادي البيضاء بتعلمك كل ده! 💪',en:'👨‍🍳 **Barista Skills** — 1) Grinder Calibration 2) Distribution 3) Tamping (~15kg pressure) 4) Espresso pulling 5) Milk steaming 6) Latte Art. White Hands Academy teaches all of this! 💪'},
     {tags:['طحنة','grind','grind size','ناعم','خشن','coarse'],ar:'⚙️ **الطحنة** — حجم الطحن يحدد سرعة الاستخلاص. ناعم جداً ← إبريك (Turkish). ناعم ← إسبريسو. متوسط ← V60. متوسط خشن ← Chemex. خشن ← French Press. خشن جداً ← Cold Brew.',en:'⚙️ **Grind Size** — Determines extraction speed. Extra fine ← Turkish. Fine ← Espresso. Medium ← V60. Medium-coarse ← Chemex. Coarse ← French Press. Extra coarse ← Cold Brew.'},
-    {tags:['ماء','water','نسبة','ratio'],ar:'💧 **الماء** — 98% من فنجان القهوة! TDS مثالي: 100-150ppm. كلوريد الكالسيوم والمغنيسيوم يساعدان في الاستخلاص. النسبة الذهبية: 60g بن / 1 لتر ماء (لـ V60). للإسبريسو: 1:2 (بن:ماء) = 18g بن → 36g إسبريسو.',en:'💧 **Water** — 98% of your coffee cup! Ideal TDS: 100-150ppm. Calcium and magnesium help extraction. Golden ratio: 60g coffee / 1L water (for V60). For espresso: 1:2 (coffee:water) = 18g → 36g espresso.'},
-    {tags:['شهادة','certificate','cert','اعتماد'],ar:'📜 **الشهادات** — أكاديمية الأيادي البيضاء تمنح شهادات إتمام لكل مستوى (A, B, C) بعد اجتياز الاختبارات. الشهادات معتمدة على منهج SCA العالمي. أظهر مهاراتك واحصل على شهادتك! 🎓',en:'📜 **Certificates** — White Hands Academy awards completion certificates for each level (A, B, C) after passing exams. Certificates are SCA-aligned. Show your skills and earn your certificate! 🎓'},
+    {tags:['ماء','water','نسبة','ratio'],ar:'💧 **الماء** — 98% من فنجان القهوة! TDS مثالي: 150ppm (المدى المقبول 75-250ppm). كلوريد الكالسيوم والمغنيسيوم يساعدان في الاستخلاص. النسبة الذهبية: 60g بن / 1 لتر ماء (لـ V60). للإسبريسو: 1:2 (بن:ماء) = 18g بن → 36g إسبريسو.',en:'💧 **Water** — 98% of your coffee cup! Ideal TDS: 150ppm (acceptable 75-250ppm). Calcium and magnesium help extraction. Golden ratio: 60g coffee / 1L water (for V60). For espresso: 1:2 (coffee:water) = 18g → 36g espresso.'},
+    {tags:['شهادة','certificate','cert','اعتماد'],ar:'📜 **الشهادات** — أكاديمية الأيادي البيضاء تمنح شهادات إتمام لكل مستوى (A, B, C) بعد اجتياز الاختبارات. الشهادات صادرة عن الأكاديمية بعد استيفاء متطلبات كل مستوى. أظهر مهاراتك واحصل على شهادتك! 🎓',en:'📜 **Certificates** — White Hands Academy awards completion certificates for each level (A, B, C) after passing exams. Certificates are issued by the Academy upon completing its requirements. Show your skills and earn your certificate! 🎓'},
     {tags:['مستوى','level','levels','levels a','levels b','levels c'],ar:'📚 **المستويات:** A (مبتدئ): أساسيات القهوة، أصل البن، تحضير بسيط. B (متوسط): علم التحميص، الإسبريسو، اللاتيه. C (متقدم): تحكيم القهوة، كابينج، إدارة مقهى. ابدأ من A وانتقل للاحتراف!',en:'📚 **Levels:** A (Beginner): Coffee basics, bean origins, simple brewing. B (Intermediate): Roasting science, espresso, latte art. C (Advanced): Coffee judging, cupping, cafe management. Start from A and level up!'},
     {tags:['كابينج','cupping','tasting','تذوق'],ar:'🧪 **الكابينج** — التحكيم الاحترافي للقهوة. تطبيق بروتوكول SCA: تقييم الرائحة (Fragrance/Aroma)، النكهة (Flavor)، الحموضة (Acidity)، القوام (Body)، التوازن (Balance)، النهاية (Aftertaste). كل صفة من 0-10.',en:'🧪 **Cupping** — Professional coffee judging. SCA protocol: evaluate Fragrance/Aroma, Flavor, Acidity, Body, Balance, Aftertaste. Each attribute scored 0-10.'},
     {tags:['معالجة','processing','مغسول','washed','طبيعي','natural','عسل','honey'],ar:'🫘 **طرق المعالجة:** المغسول (Washed): نظيف، حموضة عالية. الطبيعي (Natural): فواكه، حلاوة، ثقل. العسل (Honey): وسط بينهم. كل طريقة بتأثر على طعم القهوة النهائي.',en:'🫘 **Processing Methods:** Washed: clean, high acidity. Natural: fruity, sweet, heavy body. Honey: in between. Each method affects the final cup taste.'},
@@ -3057,15 +3271,15 @@ const AI = {
   },
   init(){
     document.body.insertAdjacentHTML('beforeend',
-      '<button class="ai-btn" id="aiBtn" onclick="AI.toggle()" title="🧠 باريستا الذكي">🧠</button>'+
+      '<button class="ai-btn" id="aiBtn" onclick="AI.toggle()" title="🧠 باريستا الذكي" aria-label="' + __({ar:'مساعد القهوة الذكي',en:'Coffee assistant'}) + '">🧠</button>'+
       '<div class="ai-panel" id="aiPanel">'+
         '<div class="ai-hdr"><span>🧠</span> '+__({ar:'باريستا الذكي',en:'Barista AI'})+' <span style="font-size:.6rem;opacity:.5;font-weight:400">v1.0</span>'+
-          '<button class="ai-close" onclick="AI.toggle()">✕</button></div>'+
+          '<button class="ai-close" onclick="AI.toggle()" aria-label="' + __({ar:'إغلاق',en:'Close'}) + '">✕</button></div>'+
         '<div class="ai-msgs" id="aiMsgs"></div>'+
         '<div class="ai-chips" id="aiChips"></div>'+
         '<div class="ai-inp-wrap">'+
-          '<input class="ai-inp" id="aiInp" placeholder="'+__({ar:'اسأل عن القهوة...',en:'Ask about coffee...'})+'" onkeydown="if(event.key===\'Enter\')AI.send()">'+
-          '<button class="ai-send" onclick="AI.send()">➤</button></div></div>'
+          '<input class="ai-inp" id="aiInp" aria-label="' + __({ar:'اسأل عن القهوة',en:'Ask about coffee'}) + '" placeholder="'+__({ar:'اسأل عن القهوة...',en:'Ask about coffee...'})+'" onkeydown="if(event.key===\'Enter\')AI.send()">'+
+          '<button class="ai-send" onclick="AI.send()" aria-label="' + __({ar:'إرسال',en:'Send'}) + '">➤</button></div></div>'
     );
     this.chips=[{ar:'☕ الإسبريسو',en:'☕ Espresso'},{ar:'🥃 V60',en:'🥃 V60'},{ar:'🔥 التحميص',en:'🔥 Roasting'},{ar:'🌱 أرابيكا',en:'🌱 Arabica'},{ar:'🎨 لاتيه آرت',en:'🎨 Latte Art'},{ar:'⚙️ الطحنة',en:'⚙️ Grind Size'}];
     this.renderChips();
@@ -3135,12 +3349,15 @@ document.addEventListener('keydown',function(e){
   if(_seq===_magic){_seq='';setLang(lang==='ar'?'en':'ar');to(lang==='ar'?'🌐 Switched to English':'🌐 تم التبديل للعربية')}
 });
 (function(){
+  initTheme();
   initLoading();
   initParticles();
   initSmoothScroll();
   initFirebase();
   let ua = navigator.language || navigator.userLanguage || 'en';
-  setLang(ua.startsWith('ar') ? 'ar' : 'en');
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('wha_lang'); } catch(e){}
+  setLang((savedLang === 'ar' || savedLang === 'en') ? savedLang : (ua.startsWith('ar') ? 'ar' : 'en'));
   // Force re-login for all users (new approval system)
   let ver=localStorage.getItem('wha_auth_v');
   if(ver!=='4'){
@@ -3154,13 +3371,16 @@ document.addEventListener('keydown',function(e){
     localStorage.setItem('wha_auth_v','4');
   }
   let u=getCurUser();
-  updateHeaderUser();
-  if(!u||u.role==='pending'||u.role==='banned'){
-    if(u&&u.role==='banned') localStorage.removeItem('wha_curUser');
-    showAuth();
-  } else {
-    rT('home');
+  if(!u){
+    u={id:'guest_'+Date.now(), name:'زائر', email:'guest@local', role:'guest', xp:0, streak:0, lastLogin:'', levelIdx:0, completedLessons:[], completedModules:[], passedExams:[], badges:[], perfectScores:[], joinDate:todayStr(), lessonTimestamps:[]};
+    saveCurUser(u);
   }
+  if(u.role==='banned'){
+    u.role='guest';
+    saveCurUser(u);
+  }
+  updateHeaderUser();
+  rT('home');
   initUI();
   setTimeout(()=>{AI.init()},400);
 })();
