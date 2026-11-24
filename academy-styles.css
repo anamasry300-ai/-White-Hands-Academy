@@ -2659,3 +2659,21 @@ a.ref-title:hover{text-decoration:underline}
 .rv-bad .rv-mark{color:#e74c3c}
 .rv-line{color:var(--text-muted);font-size:var(--fs-xs);margin-top:2px}
 .rv-line strong{color:var(--text);font-weight:700}
+
+/* ===== Practice Lab ===== */
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--sp-4,16px);margin-bottom:var(--sp-5,24px)}
+.lab-card{background:var(--surface,#fff);border:1px solid var(--line,rgba(0,0,0,.12));border-radius:var(--r-3,14px);padding:16px;margin-bottom:12px}
+.lab-card label{display:block;margin:8px 0;font-weight:600}
+.lab-card select,.lab-card input[type=number]{display:block;width:100%;margin-top:4px;padding:10px;border-radius:8px;border:1px solid var(--line,rgba(0,0,0,.2));background:var(--surface-2,#fff);color:inherit;font:inherit}
+.lab-out{font-size:1.15rem;font-weight:700;color:var(--accent-strong,#9c7a1f);margin:10px 0}
+.lab-note{font-size:.85rem;opacity:.8;margin:6px 0}
+.lab-timer{font-size:2.6rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;padding:12px 0}
+.lab-timer.lab-ok{color:var(--ok,#2e7d32)}
+.lab-row{display:flex;gap:8px;justify-content:center}
+.lab-h{margin:24px 0 12px}
+.lab-prog{font-size:.85rem;font-weight:600;color:var(--accent-strong,#9c7a1f);margin-inline-start:8px}
+.lab-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.lab-chk{display:flex;gap:8px;align-items:flex-start;font-weight:400!important}
+.lab-chk input{margin-top:5px;min-width:18px;min-height:18px}
+.lab-card summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lab-log{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line,rgba(0,0,0,.2));background:var(--surface-2,#fff);color:inherit;font:inherit}

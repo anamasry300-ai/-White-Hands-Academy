@@ -1,9 +1,10 @@
-const CACHE = 'wha-v10';
+const CACHE = 'wha-v11';
 const FILES = [
   '.',
   'index.html',
   'academy-script.js',
   'academy-styles.css',
+  'lab.js',
   'manifest.json'
 ];
 const LOCAL_IMGS = [

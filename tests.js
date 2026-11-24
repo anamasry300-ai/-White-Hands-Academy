@@ -3,7 +3,7 @@ const vm = require('vm');
 const fs = require('fs');
 const path = require('path');
 
-const BASE = 'C:\\Users\\Acer\\OneDrive\\Desktop\\academy';
+const BASE = __dirname;
 const SCRIPT = path.join(BASE, 'academy-script.js');
 const CERT_SRC = fs.readFileSync(SCRIPT, 'utf8');
 

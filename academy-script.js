@@ -2342,6 +2342,7 @@ function rT(tab){
     {id:'home',ic:'🏠',ar:'الرئيسية',en:'Home'},
     {id:'curriculum',ic:'📚',ar:'المنهج',en:'Curriculum'},
     {id:'journey',ic:'☕',ar:'رحلة القهوة',en:'Coffee Journey'},
+    ...(typeof sLab==='function'?[{id:'lab',ic:'🧪',ar:'المختبر العملي',en:'Practice Lab'}]:[]),
     {id:'exams',ic:'📝',ar:'الاختبارات',en:'Exams'},
     {id:'profile',ic:'⭐',ar:'ملفي',en:'Profile'},
     ...(isAdm?[{id:'admin',ic:'⚙️',ar:'الإدارة',en:'Admin'}]:[])
@@ -2353,10 +2354,12 @@ function rT(tab){
     if(curTab === 'home') $('root').innerHTML = sHome();
     else if(curTab === 'curriculum') $('root').innerHTML = sCurriculum();
     else if(curTab === 'journey') $('root').innerHTML = sJourney();
+    else if(curTab === 'lab' && typeof sLab==='function') $('root').innerHTML = sLab();
     else if(curTab === 'exams') $('root').innerHTML = sExams();
     else if(curTab === 'profile') $('root').innerHTML = sProfile();
     else if(curTab === 'admin') $('root').innerHTML = sAdmin();
     setTimeout(initUI,100);
+    if(typeof labInit==='function') setTimeout(labInit,120);
   });
 }
 
