@@ -2612,7 +2612,11 @@ function sModule(level, mi, li){
     '<button data-nav="sModule" data-level="' + level + '" data-mi="' + mi + '" data-li="0">' + __(m.title) + '</button><span class="cr-sep">/</span>' +
     '<span class="cr-cur">' + (li + 1) + '. ' + __(l.title) + '</span></nav>';
   let rmin = readingMinutes(story + body);
-  let main = '<div class="ls-main">' + crumb + '<div class="ls-hero" style="background-image:url('+hero+')"><div class="ls-hero-ov"></div><div class="ls-hero-inner"><div class="ls-badge">' + lv.ic + ' ' + __(lv.name) + ' / ' + __(m.title) + '</div><h2>' + __(l.title) + '</h2>' +
+  let art = (window.lessonArt ? window.lessonArt(m.id + '-' + li, lang) : '');
+  let heroTag = art
+    ? '<div class="ls-hero ls-hero-art-on">' + art
+    : '<div class="ls-hero" style="background-image:url('+hero+')">';
+  let main = '<div class="ls-main">' + crumb + heroTag + '<div class="ls-hero-ov"></div><div class="ls-hero-inner"><div class="ls-badge">' + lv.ic + ' ' + __(lv.name) + ' / ' + __(m.title) + '</div><h2>' + __(l.title) + '</h2>' +
     '<div class="ls-meta"><span>' + __({ar:'الدرس',en:'Lesson'}) + ' ' + (li + 1) + '/' + total + '</span><span>·</span><span>⏱ ' + rmin + ' ' + __({ar:'دقيقة قراءة',en:'min read'}) + '</span></div></div></div>' +
     '<div class="ls-body">' + (story + body || '<p class="empty-msg">' + __({ar:'جاري تجهيز المحتوى...',en:'Preparing content...'}) + '</p>') + '</div>' +
     '<div class="ls-nav"><div class="ls-nav-inner">' +

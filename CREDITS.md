@@ -53,6 +53,19 @@ and is the recommended next step.
 | Ambient cafe sound (`toggleAmbient`) | Generated in the browser with the Web Audio API. No audio file is downloaded. | None needed (original) |
 | Coffee Odyssey text and sources | Written for this project from the 40 sources listed in `journey-data.js` (object `S`) | Project content |
 
+### 3.4 Lesson header illustrations / رسومات رؤوس الدروس
+
+Every lesson header is an original vector illustration drawn in code in `lesson-art.js`:
+no photograph, no stock art, no third-party asset. Each lesson key (for example `A1-1`)
+maps deterministically to its own composition of hand-drawn SVG props — cup, portafilter,
+machine, roaster drum, dripper, cupping bowl, flavour wheel, chart, coins, pitcher, sack,
+leaf, route — so the same lesson always shows the same picture and two lessons never
+look alike. Licence: none needed (original work in this repository). The credit line
+"رسم أصلي · أكاديمية الأيادي البيضاء" is rendered inside each header.
+
+Inline photos inside lesson bodies (`images/*.jpg`) are a separate case and are still
+unverified for licence; see section 1.
+
 ---
 
 ## 4. Third-party requests the site makes / الطلبات الخارجية
