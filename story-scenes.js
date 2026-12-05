@@ -49,11 +49,11 @@
        '<path d="M-6 18 v16 M6 18 v16" stroke="#4a5a44" stroke-width="5" stroke-linecap="round"/>'+
        '<path d="M10 -8 l18 -10" stroke="#c8a97a" stroke-width="4" stroke-linecap="round"/></g>';
     /* goats */
-    function goat(x,y,f){ return '<g class="sc-goat" transform="translate('+x+' '+y+')" style="--f:'+f+'">'+
+    function goat(x,y,f){ return '<g class="sc-goat" transform="translate('+x+' '+y+')" style="--f:'+f+'"><g class="goatIn">'+
       '<ellipse rx="13" ry="8" fill="#d9d3c8"/><circle cx="-13" cy="-6" r="6" fill="#e7e2d8"/>'+
       '<path d="M-16 -11 l-3 -7 M-11 -11 l1 -7" stroke="#9a927f" stroke-width="2"/>'+
       '<path d="M-7 8 v7 M-2 8 v7 M6 8 v7 M11 8 v7" stroke="#c3bcae" stroke-width="2.4" stroke-linecap="round"/>'+
-      '<path d="M13 -2 q7 -2 6 -8" stroke="#c3bcae" stroke-width="2.4" fill="none"/></g>'; }
+      '<path d="M13 -2 q7 -2 6 -8" stroke="#c3bcae" stroke-width="2.4" fill="none"/></g></g>'; }
     s+=goat(140,146,1)+goat(182,152,2)+goat(220,144,3);
     s+='<g class="sc-bubble" opacity="0"><rect x="150" y="26" width="180" height="66" rx="12" fill="#1f2530" stroke="rgba(212,168,90,.35)"/>'+
        '<text x="240" y="50" fill="'+GOLD+'" font-size="11" text-anchor="middle" class="sc-b1">1671</text>'+
@@ -185,6 +185,16 @@
         s2.querySelector('.sc-b1').textContent='1671';
         s2.querySelector('.sc-b2').textContent=T('أقدم نسخة مطبوعة — روما','earliest printed version — Rome');
         hint(s2,on?T('اضغط على الراعي','Tap the herder'):T('الحكاية مسجّلة 1671، والاسم 1882 — أسطورة.','Story printed 1671, name 1882 — a legend.'));
+        if(window.__storyMark) window.__storyMark(2);
+      });
+      /* tap a goat: it dances, because this chapter is the legend, and legends dance */
+      s2.querySelectorAll('.sc-goat').forEach(function(g){
+        g.addEventListener('click',function(ev){
+          ev.stopPropagation();
+          g.classList.remove('dance'); void g.getBoundingClientRect(); g.classList.add('dance');
+          hint(s2,T('الجدي بيرقص؟ دي حكاية مسجّلة في 1671 — أسطورة، مش سجل.','The goat dances? That story was printed in 1671 — a legend, not a record.'));
+          if(window.__storyMark) window.__storyMark(2);
+        });
       });
     }
 
@@ -196,7 +206,7 @@
       hint(s3,T('اسحب القارب من كافا للمخا','Drag the boat from Kaffa to Mocha'));
       function setP(v){ p=Math.max(0,Math.min(1,v)); var pt=path3.getPointAtLength(L3*p);
         boat.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
-        if(p>0.45) hint(s3,T('اليمن: أول فنجان موثّق، القرن ١٥.','Yemen: the first documented cup, 15th century.'));
+        if(p>0.45){ hint(s3,T('اليمن: أول فنجان موثّق، القرن ١٥.','Yemen: the first documented cup, 15th century.')); if(window.__storyMark) window.__storyMark(3); }
         else hint(s3,T('اسحب القارب من كافا للمخا','Drag the boat from Kaffa to Mocha'));
       }
       var drag=false;
@@ -217,6 +227,7 @@
           g.querySelector('.sc-fill').setAttribute('opacity','1');
           g.querySelector('.sc-steam').setAttribute('opacity','.9');
           hint(s4,T('قهوة تركية: من غير ضغط ومن غير فلتر — التفل في القاع.','Turkish coffee: no pressure, no filter — grounds at the bottom.'));
+          if(window.__storyMark) window.__storyMark(4);
         });
       });
     }
@@ -238,6 +249,7 @@
           s5.querySelector('.sc-ct').textContent=d[0];
           s5.querySelector('.sc-cs').textContent=d[1];
           hint(s5,T('كل مدينة ليها مصدرها تحت الفصل.','Each city has its source under the chapter.'));
+          if(window.__storyMark) window.__storyMark(5);
         });
       });
     }
@@ -251,12 +263,14 @@
       function setQ(v){ q=Math.max(0,Math.min(0.93,v)); var pt=path6.getPointAtLength(L6*q);
         seed.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
         yr.textContent = q<0.34?'1720':(q<0.7?'1728':'1727');
-        if(q>0.8) hint(s6,T('البرازيل: البذور وصلت 1727، والتصدير الحقيقي بعد ~80 سنة.','Brazil: seeds arrived 1727, real exports about 80 years later.'));
+        if(q>0.72){ hint(s6,T('البرازيل: البذور وصلت 1727، والتصدير الحقيقي بعد ~80 سنة.','Brazil: seeds arrived 1727, real exports about 80 years later.')); if(window.__storyMark) window.__storyMark(6); }
         else hint(s6,T('اسحب الشتلة عبر المحيط','Drag the seedling across the ocean'));
       }
       function mv(ev){ if(!drag6) return; var r=s6.getBoundingClientRect(); var x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
         setQ((x/r.width)*340/340); ev.preventDefault(); }
-      seed.addEventListener('pointerdown',function(){drag6=true});
+      function down6(ev){ drag6=true; mv(ev); }
+      seed.addEventListener('pointerdown',down6);
+      s6.addEventListener('pointerdown',down6);
       s6.addEventListener('pointermove',mv);
       s6.addEventListener('pointerup',function(){drag6=false});
       s6.addEventListener('pointerleave',function(){drag6=false});
@@ -274,6 +288,7 @@
         shot.setAttribute('opacity',pulled?'1':'0');
         cre.setAttribute('opacity',pulled?'1':'0');
         hint(s7,pulled?T('٩ بار: الكريما بتظهر، والقوام زي العسل الدافي.','9 bar: crema appears, body like warm honey.'):T('اسحب الرافعة لتحت','Pull the lever down'));
+        if(pulled && window.__storyMark) window.__storyMark(7);
       }
       lev.addEventListener('click',pull);
       lev.style.transition='transform .5s cubic-bezier(.2,.7,.2,1)';

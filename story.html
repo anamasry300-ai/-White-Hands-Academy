@@ -107,6 +107,33 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
 .sc-fill,.sc-steam,.sc-shot,.sc-crema2{transition:opacity .5s ease}
 .sc-bubble,.sc-card{transition:opacity .4s ease}
 .sc-hint{opacity:.85}
+/* the thread, the roast, the beans you collect, your own cup */
+.thread{position:fixed;top:0;inset-inline-end:3px;width:14px;height:100vh;pointer-events:none;z-index:5}
+.thread svg{width:100%;height:100%;display:block}
+.thread .tbead{position:absolute;inset-inline-end:1px;top:0;width:9px;height:13px;border-radius:50%;
+  background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg) translateY(-50%);
+  box-shadow:0 0 10px rgba(212,168,90,.55)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:var(--roast,0);transition:opacity .5s ease;
+  background:radial-gradient(120% 80% at 50% 108%,rgba(122,66,20,.7),rgba(122,66,20,0) 62%),
+             radial-gradient(110% 70% at 50% -12%,rgba(212,168,90,.22),rgba(212,168,90,0) 66%)}
+@media(max-width:340px){.thread{display:none}}
+.cupsvg{display:block;width:100%;height:auto;touch-action:manipulation}
+.marks{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px;font-size:.82rem;color:var(--ink-dim)}
+.marks .mr{display:inline-flex;gap:6px}
+.marks i{width:10px;height:14px;border-radius:50%;background:rgba(255,255,255,.10);display:inline-block;
+  transition:background .35s ease,box-shadow .35s ease}
+.marks i.on{background:linear-gradient(145deg,#e8c070,#a87c28);box-shadow:0 0 8px rgba(212,168,90,.5)}
+.pour{min-width:230px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pour.again{background:transparent;color:var(--gold);border-color:rgba(212,168,90,.5)}
+.crema-code{font-size:.82rem;color:var(--ink-dim);min-height:1.5em;margin-top:10px}
+.crema-code b{color:var(--gold)}
+#sc-8 .rp{transform-box:fill-box;transform-origin:center;opacity:0}
+#sc-8.pouring .rp{animation:rip 1.4s ease-out infinite}
+#sc-8.pouring .rp2{animation-delay:.55s}
+@keyframes rip{0%{transform:scale(.2);opacity:.8}100%{transform:scale(1.15);opacity:0}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-7px) rotate(-4deg)}62%{transform:translateY(-2px) rotate(3deg)}}
+.sc-goat.dance .goatIn{animation:hop .5s ease-in-out 4}
+
 /* print = brochure */
 @media print{
   @page{size:A4;margin:14mm}
@@ -118,6 +145,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   .ev{color:#444!important;border-color:#bbb} .ev i{background:#666!important;color:#fff}
   .act{display:none}
   .scene{display:none}
+  .thread,body::before,.finale{display:none!important}
   .reveal{opacity:1!important;transform:none!important}
   main{padding:0}
   .brochure{display:block!important;border:1px solid #ccc;background:#fff;border-radius:0;padding:8mm;margin:0}
@@ -325,6 +353,18 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
     </div>
   </section>
 
+  <!-- your own cup: the interactive finale -->
+  <section class="act reveal finale no-print" id="finale">
+    <div class="tag" data-ar="خاتمة تفاعلية" data-en="Interactive finale">خاتمة تفاعلية</div>
+    <h2 data-ar="اعمل فنجانك إنت" data-en="Pour your own cup">اعمل فنجانك إنت</h2>
+    <p data-ar="فضل ضاغط على الزرار وشوف الفنجان بيتملى. لما يتملى، الكريما بتتكوّن بنقشة بتتولد دلوقتي في المتصفح — مش هتتكرر تاني."
+       data-en="Hold the button and watch the cup fill. When it is full, the crema forms a pattern generated in your browser right now — it will not repeat.">فضل ضاغط على الزرار وشوف الفنجان بيتملى. لما يتملى، الكريما بتتكوّن بنقشة بتتولد دلوقتي في المتصفح — مش هتتكرر تاني.</p>
+    <div class="marks"><span class="mr" id="markRow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="markLabel" class="mlabel"></span></div>
+    <div class="scene cup" id="sc-8"></div>
+    <button class="btn g pour" id="pourBtn" type="button">اضغط وفضل ضاغط</button>
+    <p class="crema-code" id="cremaCode" aria-live="polite"></p>
+  </section>
+
   <!-- brochure -->
   <section class="brochure reveal" id="brochure">
     <div class="tag" data-ar="بروشور تعريفي" data-en="Introduction">بروشور تعريفي</div>
@@ -358,6 +398,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
 </footer>
 
 <script src="story-scenes.js"></script>
+<script src="story-magic.js"></script>
 <script>
 (function(){
   var lang='ar';
