@@ -465,6 +465,9 @@ const PHOTOS={
 // Local image path builder — checks images/ folder first, falls back to Unsplash
 const LOCAL_IMGS=new Set(['A0','A1','A2','A3','aerial','affogato','aroma','B1','B2','B3','barista','barista_work','beans','beans_tree','bezzera_patent','blossom','brazil_smuggle','brew','C1','C2','C3','cafe','cappuccino','chemex','cherry','coffee_bags','coffee_map','coffee_shop','coffee_story','coffee_timeline','coldbrew','comparison','cortado','cup','cupping','espresso','espresso_gen','espresso_mod','espresso_success','ethiopian','ethiopian_ceremony','farm','filter','flatwhite','fresh_roast','gaggia_lever','grinder','harvest','j0','j1','j10','j2','j3','j4','j5','j6','j7','j8','j9','journey','kaldy','kaldy_monk','lab','latte','macchiato','map','mecca_cafe','mocha_drink','moka','ottoman_cafe','plantation','processing','processing_methods','roast','roastery','sustainability','team','turkish','turkish_cup','turkish_delight','v60','vienna_siege','water']);
 function imgPath(key,w=600,q=80){
+  /* Every picture in the app is now original art drawn in lesson-art.js.
+     No stock photos, no local images of unknown origin: one licence story for the whole site. */
+  if(window.artURI) return window.artURI(key);
   if(LOCAL_IMGS.has(key)) return 'images/'+key+'.jpg';
   let id=PHOTOS[key]||'photo-1509042239860-f550ce710b93';
   return 'https://images.unsplash.com/'+id+'?w='+w+'&q='+q+'&auto=format'

@@ -175,16 +175,15 @@
     return out;
   }
 
-  function art(key, lang){
+  function sceneInner(key){
     var p=PAL[(key||'A')[0]]||PAL.A;
     var seed=hash(key||'A1-1');
     var r=maker(seed);
     var pool=POOL[(key||'A')[0]]||POOL.A;
-    var n=3, used=[], props='';
+    var used=[], props='';
     var xs=[170,400,630];
-    for(var i=0;i<n;i++){
-      var idx=Math.floor(r()*pool.length);
-      var guard=0;
+    for(var i=0;i<3;i++){
+      var idx=Math.floor(r()*pool.length), guard=0;
       while(used.indexOf(idx)>=0 && guard++<12){ idx=Math.floor(r()*pool.length); }
       used.push(idx);
       var scale=0.72+r()*0.3;
@@ -195,10 +194,25 @@
       floaters+=g(90+r()*620,50+r()*110,0.3+r()*0.22,
         '<g class="la-bob" style="animation-delay:'+(j*0.7).toFixed(1)+'s"><ellipse rx="18" ry="12" fill="'+p.acc+'" opacity=".22"/><path d="M-14 2 q14 -12 28 0" stroke="'+p.acc2+'" stroke-opacity=".35" stroke-width="2" fill="none"/></g>');
     }
-    var svg='<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+bg(p,seed)+floaters+props+'</svg>';
+    return {p:p, seed:seed, body:bg(p,seed)+floaters+props};
+  }
+
+  function art(key, lang){
+    var sc=sceneInner(key);
+    var svg='<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+sc.body+'</svg>';
     var credit=(lang==='en')?'Original illustration · White Hands Academy':'رسم أصلي · أكاديمية الأيادي البيضاء';
     return '<div class="ls-hero-art">'+svg+'<span class="la-credit">'+credit+'</span></div>';
   }
+
+  /* A standalone SVG as a data URI, for every place the app used to load a photo.
+     Same art system, so cards and figures stop borrowing images nobody licensed. */
+  window.artURI=function(key){
+    var sc=sceneInner(key||'A1-1');
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" '+
+      'preserveAspectRatio="xMidYMid slice">'+sc.body+'</svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+      .replace(/\(/g,'%28').replace(/\)/g,'%29').replace(/'/g,'%27');
+  };
 
   window.lessonArt=art;
 })();
