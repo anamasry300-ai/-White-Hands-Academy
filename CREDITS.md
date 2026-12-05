@@ -13,7 +13,7 @@ must be confirmed or replaced before the site is used commercially.
 
 ## 1. Photographs / الصور
 
-### 1.1 Local files in `images/` (83 files) — **unverified**
+### 1.1 Local files in `images/` (83 files) — **unverified, not displayed anywhere in the app**
 No source, photographer or licence is recorded anywhere in the repository for these
 files. They were added before this record existed.
 
@@ -63,8 +63,12 @@ leaf, route — so the same lesson always shows the same picture and two lessons
 look alike. Licence: none needed (original work in this repository). The credit line
 "رسم أصلي · أكاديمية الأيادي البيضاء" is rendered inside each header.
 
-Inline photos inside lesson bodies (`images/*.jpg`) are a separate case and are still
-unverified for licence; see section 1.
+Inline figures inside lesson bodies used to load `images/*.jpg`. They are now drawn by the
+same art system: every inline figure is an original SVG data-URI built by `lesson-art.js`,
+and nothing in the app requests an image file at runtime. Verified by watching network
+requests on the home, curriculum, module and lesson screens: zero requests to `images/`
+or to any stock photo host. The 83 files in `images/` still sit in the repository and are
+still **unverified** for licence, but no screen displays them; see section 1.
 
 ---
 
