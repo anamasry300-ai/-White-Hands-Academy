@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الوحدة ١: الإسبريسو — أكاديمية الأيادي البيضاء</title>
+<meta name="description" content="درس الإسبريسو: إيه هو، تاريخه، والتركش كوفي جنبه، ومشروبات الإسبريسو، ومعمل تفاعلي تجرّب فيه المتغيّرات وتشوف النتيجة.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#14161c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'%3E%3Cellipse cx='40' cy='50' rx='18' ry='26' fill='%23d4a85a' transform='rotate(-10,40,50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1115;--surface:#1a1d24;--surface2:#20242c;--ink:#f2ede3;--ink-dim:#a8a29a;
+  --gold:#d4a85a;--gold2:#b8912f;--line:rgba(212,168,90,.18);
+  --green:#5fbf8a;--amber:#e0b34a;--orange:#e08a4a;--grey:#8b93a1;--maxw:760px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b1f27 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--ink);font-family:'Cairo','Inter',system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+[dir="ltr"] body{font-family:'Inter','Cairo',system-ui,sans-serif;line-height:1.7}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(212,168,90,.35)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+#prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:50}
+.bar{position:sticky;top:0;z-index:40;background:rgba(15,17,21,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.bar-in{max-width:960px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem;border:0;color:var(--ink)}
+.bean{width:22px;height:30px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg);flex:0 0 auto}
+.sp{flex:1}
+.btn{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;
+  font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.07)}
+.btn.g{background:var(--gold);color:#1a1200;border-color:transparent}
+header.hero{padding:56px 0 30px;text-align:center}
+.kicker{color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(1.9rem,6.4vw,2.9rem);line-height:1.2;margin:.35em 0 .3em;font-weight:900}
+.sub{color:var(--ink-dim);font-size:1rem;max-width:34rem;margin:0 auto}
+.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.ev{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 11px;
+  border:1px solid currentColor;white-space:nowrap}
+.ev i{font-style:normal;width:15px;height:15px;border-radius:50%;display:inline-grid;place-items:center;font-size:.6rem;color:#101216}
+.ev-doc{color:var(--green)}.ev-doc i{background:var(--green)}
+.ev-legend{color:var(--amber)}.ev-legend i{background:var(--amber)}
+.ev-contested{color:var(--orange)}.ev-contested i{background:var(--orange)}
+.ev-unv{color:var(--grey)}.ev-unv i{background:var(--grey)}
+main{padding:10px 0 40px}
+.act{padding:40px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.act-n .num{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:800;color:var(--gold2);border:1px solid var(--line);
+  border-radius:8px;padding:2px 9px;display:inline-block;margin-bottom:8px}
+.act h2{font-size:clamp(1.3rem,4.3vw,1.8rem);margin:.1em 0 .2em;font-weight:900;line-height:1.3}
+.act p{margin:.85em 0;color:#e7e2d8}
+.act p.lead{font-size:1.05rem;color:var(--ink)}
+blockquote{margin:22px 0;border-inline-start:3px solid var(--gold);padding:4px 0 4px 18px;color:#efe9dd;font-size:.98rem}
+[dir="ltr"] blockquote{padding-left:18px}
+blockquote cite{display:block;color:var(--ink-dim);font-size:.8rem;font-style:normal;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.srcs{font-size:.8rem;color:var(--ink-dim);margin-top:8px}
+.srcs ul{margin:6px 0 0;padding-inline-start:18px}
+.srcs li{margin:3px 0}
+/* lab */
+.lab{margin:24px 0 6px;background:linear-gradient(180deg,#191d24,#14171d);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.lab h3{margin:.1em 0 .1em;font-size:1.15rem;font-weight:900}
+.lab .hint{color:var(--ink-dim);font-size:.85rem;margin:0 0 16px}
+.ctl{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:8px;min-height:34px}
+.row label{flex:0 0 7.4rem;font-size:.8rem;font-weight:700;color:#d9d3c8;line-height:1.3}
+.row input[type=range]{flex:1 1 auto;min-width:0}
+.row output{flex:0 0 3.1rem;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:800;color:var(--gold);text-align:end}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:rgba(255,255,255,.13)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold);
+  border:3px solid #14171d;box-shadow:0 0 0 1px var(--gold);margin-top:-7px}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.13)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid #14171d}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
+.ro{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;text-align:center}
+.ro b{display:block;font-family:'Inter',sans-serif;font-size:1.15rem;font-weight:800;color:var(--gold);line-height:1.2}
+.ro span{font-size:.72rem;color:var(--ink-dim)}
+.verdict{border-radius:14px;padding:14px 16px;border:1px solid;margin-bottom:12px}
+.verdict .v{font-weight:900;font-size:1.02rem;margin-bottom:4px}
+.verdict ul{margin:8px 0 0;padding-inline-start:18px;font-size:.87rem;line-height:1.7}
+.v-under{color:#f0c27a;border-color:rgba(240,194,122,.45);background:rgba(240,194,122,.07)}
+.v-over{color:#e08a4a;border-color:rgba(224,138,74,.45);background:rgba(224,138,74,.07)}
+.v-ok{color:#5fbf8a;border-color:rgba(95,191,138,.45);background:rgba(95,191,138,.07)}
+.cupwrap{display:flex;align-items:flex-end;gap:16px;margin:6px 0 14px}
+.cup{width:78px;height:64px;border-radius:0 0 26px 26px;border:3px solid #3a3f49;border-top:0;position:relative;overflow:hidden;background:#12151a;flex:0 0 auto}
+.cup .liq{position:absolute;inset:auto 0 0 0;height:70%;background:linear-gradient(180deg,#c9a06a,#6b4a26);transition:background .4s}
+.cup .crema{position:absolute;inset:0 0 auto 0;height:9px;background:#d9b98a;opacity:.9}
+.cupnote{font-size:.8rem;color:var(--ink-dim)}
+/* drinks table */
+.tbl{width:100%;border-collapse:collapse;margin:18px 0 6px;font-size:.88rem}
+.tbl th,.tbl td{text-align:start;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.tbl th{color:var(--gold);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.tbl td b{color:#fff}
+@media(max-width:600px){
+  .row label{flex:0 0 6.6rem;font-size:.74rem}
+  .readout{grid-template-columns:1fr 1fr}
+  .tbl{font-size:.82rem}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+}
+footer{padding:30px 0 60px;color:var(--ink-dim);font-size:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+footer ul{padding-inline-start:18px}footer li{margin:4px 0;word-break:break-word}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><span class="bean"></span><span data-ar="أكاديمية الأيادي البيضاء" data-en="White Hands Academy">أكاديمية الأيادي البيضاء</span></a>
+    <span class="sp"></span>
+    <button class="btn" id="langBtn" onclick="toggleLang()">English</button>
+    <a class="btn" href="story.html" data-ar="الحكاية" data-en="The story">الحكاية</a>
+    <a class="btn g" href="index.html" data-ar="الموقع" data-en="The site">الموقع</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker" data-ar="الوحدة ١ · الدرس الأول" data-en="Unit 1 · Lesson one">الوحدة ١ · الدرس الأول</div>
+    <h1 data-ar="الإسبريسو: مشروب صغير وراه قرارات كبيرة" data-en="Espresso: a small drink with big decisions">الإسبريسو: مشروب صغير وراه قرارات كبيرة</h1>
+    <p class="sub" data-ar="إيه هو الإسبريسو بالتعريف الفني، ومنين جت الماكينة، وإيه اللي بيغيّر طعمه، والتركش كوفي اللي واقف جنبه. وفي الآخر معمل تجرّب فيه بإيدك."
+       data-en="What espresso is by the technical definition, where the machine came from, what changes its taste, and the Turkish coffee standing beside it. At the end, a lab where you change the variables yourself.">إيه هو الإسبريسو بالتعريف الفني، ومنين جت الماكينة، وإيه اللي بيغيّر طعمه، والتركش كوفي اللي واقف جنبه. وفي الآخر معمل تجرّب فيه بإيدك.</p>
+    <div class="legend">
+      <span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل" data-en="Documented">مسجّل</span></span>
+      <span class="ev ev-contested"><i>~</i><span data-ar="يختلف من مقهى لمقهى" data-en="Varies by cafe">يختلف من مقهى لمقهى</span></span>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap">
+
+  <!-- 1 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">1.1</span></div>
+    <h2 data-ar="إيه هو الإسبريسو بالضبط؟" data-en="What exactly is espresso?">إيه هو الإسبريسو بالضبط؟</h2>
+    <p class="lead" data-ar="الإسبريسو مش «قهوة غامقة». هو طريقة تحضير: ميّة ساخنة بتتدفع تحت ضغط عبر حبّة قهوة مطحونة ناعم ومضغوطة. الضغط والزمن والنعومة هما اللي بيعملوا المشروب، مش نوع البنّ لوحده."
+       data-en="Espresso is not 'strong coffee'. It is a method: hot water pushed under pressure through a fine, compacted bed of ground coffee. Pressure, time and grind make the drink, not the bean alone.">الإسبريسو مش «قهوة غامقة». هو طريقة تحضير: ميّة ساخنة بتتدفع تحت ضغط عبر حبّة قهوة مطحونة ناعم ومضغوطة. الضغط والزمن والنعومة هما اللي بيعملوا المشروب، مش نوع البنّ لوحده.</p>
+    <blockquote data-ar="«الإسبريسو مشروب من ٢٥ لـ٣٥ مل، من ٧ لـ٩ جرام قهوة (١٤–١٨ للدوبل)، ميّة من ٩٠.٥ لـ٩٦.١ درجة مئوية بتتدفع بضغط ٩–١٠ ضغط جوي، ونعومة الطحنة بتخلي زمن التحضير ٢٠–٣٠ ثانية، والقوام زي العسل الدافي، وفوقه كريما ذهبية غامقة.»"
+       data-en="'Espresso is a 25-35 ml beverage prepared from 7-9 grams of coffee (14-18 for a double), through which clean water of 90.5-96.1 C has been forced at 9-10 atmospheres of pressure, with a grind such that brew time is 20-30 seconds, exhibiting the viscosity of warm honey and a thick dark golden crema.'">«الإسبريسو مشروب من ٢٥ لـ٣٥ مل، من ٧ لـ٩ جرام قهوة (١٤–١٨ للدوبل)، ميّة من ٩٠.٥ لـ٩٦.١ درجة مئوية بتتدفع بضغط ٩–١٠ ضغط جوي، ونعومة الطحنة بتخلي زمن التحضير ٢٠–٣٠ ثانية، والقوام زي العسل الدافي، وفوقه كريما ذهبية غامقة.»</blockquote>
+    <p data-ar="التعريف ده هو تعريف جمعية القهوة المختصة الأمريكية القديم، ونشرته SCA في مجلة 25 سنة ٢٠١٨. وجمب التعريف نشرت SCA نتيجة استبيان ٢٠١٧ بين ٢٧٥ باريستا: متوسط الجرعة ١٨–٢٠ جرام، والناتج ٣٦.٥ جرام، والزمن ٢٥–٣٠ ثانية، والضغط ٩ بار، والحرارة حوالي ٩٣ درجة، والنسبة ١:٢."
+       data-en="That is the heritage SCAA definition, published by the SCA in 25 Magazine in 2018. Alongside it the SCA published its 2017 survey of 275 baristas: an average dose of 18-20 g, an output of 36.5 g, 25-30 seconds, 9 bar, about 93 C, and a 1:2 ratio.">التعريف ده هو تعريف جمعية القهوة المختصة الأمريكية القديم، ونشرته SCA في مجلة 25 سنة ٢٠١٨. وجمب التعريف نشرت SCA نتيجة استبيان ٢٠١٧ بين ٢٧٥ باريستا: متوسط الجرعة ١٨–٢٠ جرام، والناتج ٣٦.٥ جرام، والزمن ٢٥–٣٠ ثانية، والضغط ٩ بار، والحرارة حوالي ٩٣ درجة، والنسبة ١:٢.</p>
+    <div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — SCA" data-en="Documented — SCA">مسجّل — SCA</span></span></div>
+    <div class="srcs"><ul>
+      <li><a href="https://sca.coffee/sca-news/25-magazine/issue-3/defining-ever-changing-espresso-25-magazine-issue-3-zyx36" target="_blank" rel="noopener noreferrer">SCA — Defining the Ever-Changing Espresso (25 Magazine, 2018)</a></li>
+      <li><a href="https://www.illy.com/content/dam/channels/website/professional/usa/professional-standtogether/Espresso-Preparation-Guide-Beans_5-2020.pdf" target="_blank" rel="noopener noreferrer">illy — Espresso Preparation Guide (PDF)</a></li>
+    </ul></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">1.2</span></div>
+    <h2 data-ar="الماكينة: من إيه لإيه" data-en="The machine: how it got here">الماكينة: من إيه لإيه</h2>
+    <p data-ar="١٨٨٤: أنجيلو موريوندو يسجّل في تورينو ماكينة بخار بتحضّر كميات كبيرة بسرعة. ١٩٠١: لويجي بيتسيرا يسجّل تحسين في ميلانو. ١٩٣٨: أكيلي جاجيا يصمّم ماكينة الرافعة بضغط يقارب ٩ بار، ومعاها ظهرت الكريما. ١٩٦١: فايما E61 بمضخة كهربائية، وهي اللي ثبّتت الشكل اللي بنشوفه اليوم."
+       data-en="1884: Angelo Moriondo patents a steam machine in Turin that brews in bulk quickly. 1901: Luigi Bezzera patents an improvement in Milan. 1938: Achille Gaggia designs the lever machine at roughly 9 bar, and crema appears with it. 1961: the Faema E61 with an electric pump, which fixed the shape we know today.">١٨٨٤: أنجيلو موريوندو يسجّل في تورينو ماكينة بخار بتحضّر كميات كبيرة بسرعة. ١٩٠١: لويجي بيتسيرا يسجّل تحسين في ميلانو. ١٩٣٨: أكيلي جاجيا يصمّم ماكينة الرافعة بضغط يقارب ٩ بار، ومعاها ظهرت الكريما. ١٩٦١: فايما E61 بمضخة كهربائية، وهي اللي ثبّتت الشكل اللي بنشوفه اليوم.</p>
+    <div class="srcs"><ul>
+      <li><a href="https://www.aeki-aice.org/en/history-of-espresso/" target="_blank" rel="noopener noreferrer">AEKI — history of espresso</a></li>
+      <li><a href="https://www.gaggia.com/our-history/" target="_blank" rel="noopener noreferrer">Gaggia — our history</a></li>
+    </ul></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">1.3</span></div>
+    <h2 data-ar="والتركش كوفي جنبه" data-en="And Turkish coffee beside it">والتركش كوفي جنبه</h2>
+    <p data-ar="التركش كوفي أقدم من الماكينة بمئات السنين، ومبني على عكس الإسبريسو تماماً: مفيش ضغط، ومفيش فلتر. البنّ بيتطحن ناعم جداً زي الدقيق، ويتحط في كنكة (رَكوة) مع الميّة والسكر، ويتحط على نار هادية، ولما يطلع الوش (الرغوة) بيتصبّ في الفنجان، والتفل بيقع في القاع."
+       data-en="Turkish coffee is centuries older than the machine, and built on the opposite logic: no pressure, no filter. The coffee is ground very fine, put in a cezve with water and sugar, heated gently, and when the foam rises it is poured into the cup, with the grounds settling at the bottom.">التركش كوفي أقدم من الماكينة بمئات السنين، ومبني على عكس الإسبريسو تماماً: مفيش ضغط، ومفيش فلتر. البنّ بيتطحن ناعم جداً زي الدقيق، ويتحط في كنكة (رَكوة) مع الميّة والسكر، ويتحط على نار هادية، ولما يطلع الوش (الرغوة) بيتصبّ في الفنجان، والتفل بيقع في القاع.</p>
+    <p data-ar="اليونسكو سجّلت «ثقافة القهوة التركية وتقاليدها» سنة ٢٠١٣، و«القهوة العربية: رمز الكرم» سنة ٢٠١٥. التسجيل نفسه بيتكلم عن الكنكة والرغوة والتقديم، مش عن أرقام استخلاص."
+       data-en="UNESCO inscribed 'Turkish coffee culture and tradition' in 2013, and 'Arabic coffee, a symbol of generosity' in 2015. The inscription itself describes the cezve, the foam and the serving, not extraction numbers.">اليونسكو سجّلت «ثقافة القهوة التركية وتقاليدها» سنة ٢٠١٣، و«القهوة العربية: رمز الكرم» سنة ٢٠١٥. التسجيل نفسه بيتكلم عن الكنكة والرغوة والتقديم، مش عن أرقام استخلاص.</p>
+    <div class="srcs"><ul>
+      <li><a href="https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645" target="_blank" rel="noopener noreferrer">UNESCO — Turkish coffee culture (2013)</a></li>
+      <li><a href="https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-02111" target="_blank" rel="noopener noreferrer">UNESCO — Arabic coffee (2015)</a></li>
+    </ul></div>
+  </section>
+
+  <!-- 4 LAB -->
+  <section class="act reveal" id="lab">
+    <div class="act-n"><span class="num">1.4</span></div>
+    <h2 data-ar="المعمل: غيّر المتغيّرات وشوف النتيجة" data-en="The lab: change the variables, see the result">المعمل: غيّر المتغيّرات وشوف النتيجة</h2>
+    <p data-ar="حرّك الشرائط وشوف إيه اللي بيحصل في النسبة والزمن والطعم. النتيجة هنا تعليمية، مبنية على علامات الاستخلاص الزائد والناقص المنشورة في دليل illy وعلى أرقام SCA، مش حكم على شوت حقيقي — لأن الحكم النهائي بالتذوّق."
+       data-en="Move the sliders and watch what happens to the ratio, the time and the taste. This verdict is a teaching aid, built on the under/over-extraction signs published in illy's guide and on the SCA numbers, not a judgement on a real shot: the final judge is your palate.">حرّك الشرائط وشوف إيه اللي بيحصل في النسبة والزمن والطعم. النتيجة هنا تعليمية، مبنية على علامات الاستخلاص الزائد والناقص المنشورة في دليل illy وعلى أرقام SCA، مش حكم على شوت حقيقي — لأن الحكم النهائي بالتذوّق.</p>
+
+    <div class="lab">
+      <h3 data-ar="إعدادات الشوت" data-en="Shot settings">إعدادات الشوت</h3>
+      <p class="hint" data-ar="ابدأ من ١٨ جرام داخل، ٣٦ جرام خارج، ٢٧ ثانية، ٩٣ درجة، ٩ بار." data-en="Start from 18 g in, 36 g out, 27 s, 93 C, 9 bar.">ابدأ من ١٨ جرام داخل، ٣٦ جرام خارج، ٢٧ ثانية، ٩٣ درجة، ٩ بار.</p>
+      <div class="ctl">
+        <div class="row"><label data-ar="الجرعة داخل (جرام)" data-en="Dose in (g)">الجرعة داخل (جرام)</label><input id="dose" type="range" min="12" max="24" step="0.5" value="18"><output id="doseV">18.0</output></div>
+        <div class="row"><label data-ar="الناتج خارج (جرام)" data-en="Yield out (g)">الناتج خارج (جرام)</label><input id="yield" type="range" min="15" max="65" step="0.5" value="36"><output id="yieldV">36.0</output></div>
+        <div class="row"><label data-ar="الزمن (ثانية)" data-en="Time (s)">الزمن (ثانية)</label><input id="time" type="range" min="10" max="45" step="1" value="27"><output id="timeV">27</output></div>
+        <div class="row"><label data-ar="نعومة الطحنة (١ خشن — ١٠ ناعم)" data-en="Grind (1 coarse - 10 fine)">نعومة الطحنة (١ خشن — ١٠ ناعم)</label><input id="grind" type="range" min="1" max="10" step="1" value="6"><output id="grindV">6</output></div>
+        <div class="row"><label data-ar="حرارة الميّة (°م)" data-en="Water temp (C)">حرارة الميّة (°م)</label><input id="temp" type="range" min="85" max="100" step="0.5" value="93"><output id="tempV">93</output></div>
+        <div class="row"><label data-ar="الضغط (بار)" data-en="Pressure (bar)">الضغط (بار)</label><input id="press" type="range" min="6" max="12" step="0.5" value="9"><output id="pressV">9</output></div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><b id="ratio">1:2.0</b><span data-ar="النسبة (داخل : خارج)" data-en="Ratio (in : out)">النسبة (داخل : خارج)</span></div>
+        <div class="ro"><b id="flow">1.3</b><span data-ar="سرعة التدفّق (جم/ث)" data-en="Flow (g/s)">سرعة التدفّق (جم/ث)</span></div>
+        <div class="ro"><b id="style">—</b><span data-ar="النوع" data-en="Style">النوع</span></div>
+      </div>
+
+      <div class="cupwrap">
+        <div class="cup"><div class="liq" id="liq"></div><div class="crema" id="crema"></div></div>
+        <div class="cupnote" id="cupnote" data-ar="الكريما والقوام بيتغيّروا مع الاستخلاص." data-en="Crema and body change with extraction.">الكريما والقوام بيتغيّروا مع الاستخلاص.</div>
+      </div>
+
+      <div class="verdict v-ok" id="verdict">
+        <div class="v" id="vTitle">—</div>
+        <ul id="vList"></ul>
+      </div>
+      <p class="hint" id="labfoot" data-ar="العلامات المستخدمة: استخلاص ناقص = طعم مسطّح/حامض وحاجة خفيفة؛ استخلاص زائد = مرارة وخشونة ورائحة محروقة (دليل illy). النطاقات: ٩٠.٥–٩٦.١°م، ٩–١٠ بار، ٢٠–٣٠ ثانية، ١:١.٥–١:٢.٥ (SCA)."
+         data-en="Signs used: under-extraction = flat, weak, high acidity; over-extraction = bitter, woody, burnt aroma (illy guide). Ranges: 90.5-96.1 C, 9-10 bar, 20-30 s, 1:1.5-1:2.5 (SCA).">العلامات المستخدمة: استخلاص ناقص = طعم مسطّح/حامض وحاجة خفيفة؛ استخلاص زائد = مرارة وخشونة ورائحة محروقة (دليل illy). النطاقات: ٩٠.٥–٩٦.١°م، ٩–١٠ بار، ٢٠–٣٠ ثانية، ١:١.٥–١:٢.٥ (SCA).</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">1.5</span></div>
+    <h2 data-ar="مشروبات الإسبريسو: الفرق في إيه؟" data-en="Espresso drinks: what is the difference?">مشروبات الإسبريسو: الفرق في إيه؟</h2>
+    <p data-ar="كل مشروبات الإسبريسو هي شوت + حاجة. الفرق الحقيقي في نسبة الحليب والرغوة وحجم الكوب. الأرقام تحت شائعة في المقاهي، لكن مفيش معيار عالمي واحد بيلزم كل مقهى، فبنكتبها «يختلف من مقهى لمقهى»."
+       data-en="Every espresso drink is a shot plus something. The real difference is the milk-to-coffee ratio, the texture of the foam, and the cup size. The numbers below are common in cafes, but no single global standard binds every cafe, so we label them 'varies by cafe'.">كل مشروبات الإسبريسو هي شوت + حاجة. الفرق الحقيقي في نسبة الحليب والرغوة وحجم الكوب. الأرقام تحت شائعة في المقاهي، لكن مفيش معيار عالمي واحد بيلزم كل مقهى، فبنكتبها «يختلف من مقهى لمقهى».</p>
+    <table class="tbl">
+      <thead><tr>
+        <th data-ar="المشروب" data-en="Drink">المشروب</th>
+        <th data-ar="إيه هو" data-en="What it is">إيه هو</th>
+        <th data-ar="نسبة شائعة" data-en="Common ratio">نسبة شائعة</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b data-ar="إسبريسو" data-en="Espresso">إسبريسو</b></td><td data-ar="شوت لوحده، ٢٥–٣٥ مل، كريما فوقه." data-en="A shot on its own, 25-35 ml, with crema.">شوت لوحده، ٢٥–٣٥ مل، كريما فوقه.</td><td>1 : 2</td></tr>
+        <tr><td><b data-ar="ريستريتو" data-en="Ristretto">ريستريتو</b></td><td data-ar="نفس الجرعة بميّة أقل: أقصر وأكثف وأقل مرارة." data-en="Same dose, less water: shorter, denser, less bitter.">نفس الجرعة بميّة أقل: أقصر وأكثف وأقل مرارة.</td><td>1 : 1.5</td></tr>
+        <tr><td><b data-ar="لونجو" data-en="Lungo">لونجو</b></td><td data-ar="نفس الجرعة بميّة أكتر: أطول وأخفّ، وبيبان فيه الحمض والمرارة." data-en="Same dose, more water: longer, thinner, more acidity and bitterness.">نفس الجرعة بميّة أكتر: أطول وأخفّ، وبيبان فيه الحمض والمرارة.</td><td>1 : 3+</td></tr>
+        <tr><td><b data-ar="كابتشينو" data-en="Cappuccino">كابتشينو</b></td><td data-ar="حليب مبخّر برغوة سميكة، كوب صغير، الحليب بيغطّي الشوت." data-en="Steamed milk with thick foam, small cup, milk covers the shot.">حليب مبخّر برغوة سميكة، كوب صغير، الحليب بيغطّي الشوت.</td><td>1 : 1 : 1</td></tr>
+        <tr><td><b data-ar="لاتيه" data-en="Latte">لاتيه</b></td><td data-ar="حليب أكتر وبرغوة أرفع، كوب أكبر، طعم أهدى." data-en="More milk with thinner foam, bigger cup, softer taste.">حليب أكتر وبرغوة أرفع، كوب أكبر، طعم أهدى.</td><td>1 : 3–5</td></tr>
+        <tr><td><b data-ar="فلات وايت" data-en="Flat white">فلات وايت</b></td><td data-ar="دوبل شوت + حليب مخملي رغوته رقيقة جداً. أصله مختلف عليه (سيدني أو نيوزيلندا)." data-en="Double shot plus silky milk with very thin foam. Its origin is disputed (Sydney or New Zealand).">دوبل شوت + حليب مخملي رغوته رقيقة جداً. أصله مختلف عليه (سيدني أو نيوزيلندا).</td><td>1 : 2</td></tr>
+        <tr><td><b data-ar="سبانيش لاتيه" data-en="Spanish latte">سبانيش لاتيه</b></td><td data-ar="لاتيه بحليب مكثّف محلّى، فبيبقى أحلى وأكثف. شائع جداً في الخليج ومصر، وأصله مش موثّق." data-en="A latte with sweetened condensed milk, sweeter and denser. Very common in the Gulf and Egypt; its origin is not documented.">لاتيه بحليب مكثّف محلّى، فبيبقى أحلى وأكثف. شائع جداً في الخليج ومصر، وأصله مش موثّق.</td><td>1 : 3 + مكثّف</td></tr>
+        <tr><td><b data-ar="موكا" data-en="Mocha">موكا</b></td><td data-ar="شوت + شوكولاتة + حليب. الحلويات بتخفي تفاصيل القهوة، فاختار بنّ قوي." data-en="Shot plus chocolate plus milk. Sugar hides the coffee's detail, so choose a strong bean.">شوت + شوكولاتة + حليب.</td><td>1 : 3 + شوكولاتة</td></tr>
+      </tbody>
+    </table>
+    <div class="chips">
+      <span class="ev ev-doc"><i>✓</i><span data-ar="الإسبريسو والريستريتو واللونجو: من التعريف" data-en="Espresso, ristretto, lungo: from the definition">الإسبريسو والريستريتو واللونجو: من التعريف</span></span>
+      <span class="ev ev-contested"><i>~</i><span data-ar="نسب الحليب: عُرف المقاهي" data-en="Milk ratios: cafe custom">نسب الحليب: عُرف المقاهي</span></span>
+    </div>
+    <div class="srcs"><ul>
+      <li><a href="https://www.abc.net.au/news/2024-04-03/who-invented-the-flat-white-queensland/103659040" target="_blank" rel="noopener noreferrer">ABC News — who invented the flat white</a></li>
+      <li><a href="https://sca.coffee/sca-news/25-magazine/issue-3/defining-ever-changing-espresso-25-magazine-issue-3-zyx36" target="_blank" rel="noopener noreferrer">SCA — espresso definition (ristretto/lungo)</a></li>
+    </ul></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">1.6</span></div>
+    <h2 data-ar="تمرين قبل الدرس اللي بعده" data-en="Practice before the next lesson">تمرين قبل الدرس اللي بعده</h2>
+    <p data-ar="اطحّن على درجة، وحضّر تلات شوتات بنفس الجرعة، وغيّر حاجة واحدة بس في كل مرة (الطحنة، بعدين الجرعة، بعدين الحرارة). سجّل لكل شوت: الجرعة، الناتج، الزمن، والطعم في كلمة واحدة. اللي بيتغيّر لوحده مش درس؛ اللي إنت غيّرته هو الدرس."
+       data-en="Lock one grind setting, pull three shots with the same dose, and change exactly one thing each time (grind, then dose, then temperature). Record dose, yield, time, and the taste in one word for each shot. What changes on its own teaches nothing; what you changed is the lesson.">اطحّن على درجة، وحضّر تلات شوتات بنفس الجرعة، وغيّر حاجة واحدة بس في كل مرة (الطحنة، بعدين الجرعة، بعدين الحرارة). سجّل لكل شوت: الجرعة، الناتج، الزمن، والطعم في كلمة واحدة. اللي بيتغيّر لوحده مش درس؛ اللي إنت غيّرته هو الدرس.</p>
+  </section>
+
+</div></main>
+
+<footer><div class="wrap">
+  <b data-ar="طريقة العمل" data-en="Method">طريقة العمل</b>
+  <p data-ar="الأرقام القياسية من SCA ودليل illy، والتواريخ من مصادر الشركات واليونسكو. أي رقم «عُرف مقهى» مكتوب عليه كده. كل مصدر اتفتح واتقرأ في 2026-12-05."
+     data-en="The standard numbers come from the SCA and illy's guide; the dates from the companies' own histories and UNESCO. Anything that is cafe custom is labelled as such. Every source was opened and read on 2026-12-05.">الأرقام القياسية من SCA ودليل illy، والتواريخ من مصادر الشركات واليونسكو. أي رقم «عُرف مقهى» مكتوب عليه كده. كل مصدر اتفتح واتقرأ في 2026-12-05.</p>
+  <p><a href="index.html" data-ar="رجوع للموقع" data-en="Back to the site">رجوع للموقع</a> · <a href="story.html" data-ar="حكاية القهوة" data-en="The story of coffee">حكاية القهوة</a></p>
+</div></footer>
+
+<script>
+(function(){
+  var lang='ar';
+  function setLang(l){
+    lang=l; document.documentElement.lang=l; document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+    document.querySelectorAll('[data-ar][data-en]').forEach(function(el){
+      var v=el.getAttribute('data-'+l); if(v!=null) el.textContent=v;
+    });
+    var b=document.getElementById('langBtn'); if(b) b.textContent=(l==='ar'?'English':'العربية');
+    try{localStorage.setItem('wha_lang',l);}catch(e){}
+    compute();
+  }
+  window.toggleLang=function(){ setLang(lang==='ar'?'en':'ar'); };
+  try{ var s=localStorage.getItem('wha_lang'); if(s==='en') setLang('en'); }catch(e){}
+
+  var prog=document.getElementById('prog');
+  function onScroll(){ var h=document.documentElement,m=h.scrollHeight-h.clientHeight;
+    prog.style.width=(m>0?(h.scrollTop/m*100):0)+'%'; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+
+  /* ---------- the lab ---------- */
+  var $=function(id){return document.getElementById(id)};
+  var ids=['dose','yield','time','grind','temp','press'];
+  function T(ar,en){ return lang==='ar'?ar:en; }
+
+  function compute(){
+    var dose=+$('dose').value, out=+$('yield').value, t=+$('time').value,
+        g=+$('grind').value, temp=+$('temp').value, p=+$('press').value;
+    $('doseV').textContent=dose.toFixed(1); $('yieldV').textContent=out.toFixed(1);
+    $('timeV').textContent=t; $('grindV').textContent=g; $('tempV').textContent=temp.toFixed(1);
+    $('pressV').textContent=p.toFixed(1);
+
+    var ratio=out/dose, flow=out/t;
+    $('ratio').textContent='1:'+ratio.toFixed(1);
+    $('flow').textContent=flow.toFixed(1);
+
+    var style = ratio<1.7 ? T('ريستريتو','Ristretto') : (ratio>2.6 ? T('لونجو','Lungo') : T('إسبريسو','Espresso'));
+    $('style').textContent=style;
+
+    /* each factor pushes the shot toward under-extraction (-) or over-extraction (+) */
+    var score=0, why=[];
+    if(t<20){score-=1;why.push(T('الزمن أقل من ٢٠ ثانية: الميّة عدّت بسرعة، فغالباً استخلاص ناقص.','Time under 20 s: water passed too fast, likely under-extracted.'));}
+    else if(t>32){score+=1;why.push(T('الزمن فوق ٣٢ ثانية: استخلاص طويل، فغالباً مرارة.','Time over 32 s: a long extraction, likely bitter.'));}
+    if(temp<90.5){score-=1;why.push(T('الحرارة تحت ٩٠.٥°م: استخلاص ناقص (حموضة عالية وطعم مسطّح).','Temperature below 90.5 C: under-extraction (high acidity, flat taste).'));}
+    else if(temp>96.1){score+=1;why.push(T('الحرارة فوق ٩٦.١°م: استخلاص زائد ورائحة محروقة.','Temperature above 96.1 C: over-extraction and a burnt aroma.'));}
+    if(p<8){score-=1;why.push(T('الضغط أقل من ٨ بار: تدفّق ضعيف واستخلاص ناقص.','Pressure under 8 bar: weak flow, under-extracted.'));}
+    else if(p>10.5){score+=1;why.push(T('الضغط فوق ١٠.٥ بار: استخلاص عنيف ومرارة.','Pressure over 10.5 bar: harsh extraction, bitterness.'));}
+    if(ratio<1.5){score-=1;why.push(T('النسبة أقصر من ١:١.٥: تركيز عالي جداً وحموضة واضحة.','Ratio shorter than 1:1.5: very concentrated, sharp acidity.'));}
+    else if(ratio>2.6){score+=1;why.push(T('النسبة أطول من ١:٢.٦: المشروب خفيف وبيبان فيه المرارة.','Ratio longer than 1:2.6: thin drink with visible bitterness.'));}
+    /* grind vs time sanity: fine grind + fast shot = channeling */
+    if(g>=8 && t<20){score-=1;why.push(T('طحنة ناعمة جداً مع زمن قصير: ده شكل قنوات (channeling) في القرص، مش استخلاص كامل.','Very fine grind with a short time: that looks like channelling in the puck, not full extraction.'));}
+    if(g<=3 && t>32){score+=1;why.push(T('طحنة خشنة مع زمن طويل: الميّة بتعدّي ببطء رغم الخشونة — راجع الجرعة والتامب.','Coarse grind with a long time: water is passing slowly despite the coarseness, check dose and tamp.'));}
+
+    var cls='v-ok', title=T('متوازن','Balanced');
+    if(score<=-1){cls='v-under';title=T('استخلاص ناقص','Under-extracted');}
+    else if(score>=1){cls='v-over';title=T('استخلاص زائد','Over-extracted');}
+    var v=$('verdict'); v.className='verdict '+cls;
+    $('vTitle').textContent=title+(why.length?'':' — '+T('كل المتغيّرات داخل النطاق المنشور.','all variables are inside the published range.'));
+    var list=$('vList'); list.innerHTML='';
+    why.forEach(function(w){ var li=document.createElement('li'); li.textContent=w; list.appendChild(li); });
+
+    /* one suggestion, based on the strongest signal */
+    var sug;
+    if(score<=-1){
+      if(t<20 && g<8) sug=T('جرّب طحنة أنعم درجة واحدة، وارجع اختبر بنفس الجرعة.','Go one step finer on the grind, then test again with the same dose.');
+      else if(temp<90.5) sug=T('ارفع الحرارة نص درجة واختبر تاني.','Raise the temperature half a degree and test again.');
+      else sug=T('قلّل الناتج شوية (نسبة أقصر) أو أنعم الطحنة درجة.','Cut the yield a little (shorter ratio) or go one step finer.');
+    } else if(score>=1){
+      if(t>32 && g>3) sug=T('جرّب طحنة أخشن درجة واحدة، ونفس الجرعة بالظبط.','Go one step coarser on the grind, with exactly the same dose.');
+      else if(temp>96.1) sug=T('نزّل الحرارة نص درجة، واختبر بنفس كل حاجة تانية.','Drop the temperature half a degree and keep everything else the same.');
+      else sug=T('قصّر الناتج شوية (نسبة أقصر) أو خفّف الضغط.','Shorten the yield a little (shorter ratio) or lower the pressure.');
+    } else {
+      sug=T('ثبّت كل حاجة زي ما هي، وغيّر متغيّر واحد بس في المرة الجاية عشان تتعلم منه.','Lock everything as it is, and change one variable only next time so you learn from it.');
+    }
+    var foot=document.getElementById('labfoot');
+    var extra=document.createElement('div');
+    extra.style.marginTop='8px'; extra.style.color='var(--gold)'; extra.style.fontWeight='700';
+    extra.textContent=T('الاقتراح: ','Suggestion: ')+sug;
+    var old=foot.querySelector('.sug'); if(old) old.remove();
+    extra.className='sug'; foot.appendChild(extra);
+
+    /* cup visual */
+    var dark=Math.max(0,Math.min(1,(ratio-1.2)/2.2));
+    var liq=$('liq');
+    liq.style.height=(Math.max(35,Math.min(92,100-Math.max(0,(ratio-1)*14))))+'%';
+    var h=Math.round(45-25*dark);
+    liq.style.background='linear-gradient(180deg,hsl('+h+',42%,'+(62-18*dark)+'%),hsl('+(h-8)+',45%,'+(34-10*dark)+'%))';
+    $('crema').style.opacity=(score<=-1?0.35:(score>=1?0.95:0.8));
+    $('crema').style.background=(score>=1?'#8d6a3f':'#d9b98a');
+  }
+  ids.forEach(function(id){ $(id).addEventListener('input',compute); });
+  compute();
+})();
+</script>
+</body>
+</html>

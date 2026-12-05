@@ -120,7 +120,7 @@ function passHTML(){
     '<div class="ep-stamps">'+CH.map(function(c,i){
       return '<div class="ep-stamp'+(st.indexOf(c.id)>=0?' on':'')+'" data-id="'+c.id+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="36" class="in"/><text x="50" y="58" text-anchor="middle">'+(i+1)+'</text></svg><span>'+L(c.pl||PIN_NAMES[c.pin]||{en:c.pin})+'</span></div>';
     }).join('')+'</div><div class="ep-done" id="ep-done" hidden>'+t('أكملت الرحلة كاملة. ارجع إلى المنهج وطبّق ما تعلمته على كوب حقيقي.','You finished the whole route. Go back to the curriculum and apply it to a real cup.')+'</div>'+
-    '<div class="ep-actions"><button type="button" class="ep-btn" id="ep-reset">'+t('إعادة الأختام','Reset stamps')+'</button><a class="ep-btn" href="story.html">'+t('الحكاية كاملة','The full story')+'</a><button type="button" class="ep-btn ep-btn-g" onclick="rT(\'curriculum\')">'+t('اذهب إلى المنهج','Go to curriculum')+'</button></div></div></section>';
+    '<div class="ep-actions"><button type="button" class="ep-btn" id="ep-reset">'+t('إعادة الأختام','Reset stamps')+'</button><a class="ep-btn" href="story.html">'+t('الحكاية كاملة','The full story')+'</a><a class="ep-btn" href="espresso-lab.html">'+t('الوحدة ١: الإسبريسو','Unit 1: Espresso')+'</a><button type="button" class="ep-btn ep-btn-g" onclick="rT(\'curriculum\')">'+t('اذهب إلى المنهج','Go to curriculum')+'</button></div></div></section>';
 }
 function srcAllHTML(){
   var keys=Object.keys(S);
