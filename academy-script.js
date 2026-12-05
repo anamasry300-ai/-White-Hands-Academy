@@ -463,7 +463,7 @@ const PHOTOS={
     affogato:'photo-1509042239860-f550ce710b93'
   };
 // Local image path builder — checks images/ folder first, falls back to Unsplash
-const LOCAL_IMGS=new Set(['A0','A1','A2','A3','aerial','affogato','aroma','B1','B2','B3','barista','barista_work','beans','beans_tree','bezzera_patent','blossom','brazil_smuggle','brew','C1','C2','C3','cafe','cappuccino','chemex','cherry','coffee_bags','coffee_map','coffee_shop','coffee_story','coffee_timeline','coldbrew','comparison','cortado','cup','cupping','espresso','espresso_gen','espresso_mod','espresso_success','ethiopian','ethiopian_ceremony','farm','filter','flatwhite','fresh_roast','gaggia_lever','grinder','harvest','j0','j1','j10','j2','j3','j4','j5','j6','j7','j8','j9','journey','kaldy','kaldy_monk','lab','latte','macchiato','map','mecca_cafe','mocha_drink','moka','ottoman_cafe','plantation','processing','processing_methods','roast','roastery','sustainability','team','turkish','turkish_cup','turkish_delight','v60','vienna_siege','water']);
+const LOCAL_IMGS=new Set(['A0','A1','A2','A3','aerial','affogato','aroma','B1','B2','B3','barista','barista_work','beans','beans_tree','bezzera_patent','blossom','brazil_smuggle','brew','C1','C2','C3','cafe','cappuccino','chemex','cherry','coffee_bags','coffee_map','coffee_shop','coffee_story','coffee_timeline','coldbrew','comparison','cortado','cup','cupping','espresso','espresso_gen','espresso_mod','espresso_success','ethiopian','ethiopian_ceremony','farm','filter','flatwhite','fresh_roast','gaggia_lever','grinder','harvest','j0','j1','j10','j2','j3','j4','j5','j6','j7','j8','j9','journey','kaldy','kaldy_monk','lab','latte','macchiato','map','mecca_cafe','mocha_drink','moka','ottoman_cafe','plantation','processing','processing_methods','roast','roastery','sustainability','team','turkish','turkish_cup','turkish_delight','v60','vienna_siege','water','gen_water_lab','gen_water_filter','gen_water_recipe','gen_hardness','gen_brew_water','gen_roaster_drum','gen_burrs','gen_dialin','gen_cupping_row','gen_defects','gen_sensory','gen_latte_art','gen_natural_beds','gen_process_flavor','gen_cafe_plan','gen_costs','gen_marketing']);
 function imgPath(key,w=600,q=80,mode){
   /* The owner's own generated photographs, served from the compressed copies in images/opt.
      Where a picture is missing for a slot, the original SVG art in lesson-art.js fills in,
@@ -1666,7 +1666,7 @@ const CM = [
     {title:{ar:'لاتيه — فن الحليب',en:'Latte — The Art of Milk'},img:imgPath('latte')},
     {title:{ar:'كابتشينو وموكا',en:'Cappuccino & Mocha'},img:imgPath('cappuccino')},
     {title:{ar:'ماكياتو, أفوجاتو, فلات وايت',en:'Macchiato, Affogato & Flat White'},img:imgPath('macchiato')},
-    {title:{ar:'أساسيات اللاتيه أرت',en:'Latte Art Basics'},img:imgPath('cup')},
+    {title:{ar:'أساسيات اللاتيه أرت',en:'Latte Art Basics'},img:imgPath('gen_latte_art')},
     {title:{ar:'صيانة آلة الإسبريسو',en:'Espresso Machine Maintenance'},img:imgPath('espresso_mod')}
 ],recipes:['espresso','cappuccino','latte','flat-white','americano','mocha','macchiato','affogato']},
 {id:'B1',level:'B',title:{ar:'أسرار التحميص',en:'Roasting Secrets'},icon:'🔥',desc:{ar:'من الأخضر إلى المحمص',en:'Green to Brown'},img:imgPath('B1'),lessons:[
@@ -1674,50 +1674,50 @@ const CM = [
     {title:{ar:'منحنيات التحميص',en:'Roast Curves'},img:imgPath('fresh_roast')},
     {title:{ar:'التحميص والاستخلاص',en:'Roast & Extraction'},img:imgPath('roastery')},
     {title:{ar:'تحميص حسب المنشأ',en:'Origin-Specific Roasting'},img:imgPath('coffee_bags')},
-    {title:{ar:'دليل معدات التحميص',en:'Roasting Equipment Guide'},img:imgPath('roastery')},
+    {title:{ar:'دليل معدات التحميص',en:'Roasting Equipment Guide'},img:imgPath('gen_roaster_drum')},
     {title:{ar:'حرفي أم تجاري',en:'Artisan vs Commercial'},img:imgPath('cafe')},
     {title:{ar:'أصول البن — إفريقيا',en:'Coffee Origins — Africa'},img:imgPath('ethiopian')},
     {title:{ar:'أصول البن — أمريكا اللاتينية',en:'Coffee Origins — Latin America'},img:imgPath('plantation')},
     {title:{ar:'أصول البن — آسيا',en:'Coffee Origins — Asia'},img:imgPath('harvest')}
 ]},
   {id:'B2',level:'B',title:{ar:'علم الماء',en:'Water Science'},icon:'💧',desc:{ar:'جودة الماء',en:'Water Quality'},img:imgPath('B2'),lessons:[
-    {title:{ar:'كيمياء الماء',en:'Water Chemistry'},img:imgPath('water')},
+    {title:{ar:'كيمياء الماء',en:'Water Chemistry'},img:imgPath('gen_water_lab')},
     {title:{ar:'قياس TDS',en:'TDS Measurement'},img:imgPath('lab')},
-    {title:{ar:'معالجة المياه',en:'Water Treatment'},img:imgPath('chemex')},
-    {title:{ar:'وصفات الماء المثالية',en:'DIY Water Recipes'},img:imgPath('moka')},
-    {title:{ar:'عسر الماء وتأثيره',en:'Water Hardness Impact'},img:imgPath('water')},
-    {title:{ar:'الماء المثالي لكل طريقة',en:'Water per Brew Method'},img:imgPath('moka')}
+    {title:{ar:'معالجة المياه',en:'Water Treatment'},img:imgPath('gen_water_filter')},
+    {title:{ar:'وصفات الماء المثالية',en:'DIY Water Recipes'},img:imgPath('gen_water_recipe')},
+    {title:{ar:'عسر الماء وتأثيره',en:'Water Hardness Impact'},img:imgPath('gen_hardness')},
+    {title:{ar:'الماء المثالي لكل طريقة',en:'Water per Brew Method'},img:imgPath('gen_brew_water')}
   ]},
 {id:'B3',level:'B',title:{ar:'متغيرات التحضير',en:'Advanced Brewing'},icon:'⚙️',desc:{ar:'الطحن والاستخلاص',en:'Grinding & Extraction'},img:imgPath('B3'),lessons:[
     {title:{ar:'توزيع حجم الطحن',en:'Particle Size Distribution'},img:imgPath('grinder')},
     {title:{ar:'الاستخلاص المتقدم',en:'Advanced Extraction'},img:imgPath('barista_work')},
     {title:{ar:'تحسين جودة الفنجان',en:'Cup Quality'},img:imgPath('cupping')},
     {title:{ar:'تحضير الكميات الكبيرة',en:'Batch Brew & High Volume'},img:imgPath('coffee_shop')},
-    {title:{ar:'أنواع الطواحين',en:'Grinder Burr Types'},img:imgPath('grinder')},
-    {title:{ar:'الـ Dialing In المنهجي',en:'Systematic Dialing In'},img:imgPath('cupping')}
+    {title:{ar:'أنواع الطواحين',en:'Grinder Burr Types'},img:imgPath('gen_burrs')},
+    {title:{ar:'الـ Dialing In المنهجي',en:'Systematic Dialing In'},img:imgPath('gen_dialin')}
 ],recipes:['iced-latte','cortado','batch-brew','espresso-martini']},
 {id:'C1',level:'C',title:{ar:'التقييم الحسي',en:'Sensory Science'},icon:'👃',desc:{ar:'تذوق وتحليل',en:'Taste & Analyze'},img:imgPath('C1'),lessons:[
     {title:{ar:'الكابينج',en:'Cupping'},img:imgPath('cupping')},
     {title:{ar:'مصفوفة النكهات',en:'Flavor Wheel'},img:imgPath('aroma')},
-    {title:{ar:'بروتوكول SCA',en:'SCA Protocol'},img:imgPath('cupping')},
-    {title:{ar:'عيوب القهوة وتشخيصها',en:'Coffee Defects & Diagnosis'},img:imgPath('cherry')},
-    {title:{ar:'التحليل الحسي',en:'Sensory Analysis'},img:imgPath('aroma')},
-    {title:{ar:'حلول عيوب القهوة',en:'Defects Solutions'},img:imgPath('cupping')}
+    {title:{ar:'بروتوكول SCA',en:'SCA Protocol'},img:imgPath('gen_cupping_row')},
+    {title:{ar:'عيوب القهوة وتشخيصها',en:'Coffee Defects & Diagnosis'},img:imgPath('gen_defects')},
+    {title:{ar:'التحليل الحسي',en:'Sensory Analysis'},img:imgPath('gen_sensory')},
+    {title:{ar:'حلول عيوب القهوة',en:'Defects Solutions'},img:imgPath('gen_defects')}
 ]},
 {id:'C2',level:'C',title:{ar:'معالجة البن',en:'Coffee Processing'},icon:'🫘',desc:{ar:'طرق المعالجة',en:'Processing Methods'},img:imgPath('C2'),lessons:[
-    {title:{ar:'طبيعية',en:'Natural'},img:imgPath('cherry')},
+    {title:{ar:'طبيعية',en:'Natural'},img:imgPath('gen_natural_beds')},
     {title:{ar:'مغسولة',en:'Washed'},img:imgPath('processing')},
     {title:{ar:'عسل وتجريبية',en:'Honey & Experimental'},img:imgPath('coffee_bags')},
     {title:{ar:'تخزين البن ونضارته',en:'Storage & Freshness'},img:imgPath('coffee_bags')},
     {title:{ar:'المعالجة التجريبية',en:'Experimental Processing'},img:imgPath('blossom')},
-    {title:{ar:'المعالجة والنكهة',en:'Processing & Flavor'},img:imgPath('coffee_shop')}
+    {title:{ar:'المعالجة والنكهة',en:'Processing & Flavor'},img:imgPath('gen_process_flavor')}
 ]},
   {id:'C3',level:'C',title:{ar:'إدارة المقهى',en:'Cafe Management'},icon:'🏪',desc:{ar:'من الباريستا إلى صاحب المقهى',en:'Barista to Owner'},img:imgPath('C3'),lessons:[
-    {title:{ar:'تخطيط المقهى',en:'Cafe Planning'},img:imgPath('coffee_shop')},
-    {title:{ar:'التكاليف والأرباح',en:'Cost & Profit'},img:imgPath('cafe')},
+    {title:{ar:'تخطيط المقهى',en:'Cafe Planning'},img:imgPath('gen_cafe_plan')},
+    {title:{ar:'التكاليف والأرباح',en:'Cost & Profit'},img:imgPath('gen_costs')},
     {title:{ar:'خدمة العملاء',en:'Customer Service'},img:imgPath('team')},
     {title:{ar:'تطوير الفريق',en:'Team Development'},img:imgPath('barista')},
-    {title:{ar:'تسويق المقهى',en:'Marketing Your Cafe'},img:imgPath('sustainability')}
+    {title:{ar:'تسويق المقهى',en:'Marketing Your Cafe'},img:imgPath('gen_marketing')}
   ],recipes:['frappe']}
 ];
 

@@ -60,19 +60,67 @@
     "aerial"
   ],
   "C1-6": [
-    "processing_methods"
+    "processing_methods",
+    "gen_defects"
   ],
   "C2-4": [
     "beans"
   ],
   "C2-6": [
     "espresso",
-    "espresso_success"
+    "espresso_success",
+    "gen_process_flavor"
   ],
   "C3-1": [
     "A0",
-    "map"
-  ]
+    "map",
+    "gen_cafe_plan"
+  ],
+  "A3-5": [
+    "gen_latte_art"
+  ],
+  "B1-5": [
+    "gen_roaster_drum"
+  ],
+  "B2-1": [
+    "gen_water_lab"
+  ],
+  "B2-3": [
+    "gen_water_filter"
+  ],
+  "B2-4": [
+    "gen_water_recipe"
+  ],
+  "B2-5": [
+    "gen_hardness"
+  ],
+  "B2-6": [
+    "gen_brew_water"
+  ],
+  "B3-5": [
+    "gen_burrs"
+  ],
+  "B3-6": [
+    "gen_dialin"
+  ],
+  "C1-3": [
+    "gen_cupping_row"
+  ],
+  "C1-4": [
+    "gen_defects"
+  ],
+  "C1-5": [
+    "gen_sensory"
+  ],
+  "C2-1": [
+    "gen_natural_beds"
+  ],
+  "C3-2": [
+    "gen_costs"
+  ],
+  "C3-5": [
+    "gen_marketing"
+  ],
 };
   var CAP={
   "coffee_story": {
@@ -222,7 +270,75 @@
   "map": {
     "ar": "تخطيط العمل",
     "en": "Planning the work"
-  }
+  },
+  "gen_water_lab": {
+    "ar": "معمل قياس جودة الماء",
+    "en": "Bench for testing water quality"
+  },
+  "gen_water_filter": {
+    "ar": "فلتر ومعالجة مياه خلف البار",
+    "en": "Water filter and softener behind the bar"
+  },
+  "gen_water_recipe": {
+    "ar": "خلط وصفة ماء بالمعادن",
+    "en": "Mixing a mineral water recipe"
+  },
+  "gen_hardness": {
+    "ar": "ترسبات الكلس داخل الغلاية",
+    "en": "Limescale inside a kettle"
+  },
+  "gen_brew_water": {
+    "ar": "صبّ الماء على دريبر V60",
+    "en": "Pouring water over a V60"
+  },
+  "gen_roaster_drum": {
+    "ar": "اسطوانة التحميص وعينة بن أخضر",
+    "en": "Roast drum with a green-bean sample"
+  },
+  "gen_burrs": {
+    "ar": "أقراص الطاحونة مفكوكة",
+    "en": "Grinder burrs taken apart"
+  },
+  "gen_dialin": {
+    "ar": "وزن الشوت أثناء الضبط",
+    "en": "Weighing a shot while dialing in"
+  },
+  "gen_cupping_row": {
+    "ar": "صف كاسات الكابينج",
+    "en": "A row of cupping bowls"
+  },
+  "gen_defects": {
+    "ar": "عيوب في البن الأخضر",
+    "en": "Defects in green coffee"
+  },
+  "gen_sensory": {
+    "ar": "ملعقة كابينج ترفع البن المطحون",
+    "en": "Cupping spoon lifting wet grounds"
+  },
+  "gen_latte_art": {
+    "ar": "روزيتا على فلات وايت",
+    "en": "Rosetta on a flat white"
+  },
+  "gen_natural_beds": {
+    "ar": "تجفيف الكرز على أسِرّة مرتفعة",
+    "en": "Cherries drying on raised beds"
+  },
+  "gen_process_flavor": {
+    "ar": "بن أخضر بجانب بن محمص",
+    "en": "Green beans next to roasted beans"
+  },
+  "gen_cafe_plan": {
+    "ar": "مساحة المقهى قبل الافتتاح",
+    "en": "Cafe space before opening"
+  },
+  "gen_costs": {
+    "ar": "دفتر التكاليف على الكاونتر",
+    "en": "Cost notebook on the counter"
+  },
+  "gen_marketing": {
+    "ar": "مدخل المقهى ولوحة فارغة",
+    "en": "Cafe entrance with a blank board"
+  },
 };
   window.galleryFor=function(key,lang){
     var list=GALLERY[key]; if(!list||!list.length) return '';
