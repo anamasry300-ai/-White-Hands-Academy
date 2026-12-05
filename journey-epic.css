@@ -11,9 +11,9 @@ html[lang="ar"] .ep-kicker{letter-spacing:0;font-size:.9rem}
 .ep h2,.ep h3{font-family:var(--font-display,'Cairo'),Georgia,serif;margin:0;color:var(--ep-cream)}
 /* evidence badges */
 .ep-ev{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:3px 11px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
-.ep-ev i{font-style:normal;font-weight:900;width:16px;height:16px;border-radius:50%;background:currentColor;display:inline-grid;place-items:center;font-size:.68rem}
-.ep-ev i{color:#0f0d0b}
-.ep-ev-doc{color:var(--ep-doc)}.ep-ev-legend{color:var(--ep-legend)}.ep-ev-contested{color:var(--ep-contested)}.ep-ev-unverified{color:var(--ep-unverified)}
+.ep-ev{--c:currentColor}
+.ep-ev i{font-style:normal;font-weight:900;width:17px;height:17px;border-radius:50%;background:var(--bc);display:inline-grid;place-items:center;font-size:.7rem;color:#0f0d0b;line-height:1;font-family:var(--font-en,'Inter'),sans-serif}
+.ep-ev-doc{color:var(--ep-doc);--bc:var(--ep-doc)}.ep-ev-legend{color:var(--ep-legend);--bc:var(--ep-legend)}.ep-ev-contested{color:var(--ep-contested);--bc:var(--ep-contested)}.ep-ev-unverified{color:var(--ep-unverified);--bc:var(--ep-unverified)}
 /* hero */
 .ep-hero{position:relative;min-height:min(92vh,760px);display:grid;place-items:center;text-align:center;padding:72px 20px 80px;background:radial-gradient(1200px 600px at 50% 0%,#33261a 0%,#0f0d0b 70%);overflow:hidden}
 .ep-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
@@ -122,7 +122,7 @@ html[dir="rtl"] .ep-check{border-radius:10px 0 0 10px}
 .ep-actions{display:flex;gap:10px;flex-wrap:wrap}
 .ep-all-box{margin-top:6px}
 /* cup */
-.ep-cup{position:fixed;inset-inline-start:14px;bottom:14px;width:54px;z-index:5;background:rgba(15,13,11,.82);border:1px solid var(--ep-line);border-radius:16px;padding:6px;backdrop-filter:blur(8px);pointer-events:none}
+.ep-cup{position:absolute;inset-inline-end:12px;top:12px;width:46px;z-index:5;background:rgba(15,13,11,.82);border:1px solid var(--ep-line);border-radius:14px;padding:5px;pointer-events:none}
 .ep-cup svg{display:block;width:100%}
 @media (max-width:860px){
   .ep-atlas{grid-template-columns:1fr}
@@ -133,7 +133,7 @@ html[dir="rtl"] .ep-check{border-radius:10px 0 0 10px}
   .ep-card{padding:18px 16px 12px;background:rgba(23,19,15,.92)}
   .ep-mapcap{padding:14px 12px 8px}#ep-yr{font-size:1.1rem}
   .ep-sec{padding:56px 0}
-  .ep-cup{width:40px;inset-inline-start:8px;bottom:8px}
+  .ep-cup{width:36px;inset-inline-end:8px;top:8px}
   .ep-pin .ep-pl{font-size:calc(13px*var(--ep-s,1))}
 }
 @media (prefers-reduced-motion:reduce){.ep *{animation:none!important;transition:none!important}}

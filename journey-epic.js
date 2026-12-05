@@ -68,7 +68,7 @@ function heroHTML(){
 }
 function atlasHTML(){
   var h='<section class="ep-atlas" id="ep-atlas"><div class="ep-mapwrap"><div class="ep-mapbox">'+mapSVG('ep-m1')+
-    '<div class="ep-mapcap"><span id="ep-yr"></span><span id="ep-pn"></span></div></div></div><div class="ep-chaps">';
+    cupHTML()+'<div class="ep-mapcap"><span id="ep-yr"></span><span id="ep-pn"></span></div></div></div><div class="ep-chaps">';
   CH.forEach(function(c,i){
     h+='<article class="ep-chap" id="ch-'+c.id+'" data-i="'+i+'"><div class="ep-card">'+
       '<div class="ep-cardtop"><span class="ep-num">'+(i+1)+' / '+CH.length+'</span>'+evBadge(c.ev)+'</div>'+
@@ -135,7 +135,7 @@ function cupHTML(){
     '<path d="M8 18h38v14c0 12-8 20-19 20S8 44 8 32z" fill="none" stroke="#e8d5a3" stroke-width="2"/><path d="M46 22h4a6 6 0 010 14h-5" fill="none" stroke="#e8d5a3" stroke-width="2"/><path d="M14 56h26" stroke="#e8d5a3" stroke-width="2" stroke-linecap="round"/></svg></div>';
 }
 window.sJourneyEpic = function(){
-  return '<div class="ep" id="ep">'+cupHTML()+heroHTML()+atlasHTML()+timeHTML()+mythHTML()+cultHTML()+techHTML()+passHTML()+srcAllHTML()+'</div>';
+  return '<div class="ep" id="ep">'+heroHTML()+atlasHTML()+timeHTML()+mythHTML()+cultHTML()+techHTML()+passHTML()+srcAllHTML()+'</div>';
 };
 window.sJourneyLegacy = window.sJourney;
 window.sJourney = window.sJourneyEpic;
@@ -229,7 +229,7 @@ function initProgress(root){
   var fill=root.querySelector('#ep-fill'), cr=root.querySelector('#ep-crema'); if(!fill) return;
   var tick=0;
   function upd(){
-    tick=0; var r=root.getBoundingClientRect(), tot=r.height-innerHeight, p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;
+    tick=0; var at=root.querySelector('.ep-atlas'), r=at.getBoundingClientRect(), tot=r.height-innerHeight, p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;
     var y=52-p*34; fill.setAttribute('y',y.toFixed(1)); cr.setAttribute('y',(y-2).toFixed(1));
   }
   var on=function(){ if(!tick) tick=requestAnimationFrame(upd); };

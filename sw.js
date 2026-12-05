@@ -1,9 +1,14 @@
-const CACHE = 'wha-v10';
+const CACHE = 'wha-v11';
 const FILES = [
   '.',
   'index.html',
   'academy-script.js',
   'academy-styles.css',
+  'content-gate.js',
+  'journey-data.js',
+  'journey-map.js',
+  'journey-epic.js',
+  'journey-epic.css',
   'manifest.json'
 ];
 const LOCAL_IMGS = [

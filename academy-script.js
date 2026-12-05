@@ -205,17 +205,25 @@ document.addEventListener('keydown', function(e) {
 function toggleAmbient(){
   const btn=document.getElementById('ambientToggle');
   if(ambientAudio){
-    ambientAudio.pause();
+    try{ ambientAudio.stop(); }catch(e){}
     ambientAudio=null;
     if(btn) btn.classList.remove('act');
     return;
   }
-  ambientAudio=new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
-  ambientAudio.loop=true;ambientAudio.volume=.15;
-  ambientAudio.play().then(()=>{if(btn) btn.classList.add('act')}).catch(()=>{
-    ambientAudio=null;
-    if(btn) btn.classList.remove('act');
-  });
+  /* Generated in the browser (Web Audio): a soft cafe-room hum. No third-party audio file,
+     so nothing is hotlinked and no licence question. */
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    const ac=new AC(), master=ac.createGain(); master.gain.value=0.05; master.connect(ac.destination);
+    const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate), d=buf.getChannelData(0);
+    let last=0; for(let i=0;i<d.length;i++){ const w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.2; }
+    const src=ac.createBufferSource(); src.buffer=buf; src.loop=true;
+    const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=620;
+    const lfo=ac.createOscillator(), lg=ac.createGain(); lfo.frequency.value=0.07; lg.gain.value=180; lfo.connect(lg); lg.connect(lp.frequency);
+    src.connect(lp); lp.connect(master); src.start(); lfo.start();
+    ambientAudio={stop:function(){try{src.stop();lfo.stop();ac.close();}catch(e){}}};
+    if(btn) btn.classList.add('act');
+  }catch(e){ ambientAudio=null; if(btn) btn.classList.remove('act'); }
 }
 
 /* ===== Central User & Gamification System ===== */
@@ -364,15 +372,15 @@ function updateHeaderUser(){
   if(u){
     let lvl=XP_LEVELS[u.levelIdx||0];
     el.innerHTML='<div class="user-badge" onclick="rT(\'profile\')">'+
-      '<span class="user-avatar">'+userInitial(u)+'</span>'+
-      '<span class="user-name">'+userName(u)+'</span>'+
+      '<span class="user-avatar">'+hEsc(userInitial(u))+'</span>'+
+      '<span class="user-name">'+hEsc(userName(u))+'</span>'+
       '<span class="user-lvl">'+lvl.ic+' '+(u.xp||0)+' XP</span>'+
       (u.role==='admin'?'<span class="user-admin-badge">ADMIN</span>':'')+
       '</div>';
   } else {
     let u={id:'guest_'+Date.now(), name:'زائر', email:'guest@local', role:'guest', xp:0, streak:0, lastLogin:'', levelIdx:0, completedLessons:[], completedModules:[], passedExams:[], badges:[], perfectScores:[], joinDate:todayStr(), lessonTimestamps:[]};
     saveCurUser(u);
-    el.innerHTML='<div class="user-badge" onclick="rT(\'profile\')"><span class="user-avatar">'+userInitial(u)+'</span><span class="user-name">'+userName(u)+'</span><span class="user-lvl">'+(XP_LEVELS[0].ic)+' '+(u.xp||0)+' XP</span></div>';
+    el.innerHTML='<div class="user-badge" onclick="rT(\'profile\')"><span class="user-avatar">'+hEsc(userInitial(u))+'</span><span class="user-name">'+hEsc(userName(u))+'</span><span class="user-lvl">'+(XP_LEVELS[0].ic)+' '+(u.xp||0)+' XP</span></div>';
   }
 }
 
@@ -392,6 +400,7 @@ function setLang(l){
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/'/g,"\\'")}
+function hEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];})}
 function userName(u){ return (u && u.name != null && String(u.name).length) ? String(u.name) : (lang==='ar'?'زائر':'Guest'); }
 function userInitial(u){ return userName(u).charAt(0).toUpperCase(); }
 function to(m){let t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
@@ -2365,8 +2374,8 @@ function userGreeting(){
   if(!u) return '';
   let lvl=XP_LEVELS[u.levelIdx||0];
   return '<div class="user-progress-card"><div class="user-progress-inner">'+
-    '<div class="user-progress-avatar">'+userInitial(u)+'</div>'+
-    '<div class="user-progress-info"><div class="user-progress-name">'+userName(u)+'</div>'+
+    '<div class="user-progress-avatar">'+hEsc(userInitial(u))+'</div>'+
+    '<div class="user-progress-info"><div class="user-progress-name">'+hEsc(userName(u))+'</div>'+
     '<div class="user-progress-title">'+lvl.ic+' '+__(lvl.name)+'</div>'+
     '<div class="user-progress-bar-wrap"><div class="user-progress-bar"><div class="user-progress-fill" style="width:'+xpPct(u)+'%"></div></div>'+
     '<span class="user-progress-xp">'+u.xp+' XP</span></div></div>'+
@@ -2423,8 +2432,8 @@ function sHome(){
   if(started && u){
     let lvl = XP_LEVELS[u.levelIdx||0];
     h += '<section class="progress-panel"><div class="pp-head">' +
-      '<div class="pp-avatar">'+userInitial(u)+'</div>' +
-      '<div class="pp-meta"><div class="pp-name">'+esc(userName(u))+'</div>' +
+      '<div class="pp-avatar">'+hEsc(userInitial(u))+'</div>' +
+      '<div class="pp-meta"><div class="pp-name">'+hEsc(userName(u))+'</div>' +
       '<div class="pp-lvl">'+lvl.ic+' '+__(lvl.name)+' · '+(u.xp||0)+' XP</div></div>' +
       '<button class="btn btn-sm btn-ghost" onclick="rT(\'profile\')">'+__({ar:'لوحتي',en:'Dashboard'})+' ⭐</button>' +
       '</div>' +
@@ -3045,7 +3054,7 @@ function renderAdminHTML(){
     h+='<div class="admin-user-list">';
     pending.forEach(p=>{
       h+='<div class="admin-user-item pending">'+
-        '<div class="admin-user-ava">'+userInitial(p)+'</div>'+
+        '<div class="admin-user-ava">'+hEsc(userInitial(p))+'</div>'+
         '<div class="admin-user-info"><div class="admin-user-name">'+(p.name||'—')+'</div><div class="admin-user-email">'+(p.email||'—')+'</div><div class="admin-user-date">'+__({ar:'تاريخ التسجيل:',en:'Joined:'})+' '+p.joinDate+'</div></div>'+
         '<div class="admin-user-actions">'+
         '<button class="btn btn-sm btn-success" onclick="approveUser(\''+p.id+'\',\''+esc(p.email)+'\').then(()=>loadAdminData())">✓ '+__({ar:'موافقة',en:'Approve'})+'</button>'+
@@ -3067,7 +3076,7 @@ function renderAdminHTML(){
       let badgeCount=(p.badges||[]).length;
       let lastSeen=p.lastLogin?p.lastLogin:'—';
       h+='<div class="admin-user-item '+statusCls+'" onclick="toggleUserDetail(\''+p.id+'\')" style="cursor:pointer">'+
-        '<div class="admin-user-ava">'+userInitial(p)+'</div>'+
+        '<div class="admin-user-ava">'+hEsc(userInitial(p))+'</div>'+
         '<div class="admin-user-info"><div class="admin-user-name">'+(p.name||'—')+'</div><div class="admin-user-email">'+(p.email||'—')+'</div>'+
         '<div class="admin-user-meta">'+
         '<span>🎯 '+(p.xp||0)+' XP</span><span>🔥 '+(p.streak||0)+'</span><span>📚 '+(p.completedLessons||[]).length+'</span>'+
@@ -3146,8 +3155,8 @@ function sProfile(){
   let h = '<div class="dash">';
 
   h += '<section class="dash-hero"><div class="dh-main">' +
-    '<div class="pp-avatar">'+userInitial(u)+'</div>' +
-    '<div class="dh-meta"><h2>'+esc(userName(u))+'</h2>' +
+    '<div class="pp-avatar">'+hEsc(userInitial(u))+'</div>' +
+    '<div class="dh-meta"><h2>'+hEsc(userName(u))+'</h2>' +
     '<p class="pp-lvl">'+lvl.ic+' '+__(lvl.name)+(u.role==='admin'?' · ADMIN':'')+'</p>' +
     '<p class="dh-join">'+__({ar:'عضو منذ',en:'Member since'})+' '+esc(u.joinDate||'—')+'</p></div>' +
     '</div>' +
