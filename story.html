@@ -97,6 +97,16 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
 .reveal{opacity:0;transform:translateY(14px)}
 .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* illustrated scenes */
+.scene{margin:20px 0 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:#12151a}
+.scene svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.scene [data-cherry],.scene .sc-city,.scene .sc-cupg,.scene .sc-lever,.scene .sc-boat,.scene .sc-seed{cursor:pointer}
+.sc-cherry.on{filter:drop-shadow(0 0 7px rgba(212,168,90,.65))}
+.sc-bean{transition:opacity .45s ease}
+.sc-fill,.sc-steam,.sc-shot,.sc-crema2{transition:opacity .5s ease}
+.sc-bubble,.sc-card{transition:opacity .4s ease}
+.sc-hint{opacity:.85}
 /* print = brochure */
 @media print{
   @page{size:A4;margin:14mm}
@@ -107,6 +117,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   .sub{color:#333}
   .ev{color:#444!important;border-color:#bbb} .ev i{background:#666!important;color:#fff}
   .act{display:none}
+  .scene{display:none}
   .reveal{opacity:1!important;transform:none!important}
   main{padding:0}
   .brochure{display:block!important;border:1px solid #ccc;background:#fff;border-radius:0;padding:8mm;margin:0}
@@ -155,6 +166,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   <section class="act reveal">
     <div class="act-n"><span class="num">01</span></div>
     <h2 data-ar="الغابة التي لم يعرفها أحد" data-en="The forest nobody knew">الغابة التي لم يعرفها أحد</h2>
+    <div class="scene" id="sc-1"></div>
     <p class="lead" data-ar="قبل أن يكون للقهوة اسم، وقبل أن تكون مشروباً، كانت شجرة تنمو في ظلّ غابات جنوب غرب إثيوبيا. اليونسكو تصف منطقة كافا بأنها مهد البنّ العربي البرّي، وفيها قرابة خمسة آلاف صنف برّي من النبتة."
        data-en="Before coffee had a name, before it was a drink, it was a tree growing in the shade of the forests of south-west Ethiopia. UNESCO describes the Kafa region as the birthplace of wild Arabica, with around five thousand wild varieties.">قبل أن يكون للقهوة اسم، وقبل أن تكون مشروباً، كانت شجرة تنمو في ظلّ غابات جنوب غرب إثيوبيا. اليونسكو تصف منطقة كافا بأنها مهد البنّ العربي البرّي، وفيها قرابة خمسة آلاف صنف برّي من النبتة.</p>
     <p data-ar="ودراسة جينوم نُشرت في Nature Genetics سنة 2024 وجدت أن البنّ العربي نشأ من تهجين طبيعي بين نوعين آخرين، وقدّرت وقت هذا التهجين بين 350 ألف و610 آلاف سنة مضت. أي أن الشجرة أقدم من الإنسان بكثير، وأن القهوة التي نشربها اليوم كلها تنحدر من تلك اللحظة."
@@ -174,6 +186,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   <section class="act reveal">
     <div class="act-n"><span class="num">02</span></div>
     <h2 data-ar="الحكاية التي نحبّها" data-en="The story we love">الحكاية التي نحبّها</h2>
+    <div class="scene" id="sc-2"></div>
     <p class="lead" data-ar="كل من يحبّ القهوة سمعها: راعٍ في إثيوبيا اسمه كلدي لاحظ أن ماعزه ترقص وتنشط بعد أن أكلت ثماراً حمراء صغيرة، فجرّبها، فاكتشف القهوة."
        data-en="Every coffee lover has heard it: a goatherd in Ethiopia named Kaldi noticed his goats dancing after eating small red cherries, tried them himself, and discovered coffee.">كل من يحبّ القهوة سمعها: راعٍ في إثيوبيا اسمه كلدي لاحظ أن ماعزه ترقص وتنشط بعد أن أكلت ثماراً حمراء صغيرة، فجرّبها، فاكتشف القهوة.</p>
     <p data-ar="لكن أقدم نسخة مطبوعة من الحكاية وجدناها صدرت في روما سنة 1671، في كتاب أنطونيو فاوستو نايروني، والراعي فيها بلا اسم، والمكان اليمن لا إثيوبيا. واسم «كلدي» نفسه لم يظهر إلا في نصّ فرنسي مطبوع سنة 1882."
@@ -193,6 +206,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   <section class="act reveal">
     <div class="act-n"><span class="num">03</span></div>
     <h2 data-ar="اليمن: أول فنجان نستطيع توثيقه" data-en="Yemen: the first cup we can document">اليمن: أول فنجان نستطيع توثيقه</h2>
+    <div class="scene" id="sc-3"></div>
     <p class="lead" data-ar="أقدم أدلة موثوقة على شرب القهوة تأتي من اليمن في القرن الخامس عشر، حيث استعملتها جماعات الصوفية لتبقى مستيقظة في الذكر. من هناك بدأت الحبّة رحلتها كشراب."
        data-en="The oldest reliable evidence of coffee drinking comes from fifteenth-century Yemen, where Sufi groups used it to stay awake in remembrance. From there the bean began its life as a drink.">أقدم أدلة موثوقة على شرب القهوة تأتي من اليمن في القرن الخامس عشر، حيث استعملتها جماعات الصوفية لتبقى مستيقظة في الذكر. من هناك بدأت الحبّة رحلتها كشراب.</p>
     <p data-ar="وفي يونيو 1511 أصدر محتسب مكة قراراً بمنع القهوة، بعد تقارير عن مجالس في المقاهي تشبه الحانات. جمع العلماء والأطباء للنظر في الأمر، ووصل النزاع إلى السلطان المملوكي في القاهرة."
@@ -218,6 +232,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   <section class="act reveal">
     <div class="act-n"><span class="num">04</span></div>
     <h2 data-ar="إسطنبول: القهوة تصبح مجلساً" data-en="Istanbul: coffee becomes a gathering">إسطنبول: القهوة تصبح مجلساً</h2>
+    <div class="scene" id="sc-4"></div>
     <p class="lead" data-ar="حوالي 1554 ذكر المؤرخ العثماني إبراهيم بيچوي أن تاجرين، حكيماً من حلب وشمساً من دمشق، فتحا أولى المقاهي في حي تاختكالا. ومن هناك خرجت القهوة من بيت إلى شارع."
        data-en="Around 1554 the Ottoman historian Ibrahim Pecevi recorded that two merchants, Hakem of Aleppo and Sems of Damascus, opened the first coffee houses in the Tahtakale district. From there coffee moved from the house to the street.">حوالي 1554 ذكر المؤرخ العثماني إبراهيم بيچوي أن تاجرين، حكيماً من حلب وشمساً من دمشق، فتحا أولى المقاهي في حي تاختكالا. ومن هناك خرجت القهوة من بيت إلى شارع.</p>
     <p data-ar="المقهى صار مكاناً للكلام والقراءة والشعر، حتى صار يُسمّى «مدرسة الحكماء». واليونسكو سجّلت ثقافة القهوة التركية وتقاليدها سنة 2013، والقهوة العربية كرمز للكرم سنة 2015."
@@ -236,6 +251,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   <section class="act reveal">
     <div class="act-n"><span class="num">05</span></div>
     <h2 data-ar="أوروبا: البندقية ولندن وفيينا" data-en="Europe: Venice, London, Vienna">أوروبا: البندقية ولندن وفيينا</h2>
+    <div class="scene" id="sc-5"></div>
     <p class="lead" data-ar="كلمة caffè الإيطالية جاءت من التركية kahve، وهي من العربية «قهوة»، وسُجّلت في البندقية سنة 1570. أما أول مقهى في أوروبا فالمصادر تختلف عليه: ليفورنو 1632، أو البندقية 1640، وموقع مدينة فيينا الرسمي يقول البندقية 1647."
        data-en="The Italian word caffè came from the Turkish kahve, from the Arabic qahwa, and it was recorded in Venice in 1570. As for Europe's first coffee house, the sources disagree: Livorno 1632, or Venice 1640; the City of Vienna's own site says Venice 1647.">كلمة caffè الإيطالية جاءت من التركية kahve، وهي من العربية «قهوة»، وسُجّلت في البندقية سنة 1570. أما أول مقهى في أوروبا فالمصادر تختلف عليه: ليفورنو 1632، أو البندقية 1640، وموقع مدينة فيينا الرسمي يقول البندقية 1647.</p>
     <p data-ar="في لندن فتح باسكوا روزي مقهى في سانت مايكل كورنهيل حوالي 1652، ونشر منشوراً بعنوان «فضيلة شراب القهوة». وفي 29 ديسمبر 1675 أصدر الملك تشارلز الثاني إعلاناً بإغلاق المقاهي، فانتشر الغضب حتى أُلغي القرار. وفي 1688 ظهر اسم مقهى إدوارد لويد في «لندن غازيت» أول مرة، وهو أصل مؤسسة لويدز للتأمين."
@@ -262,6 +278,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   <section class="act reveal">
     <div class="act-n"><span class="num">06</span></div>
     <h2 data-ar="الجزر: كيف صارت القهوة عالمية" data-en="The islands: how coffee went global">الجزر: كيف صارت القهوة عالمية</h2>
+    <div class="scene" id="sc-6"></div>
     <p class="lead" data-ar="سنة 1696 أرسل الحاكم الهولندي في ملبار شتلات أرابيكا من اليمن إلى حاكم باتافيا (جاكرتا اليوم)، وفي 1711 خرجت أولى الشحنات من جاوة إلى أوروبا عبر شركة الهند الشرقية الهولندية."
        data-en="In 1696 the Dutch governor of Malabar sent Arabica seedlings from Yemen to the governor of Batavia (today's Jakarta), and in 1711 the first shipments left Java for Europe through the Dutch East India Company.">سنة 1696 أرسل الحاكم الهولندي في ملبار شتلات أرابيكا من اليمن إلى حاكم باتافيا (جاكرتا اليوم)، وفي 1711 خرجت أولى الشحنات من جاوة إلى أوروبا عبر شركة الهند الشرقية الهولندية.</p>
     <p data-ar="حوالي 1720 نقل الضابط الفرنسي غابرييل دو كلييو شتلة إلى المارتينيك، وفي 1728 أُهديت نبتة واحدة إلى حاكم جامايكا، ومنها بدأ بن بلو ماونتن. وفي 1727 جلب الضابط البرتغالي فرانسيسكو دي ميلو بالهيتا بذوراً من غويانا الفرنسية إلى البرازيل، لكن البرازيل لم تصدّر بمعنى الكلمة إلا بعد نحو ثمانين سنة."
@@ -283,6 +300,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   <section class="act reveal">
     <div class="act-n"><span class="num">07</span></div>
     <h2 data-ar="الآلة والموجة" data-en="The machine and the wave">الآلة والموجة</h2>
+    <div class="scene" id="sc-7"></div>
     <p class="lead" data-ar="1884: أنجيلو موريوندو يسجّل في تورينو ماكينة بخار تحضّر بكميات كبيرة. 1901: لويجي بيتسيرا يسجّل تحسيناً في ميلانو. 1938: أكيلي جاجيا يصمّم ماكينة الرافعة بضغط يقارب تسعة بار، ومعها ظهرت الكريما. 1961: فايما E61 بمضخة كهربائية."
        data-en="1884: Angelo Moriondo patents a steam machine in Turin that brews in bulk. 1901: Luigi Bezzera patents an improvement in Milan. 1938: Achille Gaggia designs the lever machine at roughly nine bar, and crema appears with it. 1961: the Faema E61 with an electric pump.">1884: أنجيلو موريوندو يسجّل في تورينو ماكينة بخار تحضّر بكميات كبيرة. 1901: لويجي بيتسيرا يسجّل تحسيناً في ميلانو. 1938: أكيلي جاجيا يصمّم ماكينة الرافعة بضغط يقارب تسعة بار، ومعها ظهرت الكريما. 1961: فايما E61 بمضخة كهربائية.</p>
     <p data-ar="وفي البيت: ميليتا سجّلت فلتر الورق سنة 1908، وبياليتي أطلق المُوكا بوت سنة 1933. ثم 1966: ألفريد بيت يفتح «بيتس كوفي» في بيركلي، و1974: إرنا كنوتسن تصوغ مصطلح «القهوة المختصة»، و1982: تأسيس جمعية SCAA، و1995: عجلة النكهات التي حُدّثت سنة 2016 مع World Coffee Research."
@@ -339,6 +357,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
   </div>
 </footer>
 
+<script src="story-scenes.js"></script>
 <script>
 (function(){
   var lang='ar';
@@ -351,6 +370,7 @@ footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-wor
     });
     var b=document.getElementById('langBtn'); if(b) b.textContent=(l==='ar'?'English':'العربية');
     try{localStorage.setItem('wha_lang',l);}catch(e){}
+    if(window.__storyScenesReload) setTimeout(window.__storyScenesReload,60);
   }
   window.toggleLang=function(){ setLang(lang==='ar'?'en':'ar'); };
   try{ var s=localStorage.getItem('wha_lang'); if(s==='en') setLang('en'); }catch(e){}
