@@ -2714,3 +2714,6 @@ a.ref-title:hover{text-decoration:underline}
 
 /* loader leaves quickly so its title never shows through the hero */
 .loading-screen{transition:opacity .3s ease,visibility .3s}
+
+/* no horizontal scroll from decorative transforms or animated art */
+html,body{overflow-x:hidden;max-width:100%}
