@@ -2784,6 +2784,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .u2-cup b{font-size:.82rem}
 .u2-tablewrap{overflow-x:auto}
 .u2-table{width:100%;border-collapse:collapse;font-size:.8rem}
-.u2-table th,.u2-table td{border:1px solid rgba(127,127,127,.22);padding:6px;text-align:center}
-.u2-table input{width:64px;font:inherit;font-size:.8rem;padding:6px;border-radius:8px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;text-align:center}
+.u2-table th,.u2-table td{border:1px solid rgba(127,127,127,.22);padding:4px;text-align:center;font-size:.74rem}
+.u2-table input{width:46px;font:inherit;font-size:.74rem;padding:5px 2px;border-radius:8px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;text-align:center}
+@media(max-width:420px){.u2-table input{width:34px}.u2-table th,.u2-table td{padding:3px 1px;font-size:.66rem}.u2-table{border-collapse:separate;border-spacing:0}}
 .u2-notel{display:grid;gap:6px;font-size:.8rem;color:var(--text-muted);margin-top:10px}
