@@ -175,8 +175,20 @@
     return out;
   }
 
-  function sceneInner(key){
-    var p=PAL[(key||'A')[0]]||PAL.A;
+  /* Lighter skies for small cards: at card size the dark scenes read as an empty panel. */
+  var BRI={
+    A:['#2e2318','#553c22','#2a1d12'],
+    B:['#2c2016','#523520','#291d11'],
+    C:['#1e2d2e','#35514a','#182322'],
+    D:['#262433','#403857','#1e1c27']
+  };
+  function sceneInner(key,opts){
+    opts=opts||{};
+    var a0=(key||'A')[0];
+    var p=PAL[a0]||PAL.A;
+    if(opts.bright&&BRI[a0]){
+      p={sky1:BRI[a0][0],sky2:BRI[a0][1],glow:p.glow,acc:p.acc,acc2:p.acc2,ground:BRI[a0][2],soft:p.soft};
+    }
     var seed=hash(key||'A1-1');
     var r=maker(seed);
     var pool=POOL[(key||'A')[0]]||POOL.A;
@@ -186,11 +198,11 @@
       var idx=Math.floor(r()*pool.length), guard=0;
       while(used.indexOf(idx)>=0 && guard++<12){ idx=Math.floor(r()*pool.length); }
       used.push(idx);
-      var scale=0.72+r()*0.3;
-      props+=g(xs[i]+(r()*36-18),244+(r()*6-3),scale,pool[idx](p));
+      var scale=(0.72+r()*0.3)*(opts.scale||1);
+      props+=g(xs[i]+(r()*36-18),244-(opts.lift||0)+(r()*6-3),scale,pool[idx](p));
     }
     var floaters='';
-    for(var j=0;j<3;j++){
+    for(var j=0;j<(opts.plain?0:3);j++){
       floaters+=g(90+r()*620,50+r()*110,0.3+r()*0.22,
         '<g class="la-bob" style="animation-delay:'+(j*0.7).toFixed(1)+'s"><ellipse rx="18" ry="12" fill="'+p.acc+'" opacity=".22"/><path d="M-14 2 q14 -12 28 0" stroke="'+p.acc2+'" stroke-opacity=".35" stroke-width="2" fill="none"/></g>');
     }
@@ -206,13 +218,22 @@
 
   /* A standalone SVG as a data URI, for every place the app used to load a photo.
      Same art system, so cards and figures stop borrowing images nobody licensed. */
-  window.artURI=function(key){
-    var sc=sceneInner(key||'A1-1');
+  var URIKEY={};
+  function build(key,mode){
+    var card=(mode==='card');
+    var k=key||'A1-1';
+    var sc=sceneInner(k, card?{bright:true,scale:1.3,lift:34,plain:true}:null);
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" '+
       'preserveAspectRatio="xMidYMid slice">'+sc.body+'</svg>';
-    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+    var uri='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
       .replace(/\(/g,'%28').replace(/\)/g,'%29').replace(/'/g,'%27');
-  };
+    URIKEY[uri]=k;
+    return uri;
+  }
+  window.artURI=function(key,mode){ return build(key,mode); };
+  /* A data URI handed back in keeps its original key, so a card can re-render the
+     same picture at card size instead of inventing a new one. */
+  window.artRekey=function(uri,mode){ return build(URIKEY[uri]||'A1-1',mode); };
 
   window.lessonArt=art;
 })();

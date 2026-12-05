@@ -41,7 +41,7 @@ function initLoading(){
   if(fill){fill.style.animation='loaderFill 1.8s ease-in-out forwards'}
   setTimeout(()=>{
     const ls=document.getElementById('loading-screen');
-    if(ls){ls.classList.add('ls-hide');setTimeout(()=>{ls.style.display='none'},1000)}
+    if(ls){ls.classList.add('ls-hide');setTimeout(()=>{ls.style.display='none'},480)}
   },2000);
 }
 
@@ -464,15 +464,17 @@ const PHOTOS={
   };
 // Local image path builder — checks images/ folder first, falls back to Unsplash
 const LOCAL_IMGS=new Set(['A0','A1','A2','A3','aerial','affogato','aroma','B1','B2','B3','barista','barista_work','beans','beans_tree','bezzera_patent','blossom','brazil_smuggle','brew','C1','C2','C3','cafe','cappuccino','chemex','cherry','coffee_bags','coffee_map','coffee_shop','coffee_story','coffee_timeline','coldbrew','comparison','cortado','cup','cupping','espresso','espresso_gen','espresso_mod','espresso_success','ethiopian','ethiopian_ceremony','farm','filter','flatwhite','fresh_roast','gaggia_lever','grinder','harvest','j0','j1','j10','j2','j3','j4','j5','j6','j7','j8','j9','journey','kaldy','kaldy_monk','lab','latte','macchiato','map','mecca_cafe','mocha_drink','moka','ottoman_cafe','plantation','processing','processing_methods','roast','roastery','sustainability','team','turkish','turkish_cup','turkish_delight','v60','vienna_siege','water']);
-function imgPath(key,w=600,q=80){
+function imgPath(key,w=600,q=80,mode){
   /* Every picture in the app is now original art drawn in lesson-art.js.
      No stock photos, no local images of unknown origin: one licence story for the whole site. */
-  if(window.artURI) return window.artURI(key);
+  if(typeof key==='string' && key.indexOf('data:image/svg')===0 && window.artRekey) return window.artRekey(key,mode);
+  if(window.artURI) return window.artURI(key,mode);
   if(LOCAL_IMGS.has(key)) return 'images/'+key+'.jpg';
   let id=PHOTOS[key]||'photo-1509042239860-f550ce710b93';
   return 'https://images.unsplash.com/'+id+'?w='+w+'&q='+q+'&auto=format'
 }
 function photo(key){return imgPath(key,800,80)}
+function photoCard(key){return imgPath(key,800,80,'card')}
 function photoSmall(key){return imgPath(key,600,80)}
 
 const REF_SOURCES = [
@@ -1862,7 +1864,7 @@ function renderDrinksPage(level, mi){
     '<div class="ls-item act" data-nav="sModule" data-level="'+level+'" data-mi="'+mi+'" data-li="'+total+'"><div class="ls-node"><div class="ls-dot"></div></div><div class="ls-tit">🍹 ' + __({ar:'المشروبات',en:'Drinks'}) + '</div><div class="ls-done-badge">✓</div></div>' +
     '</div></div>';
   // Main
-  let main = '<div class="ls-main"><div class="ls-hero" style="background-image:url('+m.img+');background-size:cover;background-position:center"><div class="ls-hero-ov"></div><div class="ls-hero-inner"><div class="ls-badge">' + lv.ic + ' ' + __(lv.name) + ' / ' + __(m.title) + '</div><h2>🍹 ' + __({ar:'قسم المشروبات — وصفات احترافية',en:'Drinks Section — Professional Recipes'}) + '</h2></div></div>' +
+  let main = '<div class="ls-main"><div class="ls-hero" style="background-image:url('+photoCard(m.img)+');background-size:cover;background-position:center"><div class="ls-hero-ov"></div><div class="ls-hero-inner"><div class="ls-badge">' + lv.ic + ' ' + __(lv.name) + ' / ' + __(m.title) + '</div><h2>🍹 ' + __({ar:'قسم المشروبات — وصفات احترافية',en:'Drinks Section — Professional Recipes'}) + '</h2></div></div>' +
     '<div class="ls-body">' +
     drinks.map(did => {
       let d = DRINKS[did];
@@ -2360,7 +2362,7 @@ function rT(tab){
     ...(isAdm?[{id:'admin',ic:'⚙️',ar:'الإدارة',en:'Admin'}]:[])
   ];
   $('tabs').innerHTML = tabs.map(t =>
-    '<button class="tab' + (t.id===curTab?' act':'') + '" onclick="rT(\''+t.id+'\')">' + t.ic + ' ' + __({ar:t.ar,en:t.en}) + '</button>'
+    '<button class="tab' + (t.id===curTab?' act':'') + '" onclick="rT(\''+t.id+'\')"><span class="tab-ic">' + t.ic + '</span> ' + __({ar:t.ar,en:t.en}) + '</button>'
   ).join('');
   pageTransition(()=>{
     if(curTab === 'home') $('root').innerHTML = sHome();
@@ -2564,7 +2566,7 @@ function sModules(level){
     let allDone = doneL === totalL && totalL > 0;
     let ringCl = allDone ? 'complete' : '';
     let st = cardStatus(doneL, totalL);
-    return '<div class="card mod-card tilt-card" data-nav="sModule" data-level="'+level+'" data-mi="'+mi+'"><div class="tilt-inner"><div class="tilt-glare"></div><div class="card-img"><div class="card-bg" style="background-image:url('+m.img+')"></div><div class="card-ov"></div><div class="card-ic">' + m.icon + '</div><h3>' + __(m.title) + '</h3><div class="ls-count">' + doneL + '/' + totalL + ' ' + __({ar:'دروس',en:'les'}) + '</div></div><div class="card-body"><span class="stat-pill st-' + st.s + '">' + st.ic + ' ' + __({ar:st.ar,en:st.en}) + '</span><p>' + __(m.desc) + '</p><div class="meta"><div><div class="n">' + totalL + '</div><div class="l">' + __({ar:'دروس',en:'Lessons'}) + '</div></div></div>' +
+    return '<div class="card mod-card tilt-card" data-nav="sModule" data-level="'+level+'" data-mi="'+mi+'"><div class="tilt-inner"><div class="tilt-glare"></div><div class="card-img"><div class="card-bg" style="background-image:url('+photoCard(m.img)+')"></div><div class="card-ov"></div><div class="card-ic">' + m.icon + '</div><h3>' + __(m.title) + '</h3><div class="ls-count">' + doneL + '/' + totalL + ' ' + __({ar:'دروس',en:'les'}) + '</div></div><div class="card-body"><span class="stat-pill st-' + st.s + '">' + st.ic + ' ' + __({ar:st.ar,en:st.en}) + '</span><p>' + __(m.desc) + '</p><div class="meta"><div><div class="n">' + totalL + '</div><div class="l">' + __({ar:'دروس',en:'Lessons'}) + '</div></div></div>' +
     '<div class="mod-prog-ring ' + ringCl + '"><svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19"/><circle class="fill" cx="22" cy="22" r="19" stroke-dasharray="' + circ + '" stroke-dashoffset="' + off + '"/></svg><span class="pct">' + pct + '%</span><span class="check">✓</span></div>' +
     '</div></div></div>';
   }).join('') + '</div>';

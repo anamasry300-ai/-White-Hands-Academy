@@ -1,4 +1,4 @@
-const CACHE = 'wha-v18';
+const CACHE = 'wha-v19';
 const FILES = [
   '.',
   'index.html',
