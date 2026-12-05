@@ -2133,6 +2133,7 @@ html[data-theme="dark"] .steam-canvas{opacity:.35}
   max-width:var(--wrap);margin:0 auto;padding:0 var(--sp-5);
   min-height:var(--hdr-h);
   display:flex;align-items:center;gap:var(--sp-4);
+  flex-direction:row;flex-wrap:wrap;
 }
 .site-header .logo-wrap{
   display:flex;align-items:center;gap:var(--sp-3);
@@ -2451,6 +2452,11 @@ body[data-busy="1"] .content{opacity:.6;transition:opacity var(--dur-2)}
   .site-header .logo-sub{display:none}
   .site-header .tabs{order:3;flex-basis:100%;padding-bottom:2px}
   .site-header .tab{padding:7px 11px;font-size:var(--fs-xs)}
+  .site-header .logo-wrap{gap:var(--sp-2);padding:2px}
+  .site-header .logo-title-ar{font-size:.95rem;max-width:11.5rem;white-space:normal;line-height:1.15}
+  .site-header .lang-btn{padding:3px 8px;font-size:.66rem}
+  .site-header .icon-btn{width:30px;height:30px;font-size:.85rem}
+  .site-header .hdr-actions{gap:4px}
   .content{padding:var(--sp-5) var(--sp-4) var(--sp-8)}
   .hero{padding:var(--sp-6) var(--sp-4);border-radius:var(--r-lg)}
   .hero h2{font-size:1.5rem}
