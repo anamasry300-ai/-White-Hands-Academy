@@ -1,5 +1,7 @@
-const CACHE = 'wha-v21';
+const CACHE = 'wha-v22';
 const FILES = [
+  'unit2-content.js',
+  'unit2-lab.js',
   '.',
   'index.html',
   'academy-script.js',

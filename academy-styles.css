@@ -2747,3 +2747,43 @@ html,body{overflow-x:hidden;max-width:100%}
 .ls-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#1a1512}
 .ls-gallery figcaption{font-size:.74rem;color:var(--text-muted);padding-top:6px;text-align:center;line-height:1.35}
 @media (min-width:761px){.ls-gallery figure{flex:0 0 46%}}
+
+/* ===== Unit 2 — Filter & Tasting labs ===== */
+.u2-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:999px;margin:10px 0 2px}
+.u2-tag-def{background:rgba(201,168,76,.14);color:#8a6d1f;border:1px solid rgba(201,168,76,.35)}
+.u2-tag-pending{background:rgba(220,80,60,.10);color:#a33a2c;border:1px dashed rgba(220,80,60,.45)}
+.u2-src{font-size:.82rem;line-height:1.6;color:var(--text-muted);background:rgba(127,127,127,.06);border-inline-start:3px solid rgba(201,168,76,.6);border-radius:10px;padding:10px 14px;margin:12px 0}
+.u2-src a{color:var(--accent-dark);text-decoration:underline}
+.u2-lab{background:rgba(127,127,127,.05);border:1px solid rgba(127,127,127,.16);border-radius:16px;padding:16px;margin:18px 0}
+.u2-h{font-weight:700;font-size:.92rem;margin-bottom:10px}
+.u2-chips,.u2-wchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.u2-chip{font:inherit;font-size:.82rem;padding:7px 12px;border-radius:999px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;cursor:pointer}
+.u2-chip.sel{background:var(--accent);border-color:var(--accent);color:#1b1508;font-weight:700}
+.u2-chip.done{opacity:.55}
+.u2-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.u2-zone{font:inherit;padding:14px 8px;border-radius:12px;border:1px dashed rgba(127,127,127,.45);background:transparent;color:inherit;cursor:pointer;font-weight:700}
+.u2-fb{margin-top:8px}
+.u2-line{font-size:.82rem;line-height:1.6;padding:6px 0;border-top:1px solid rgba(127,127,127,.14)}
+.u2-line.good{color:#1a8a3e}
+.u2-line.bad{color:#c0492f}
+.u2-line.done{color:var(--text-muted)}
+.u2-ctl{display:grid;gap:10px;margin:8px 0}
+.u2-ctl label{font-size:.8rem;display:grid;gap:6px;color:var(--text-muted)}
+.u2-ctl input[type=range]{width:100%;accent-color:var(--accent)}
+.u2-ctl input[type=date],.u2-ctl input[type=number],.u2-note-in{font:inherit;font-size:.85rem;padding:8px 10px;border-radius:10px;border:1px solid rgba(127,127,127,.35);background:var(--bg,#fff);color:inherit;width:100%}
+.u2-plot{position:relative;height:220px;border-radius:12px;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.2);margin:8px 0}
+.u2-plot-grid{position:absolute;inset:8px;background-image:linear-gradient(rgba(127,127,127,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(127,127,127,.16) 1px,transparent 1px);background-size:25% 25%;border-radius:8px}
+.u2-dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(201,168,76,.22);transition:left .12s ease,bottom .12s ease}
+.u2-plot-x,.u2-plot-y{position:absolute;font-size:.66rem;color:var(--text-muted)}
+.u2-plot-x{inset-inline-end:10px;bottom:4px}
+.u2-plot-y{inset-inline-start:6px;top:6px;transform:rotate(90deg);transform-origin:left top}
+.u2-read{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;margin-top:6px}
+.u2-note{font-size:.74rem;color:var(--text-muted);margin-top:8px;line-height:1.5}
+.u2-wheels{display:grid;gap:12px}
+@media(min-width:761px){.u2-wheels{grid-template-columns:1fr 1fr}}
+.u2-cup b{font-size:.82rem}
+.u2-tablewrap{overflow-x:auto}
+.u2-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.u2-table th,.u2-table td{border:1px solid rgba(127,127,127,.22);padding:6px;text-align:center}
+.u2-table input{width:64px;font:inherit;font-size:.8rem;padding:6px;border-radius:8px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;text-align:center}
+.u2-notel{display:grid;gap:6px;font-size:.8rem;color:var(--text-muted);margin-top:10px}

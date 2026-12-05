@@ -1718,7 +1718,14 @@ const CM = [
     {title:{ar:'خدمة العملاء',en:'Customer Service'},img:imgPath('team')},
     {title:{ar:'تطوير الفريق',en:'Team Development'},img:imgPath('barista')},
     {title:{ar:'تسويق المقهى',en:'Marketing Your Cafe'},img:imgPath('gen_marketing')}
-  ],recipes:['frappe']}
+  ],recipes:['frappe']},
+  {id:'B4',level:'B',title:{ar:'الفلتر والتذوّق',en:'Filter & Tasting'},icon:'🫗',desc:{ar:'طرق الفلتر ولغة التذوّق',en:'Filter methods and tasting language'},img:imgPath('v60'),lessons:[
+    {title:{ar:'عائلة الفلتر',en:'The filter family'},img:imgPath('filter')},
+    {title:{ar:'استخلاص تقدر تقيسه',en:'Extraction you can measure'},img:imgPath('brew')},
+    {title:{ar:'لغة التذوّق وعجلة النكهات',en:'Tasting language and the flavour wheel'},img:imgPath('aroma')},
+    {title:{ar:'الكابينج صح',en:'Cupping, properly'},img:imgPath('gen_cupping_row')},
+    {title:{ar:'الماء كمكوّن',en:'Water as an ingredient'},img:imgPath('gen_water_filter')}
+  ]},
 ];
 
 /* ===== Drink Recipes ===== */

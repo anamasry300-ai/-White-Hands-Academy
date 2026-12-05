@@ -121,6 +121,27 @@
   "C3-5": [
     "gen_marketing"
   ],
+  "B4-0": [
+    "filter",
+    "v60",
+    "chemex"
+  ],
+  "B4-1": [
+    "brew",
+    "gen_dialin"
+  ],
+  "B4-2": [
+    "aroma",
+    "gen_sensory"
+  ],
+  "B4-3": [
+    "gen_cupping_row",
+    "cupping"
+  ],
+  "B4-4": [
+    "gen_water_filter",
+    "gen_water_lab"
+  ]
 };
   var CAP={
   "coffee_story": {
@@ -339,6 +360,26 @@
     "ar": "مدخل المقهى ولوحة فارغة",
     "en": "Cafe entrance with a blank board"
   },
+  "filter": {
+    "ar": "تحضير بالفلتر — صبّ على الطبقة",
+    "en": "Pour-over brewing — pouring onto the bed"
+  },
+  "v60": {
+    "ar": "V60 — ترشيح بطبقة واحدة",
+    "en": "V60 — single-pass percolation"
+  },
+  "chemex": {
+    "ar": "كيمكس — فلتر تقيل وطبقة أسمك",
+    "en": "Chemex — a thick filter and a deeper bed"
+  },
+  "brew": {
+    "ar": "أدوات تحضير على البار",
+    "en": "Brewing tools on the bar"
+  },
+  "aroma": {
+    "ar": "تقدير الرائحة قبل التذوّق",
+    "en": "Reading the aroma before tasting"
+  }
 };
   window.galleryFor=function(key,lang){
     var list=GALLERY[key]; if(!list||!list.length) return '';
