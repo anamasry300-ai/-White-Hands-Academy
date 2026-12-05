@@ -2734,3 +2734,16 @@ html,body{overflow-x:hidden;max-width:100%}
   .ls-body{padding-bottom:88px}
   .content{padding-bottom:104px}
 }
+
+/* ===== Photographs (owner's own images) ===== */
+.ls-hero.ls-hero-photo{background-size:cover;background-position:center;background-repeat:no-repeat}
+.ls-hero.ls-hero-photo .ls-hero-ov{background:linear-gradient(180deg,rgba(8,6,4,.28) 0%,rgba(8,6,4,.58) 45%,rgba(8,6,4,.93) 100%)}
+/* module cards: photograph behind the title needs a real scrim */
+.card.mod-card .card-img .card-ov{background:linear-gradient(180deg,rgba(10,8,5,.18) 0%,rgba(10,8,5,.55) 45%,rgba(10,8,5,.92) 100%)}
+.card.mod-card .card-img .card-bg{background-size:cover;background-position:center}
+/* inline photo strip inside a lesson */
+.ls-gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px 0 10px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.ls-gallery figure{margin:0;flex:0 0 82%;scroll-snap-align:start}
+.ls-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#1a1512}
+.ls-gallery figcaption{font-size:.74rem;color:var(--text-muted);padding-top:6px;text-align:center;line-height:1.35}
+@media (min-width:761px){.ls-gallery figure{flex:0 0 46%}}

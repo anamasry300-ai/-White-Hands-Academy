@@ -13,25 +13,24 @@ must be confirmed or replaced before the site is used commercially.
 
 ## 1. Photographs / الصور
 
-### 1.1 Local files in `images/` (83 files) — **unverified, not displayed anywhere in the app**
-No source, photographer or licence is recorded anywhere in the repository for these
-files. They were added before this record existed.
+### 1.1 Photographs in `images/` (83 files) — the owner's own generated images
+These are the academy owner's own AI-generated photographs. He confirmed this on
+2026-12-05 ("حط كل الصور واستخدمها صح"). They are his own work, not scraped stock, so
+there is no third-party licence to clear for them.
 
-- **Action needed from the owner:** either supply the original source (Unsplash /
-  Pexels / paid stock receipt / his own camera), or replace them.
-- Until then they are listed here as **unverified** and should not be presented as
-  licensed material.
+- Served from `images/opt/`, a compressed copy of each file (max 800px wide, quality 66,
+  progressive JPEG) so a phone does not download 15 MB of originals. The originals in
+  `images/` stay in the repository untouched.
+- Placement is recorded in `photo-map.js`: which photograph goes on which lesson header,
+  module card and drinks header, and which ones appear as the inline photo strip inside a
+  lesson, each with its caption in Arabic and English.
+- Where no photograph fits a slot, the original SVG art in `lesson-art.js` fills it, so no
+  slot is empty and nothing third-party is loaded.
 
-### 1.2 Unsplash (loaded by URL, 1 image) — **verified licence**
-`photo-1509042239860-f550ce710b93` is loaded from `images.unsplash.com` as the fallback
-image for lesson covers and as the social-preview image.
-
-- Licence: [Unsplash License](https://unsplash.com/license) — free to use, including
-  commercially, no permission needed. Attribution appreciated, not required.
-- Note: the site hotlinks Unsplash. If the site must work offline or without third-party
-  requests, download the file and record it here.
-
----
+### 1.2 Unsplash — no longer loaded
+The site used to fall back to one Unsplash image by URL. It no longer does: every image
+slot is either one of the owner's photographs or the original SVG art. No request goes to
+`images.unsplash.com` at runtime.
 
 ## 2. Fonts / الخطوط
 
@@ -63,19 +62,16 @@ leaf, route — so the same lesson always shows the same picture and two lessons
 look alike. Licence: none needed (original work in this repository). The credit line
 "رسم أصلي · أكاديمية الأيادي البيضاء" is rendered inside each header.
 
-Inline figures inside lesson bodies used to load `images/*.jpg`. They are now drawn by the
-same art system: every inline figure is an original SVG data-URI built by `lesson-art.js`,
-and nothing in the app requests an image file at runtime. Verified by watching network
-requests on the home, curriculum, module and lesson screens: zero requests to `images/`
-or to any stock photo host. The 83 files in `images/` still sit in the repository and are
-still **unverified** for licence, but no screen displays them; see section 1.
+Photographs are now the default: lesson headers, module cards, drinks headers and the
+inline photo strip inside a lesson all use the owner's own images, chosen per lesson in
+`photo-map.js`. The SVG art stays in the site as the fallback for any slot that has no
+fitting photograph, and it still draws the Coffee Journey scenes and the story page.
 
 ---
 
 ## 4. Third-party requests the site makes / الطلبات الخارجية
 
 1. `fonts.googleapis.com` + `fonts.gstatic.com` — fonts (section 2).
-2. `images.unsplash.com` — one fallback image (section 1.2).
 
 Nothing else. There is no analytics, no tracker, no ad script, and no third-party
 JavaScript library. The Content-Security-Policy in `index.html` enforces this list.
