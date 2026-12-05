@@ -2726,3 +2726,11 @@ html,body{overflow-x:hidden;max-width:100%}
     mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
   }
 }
+
+/* the floating assistant button was sitting on the text column on phones:
+   smaller, tighter to the corner, and the page can scroll clear of it */
+@media (max-width:760px){
+  .ai-btn{width:42px;height:42px;font-size:1.05rem;bottom:12px;inset-inline-end:12px}
+  .ls-body{padding-bottom:88px}
+  .content{padding-bottom:104px}
+}
