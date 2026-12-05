@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حكاية القهوة — أكاديمية الأيادي البيضاء</title>
+<meta name="description" content="حكاية القهوة من غابة كافا إلى فنجانك، في سبعة فصول، بمصادر حقيقية وتمييز واضح بين المسجّل والأسطورة.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#14161c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1115; --bg2:#14161c; --surface:#1a1d24; --surface2:#20242c;
+  --ink:#f2ede3; --ink-dim:#a8a29a; --gold:#d4a85a; --gold2:#b8912f;
+  --line:rgba(212,168,90,.18); --green:#5fbf8a; --amber:#e0b34a; --orange:#e08a4a; --grey:#8b93a1;
+  --maxw:760px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b1f27 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--ink);font-family:'Cairo','Inter',system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;
+}
+[dir="ltr"] body{font-family:'Inter','Cairo',system-ui,sans-serif;line-height:1.7}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(212,168,90,.35)}
+a:hover{border-bottom-color:var(--gold)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+/* progress */
+#prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:50}
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;background:rgba(15,17,21,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.bar-in{max-width:960px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem;border:0;color:var(--ink)}
+.bean{width:22px;height:30px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg);
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,.25);flex:0 0 auto}
+.bar .sp{flex:1}
+.btn{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--ink);border-radius:999px;
+  padding:7px 14px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{background:rgba(255,255,255,.07)}
+.btn.g{background:var(--gold);color:#1a1200;border-color:transparent}
+.btn.g:hover{filter:brightness(1.06)}
+/* hero */
+header.hero{padding:64px 0 34px;text-align:center;position:relative;overflow:hidden}
+header.hero::after{content:'';position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.kicker{color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.2;margin:.35em 0 .3em;font-weight:900;letter-spacing:-.01em}
+.sub{color:var(--ink-dim);font-size:1.02rem;max-width:34rem;margin:0 auto}
+.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.ev{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;border-radius:999px;
+  padding:4px 11px;border:1px solid currentColor;white-space:nowrap}
+.ev i{font-style:normal;width:15px;height:15px;border-radius:50%;display:inline-grid;place-items:center;font-size:.6rem;color:#101216}
+.ev-doc{color:var(--green)} .ev-doc i{background:var(--green)}
+.ev-legend{color:var(--amber)} .ev-legend i{background:var(--amber)}
+.ev-contested{color:var(--orange)} .ev-contested i{background:var(--orange)}
+.ev-unv{color:var(--grey)} .ev-unv i{background:var(--grey)}
+/* acts */
+main{padding:14px 0 40px}
+.act{padding:44px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.act:last-of-type{border-bottom:0}
+.act-n{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.act-n .num{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:800;color:var(--gold2);
+  border:1px solid var(--line);border-radius:8px;padding:2px 9px}
+.act h2{font-size:clamp(1.35rem,4.4vw,1.85rem);margin:.1em 0 .2em;font-weight:900;line-height:1.3}
+.act p{margin:.85em 0;color:#e7e2d8}
+.act p.lead{font-size:1.06rem;color:var(--ink)}
+.pull{border-inline-start:3px solid var(--gold);padding:6px 0 6px 18px;margin:26px 0;color:var(--gold);
+  font-size:1.12rem;font-weight:700;line-height:1.6}
+[dir="ltr"] .pull{padding-left:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
+.srcs{font-size:.8rem;color:var(--ink-dim);margin-top:10px}
+.srcs b{color:#cfc9bd;font-weight:700}
+.srcs ul{margin:6px 0 0;padding-inline-start:18px}
+.srcs li{margin:3px 0}
+/* brochure */
+.brochure{margin:46px 0 30px;background:linear-gradient(180deg,#191d24,#14171d);
+  border:1px solid var(--line);border-radius:20px;padding:34px 30px;position:relative;overflow:hidden}
+.brochure::before{content:'';position:absolute;inset-inline-end:-60px;top:-60px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(212,168,90,.18),transparent 70%)}
+.brochure h2{margin:.1em 0 .3em;font-size:1.5rem;font-weight:900}
+.brochure .tag{color:var(--gold);font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 4px}
+.unit{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 15px}
+.unit b{display:block;color:var(--gold);font-size:.8rem;margin-bottom:3px}
+.unit span{font-size:.9rem;color:#e7e2d8;line-height:1.55}
+.brochure .note{font-size:.82rem;color:var(--ink-dim);margin-top:16px}
+.brochure .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:560px){.units{grid-template-columns:1fr}}
+footer{padding:34px 0 60px;color:var(--ink-dim);font-size:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+footer ol{padding-inline-start:18px} footer li{margin:4px 0;word-break:break-word}
+.footnote{font-size:.78rem;color:#7f8794;margin-top:18px}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* print = brochure */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#111;font-size:11pt;line-height:1.5}
+  #prog,.bar,.no-print{display:none!important}
+  header.hero{padding:0 0 10mm;text-align:start}
+  .kicker,h1{color:#111} h1{font-size:26pt}
+  .sub{color:#333}
+  .ev{color:#444!important;border-color:#bbb} .ev i{background:#666!important;color:#fff}
+  .act{display:none}
+  .reveal{opacity:1!important;transform:none!important}
+  main{padding:0}
+  .brochure{display:block!important;border:1px solid #ccc;background:#fff;border-radius:0;padding:8mm;margin:0}
+  .brochure h2{color:#111} .brochure .tag,.unit b{color:#7a5a12}
+  .unit{border-color:#ddd;background:#faf8f4} .unit span{color:#222}
+  .brochure .note{color:#555}
+  footer{display:block;border:0;color:#444;padding-top:6mm}
+  footer .footnote{color:#666}
+  a{color:#111;border:0}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<div class="bar no-print">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><span class="bean"></span><span data-ar="أكاديمية الأيادي البيضاء" data-en="White Hands Academy">أكاديمية الأيادي البيضاء</span></a>
+    <span class="sp"></span>
+    <button class="btn" id="langBtn" onclick="toggleLang()">English</button>
+    <button class="btn" onclick="window.print()" data-ar="طباعة البروشور" data-en="Print brochure">طباعة البروشور</button>
+    <a class="btn g" href="index.html" data-ar="الموقع" data-en="The site">الموقع</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker" data-ar="حكاية القهوة" data-en="The story of coffee">حكاية القهوة</div>
+    <h1 data-ar="من غابة في إثيوبيا إلى فنجانك" data-en="From a forest in Ethiopia to your cup">من غابة في إثيوبيا إلى فنجانك</h1>
+    <p class="sub" data-ar="سبعة فصول، وأشخاص حقيقيون، ومدن غيّرت مصير حبّة صغيرة. كل معلومة هنا لها مصدر، وكل أسطورة مكتوب عليها أنها أسطورة."
+       data-en="Seven chapters, real people, and cities that changed the fate of a small bean. Every claim here has a source, and every legend is labelled as one.">سبعة فصول، وأشخاص حقيقيون، ومدن غيّرت مصير حبّة صغيرة. كل معلومة هنا لها مصدر، وكل أسطورة مكتوب عليها أنها أسطورة.</p>
+    <div class="legend">
+      <span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل في مصدر" data-en="Documented">مسجّل في مصدر</span></span>
+      <span class="ev ev-legend"><i>!</i><span data-ar="أسطورة" data-en="Legend">أسطورة</span></span>
+      <span class="ev ev-contested"><i>~</i><span data-ar="المصادر تختلف" data-en="Sources disagree">المصادر تختلف</span></span>
+      <span class="ev ev-unv"><i>?</i><span data-ar="غير مثبت" data-en="Unverified">غير مثبت</span></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- 1 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">01</span></div>
+    <h2 data-ar="الغابة التي لم يعرفها أحد" data-en="The forest nobody knew">الغابة التي لم يعرفها أحد</h2>
+    <p class="lead" data-ar="قبل أن يكون للقهوة اسم، وقبل أن تكون مشروباً، كانت شجرة تنمو في ظلّ غابات جنوب غرب إثيوبيا. اليونسكو تصف منطقة كافا بأنها مهد البنّ العربي البرّي، وفيها قرابة خمسة آلاف صنف برّي من النبتة."
+       data-en="Before coffee had a name, before it was a drink, it was a tree growing in the shade of the forests of south-west Ethiopia. UNESCO describes the Kafa region as the birthplace of wild Arabica, with around five thousand wild varieties.">قبل أن يكون للقهوة اسم، وقبل أن تكون مشروباً، كانت شجرة تنمو في ظلّ غابات جنوب غرب إثيوبيا. اليونسكو تصف منطقة كافا بأنها مهد البنّ العربي البرّي، وفيها قرابة خمسة آلاف صنف برّي من النبتة.</p>
+    <p data-ar="ودراسة جينوم نُشرت في Nature Genetics سنة 2024 وجدت أن البنّ العربي نشأ من تهجين طبيعي بين نوعين آخرين، وقدّرت وقت هذا التهجين بين 350 ألف و610 آلاف سنة مضت. أي أن الشجرة أقدم من الإنسان بكثير، وأن القهوة التي نشربها اليوم كلها تنحدر من تلك اللحظة."
+       data-en="A genome study published in Nature Genetics in 2024 found that Arabica arose from a natural hybrid of two other species, and dated that event to between 350,000 and 610,000 years ago. The tree is far older than us, and every cup we drink descends from that moment.">ودراسة جينوم نُشرت في Nature Genetics سنة 2024 وجدت أن البنّ العربي نشأ من تهجين طبيعي بين نوعين آخرين، وقدّرت وقت هذا التهجين بين 350 ألف و610 آلاف سنة مضت. أي أن الشجرة أقدم من الإنسان بكثير، وأن القهوة التي نشربها اليوم كلها تنحدر من تلك اللحظة.</p>
+    <p data-ar="لا أحد كان يشربها بعد. الحبّة كانت هناك فقط، تنتظر شخصاً يجربها."
+       data-en="Nobody was drinking it yet. The bean was simply there, waiting for someone to try it.">لا أحد كان يشربها بعد. الحبّة كانت هناك فقط، تنتظر شخصاً يجربها.</p>
+    <div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل" data-en="Documented">مسجّل</span></span></div>
+    <div class="srcs"><b data-ar="المصادر" data-en="Sources">المصادر</b>
+      <ul>
+        <li><a href="https://www.unesco.org/en/mab/kafa" target="_blank" rel="noopener noreferrer">UNESCO — Kafa Biosphere Reserve</a></li>
+        <li><a href="https://www.nature.com/articles/s41588-024-01695-w" target="_blank" rel="noopener noreferrer">Nature Genetics (2024) — Arabica genome</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">02</span></div>
+    <h2 data-ar="الحكاية التي نحبّها" data-en="The story we love">الحكاية التي نحبّها</h2>
+    <p class="lead" data-ar="كل من يحبّ القهوة سمعها: راعٍ في إثيوبيا اسمه كلدي لاحظ أن ماعزه ترقص وتنشط بعد أن أكلت ثماراً حمراء صغيرة، فجرّبها، فاكتشف القهوة."
+       data-en="Every coffee lover has heard it: a goatherd in Ethiopia named Kaldi noticed his goats dancing after eating small red cherries, tried them himself, and discovered coffee.">كل من يحبّ القهوة سمعها: راعٍ في إثيوبيا اسمه كلدي لاحظ أن ماعزه ترقص وتنشط بعد أن أكلت ثماراً حمراء صغيرة، فجرّبها، فاكتشف القهوة.</p>
+    <p data-ar="لكن أقدم نسخة مطبوعة من الحكاية وجدناها صدرت في روما سنة 1671، في كتاب أنطونيو فاوستو نايروني، والراعي فيها بلا اسم، والمكان اليمن لا إثيوبيا. واسم «كلدي» نفسه لم يظهر إلا في نصّ فرنسي مطبوع سنة 1882."
+       data-en="But the earliest printed version we could find appeared in Rome in 1671, in a book by Antonio Fausto Naironi. In it the herder has no name, and the place is Yemen, not Ethiopia. The name Kaldi itself appears only in a French text printed in 1882.">لكن أقدم نسخة مطبوعة من الحكاية وجدناها صدرت في روما سنة 1671، في كتاب أنطونيو فاوستو نايروني، والراعي فيها بلا اسم، والمكان اليمن لا إثيوبيا. واسم «كلدي» نفسه لم يظهر إلا في نصّ فرنسي مطبوع سنة 1882.</p>
+    <div class="pull" data-ar="هذا لا يعني أن الحكاية كذبة. يعني أنها حكاية شعبية، لا سجلّ تاريخي. ونحن نرويها كما هي: أسطورة جميلة."
+         data-en="That does not make the story a lie. It makes it folklore, not a record. So we tell it as it is: a beautiful legend.">هذا لا يعني أن الحكاية كذبة. يعني أنها حكاية شعبية، لا سجلّ تاريخي. ونحن نرويها كما هي: أسطورة جميلة.</div>
+    <div class="chips"><span class="ev ev-legend"><i>!</i><span data-ar="أسطورة" data-en="Legend">أسطورة</span></span></div>
+    <div class="srcs"><b data-ar="المصادر" data-en="Sources">المصادر</b>
+      <ul>
+        <li><a href="https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/" target="_blank" rel="noopener noreferrer">Coffearium — legends and evidence</a></li>
+        <li><a href="https://www.snopes.com/fact-check/coffee-discovered-dancing-goats/" target="_blank" rel="noopener noreferrer">Snopes — the dancing goats story</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">03</span></div>
+    <h2 data-ar="اليمن: أول فنجان نستطيع توثيقه" data-en="Yemen: the first cup we can document">اليمن: أول فنجان نستطيع توثيقه</h2>
+    <p class="lead" data-ar="أقدم أدلة موثوقة على شرب القهوة تأتي من اليمن في القرن الخامس عشر، حيث استعملتها جماعات الصوفية لتبقى مستيقظة في الذكر. من هناك بدأت الحبّة رحلتها كشراب."
+       data-en="The oldest reliable evidence of coffee drinking comes from fifteenth-century Yemen, where Sufi groups used it to stay awake in remembrance. From there the bean began its life as a drink.">أقدم أدلة موثوقة على شرب القهوة تأتي من اليمن في القرن الخامس عشر، حيث استعملتها جماعات الصوفية لتبقى مستيقظة في الذكر. من هناك بدأت الحبّة رحلتها كشراب.</p>
+    <p data-ar="وفي يونيو 1511 أصدر محتسب مكة قراراً بمنع القهوة، بعد تقارير عن مجالس في المقاهي تشبه الحانات. جمع العلماء والأطباء للنظر في الأمر، ووصل النزاع إلى السلطان المملوكي في القاهرة."
+       data-en="In June 1511 the market inspector of Mecca issued a ban on coffee, after reports that the gatherings in coffee houses resembled taverns. Scholars and physicians were assembled to judge it, and the dispute reached the Mamluk sultan in Cairo.">وفي يونيو 1511 أصدر محتسب مكة قراراً بمنع القهوة، بعد تقارير عن مجالس في المقاهي تشبه الحانات. جمع العلماء والأطباء للنظر في الأمر، ووصل النزاع إلى السلطان المملوكي في القاهرة.</p>
+    <div class="pull" data-ar="قرار المنع نفسه هو الدليل: قبل 1511 كانت المقاهي موجودة وتجمع الناس. لكن لا يوجد مصدر يثبت أن مكة كانت «أول مقهى في العالم»."
+         data-en="The ban itself is the evidence: before 1511 coffee houses existed and gathered people. But no source we found proves Mecca was the world's first coffee house.">قرار المنع نفسه هو الدليل: قبل 1511 كانت المقاهي موجودة وتجمع الناس. لكن لا يوجد مصدر يثبت أن مكة كانت «أول مقهى في العالم».</div>
+    <p data-ar="وفي العقد الأول من القرن السادس عشر وصل المشروب إلى القاهرة، عاصمة الدولة المملوكية التي وصلها النزاع."
+       data-en="In the first decade of the sixteenth century the drink reached Cairo, capital of the Mamluk state where the dispute landed.">وفي العقد الأول من القرن السادس عشر وصل المشروب إلى القاهرة، عاصمة الدولة المملوكية التي وصلها النزاع.</p>
+    <div class="chips">
+      <span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل" data-en="Documented">مسجّل</span></span>
+      <span class="ev ev-contested"><i>~</i><span data-ar="«أول مقهى» غير مثبت" data-en="'first coffee house' unproven">«أول مقهى» غير مثبت</span></span>
+    </div>
+    <div class="srcs"><b data-ar="المصادر" data-en="Sources">المصادر</b>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Qahwah" target="_blank" rel="noopener noreferrer">Qahwah — Yemeni Sufi use</a></li>
+        <li><a href="https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/" target="_blank" rel="noopener noreferrer">Medievalists.net — the 1511 coffee debate</a></li>
+        <li><a href="https://doi.org/10.15002/00014518" target="_blank" rel="noopener noreferrer">Academic paper — coffee reaches Cairo</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">04</span></div>
+    <h2 data-ar="إسطنبول: القهوة تصبح مجلساً" data-en="Istanbul: coffee becomes a gathering">إسطنبول: القهوة تصبح مجلساً</h2>
+    <p class="lead" data-ar="حوالي 1554 ذكر المؤرخ العثماني إبراهيم بيچوي أن تاجرين، حكيماً من حلب وشمساً من دمشق، فتحا أولى المقاهي في حي تاختكالا. ومن هناك خرجت القهوة من بيت إلى شارع."
+       data-en="Around 1554 the Ottoman historian Ibrahim Pecevi recorded that two merchants, Hakem of Aleppo and Sems of Damascus, opened the first coffee houses in the Tahtakale district. From there coffee moved from the house to the street.">حوالي 1554 ذكر المؤرخ العثماني إبراهيم بيچوي أن تاجرين، حكيماً من حلب وشمساً من دمشق، فتحا أولى المقاهي في حي تاختكالا. ومن هناك خرجت القهوة من بيت إلى شارع.</p>
+    <p data-ar="المقهى صار مكاناً للكلام والقراءة والشعر، حتى صار يُسمّى «مدرسة الحكماء». واليونسكو سجّلت ثقافة القهوة التركية وتقاليدها سنة 2013، والقهوة العربية كرمز للكرم سنة 2015."
+       data-en="The coffee house became a place for talk, reading and poetry, until it was called 'the school of the wise'. UNESCO inscribed Turkish coffee culture and tradition in 2013, and Arabic coffee as a symbol of generosity in 2015.">المقهى صار مكاناً للكلام والقراءة والشعر، حتى صار يُسمّى «مدرسة الحكماء». واليونسكو سجّلت ثقافة القهوة التركية وتقاليدها سنة 2013، والقهوة العربية كرمز للكرم سنة 2015.</p>
+    <div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل" data-en="Documented">مسجّل</span></span></div>
+    <div class="srcs"><b data-ar="المصادر" data-en="Sources">المصادر</b>
+      <ul>
+        <li><a href="https://thingshavehistory.com/posts/first-coffeehouse-constantinople/" target="_blank" rel="noopener noreferrer">Hakem, Sems and the first coffee house (cites Pecevi)</a></li>
+        <li><a href="https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645" target="_blank" rel="noopener noreferrer">UNESCO — Turkish coffee culture (2013)</a></li>
+        <li><a href="https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-02111" target="_blank" rel="noopener noreferrer">UNESCO — Arabic coffee (2015)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">05</span></div>
+    <h2 data-ar="أوروبا: البندقية ولندن وفيينا" data-en="Europe: Venice, London, Vienna">أوروبا: البندقية ولندن وفيينا</h2>
+    <p class="lead" data-ar="كلمة caffè الإيطالية جاءت من التركية kahve، وهي من العربية «قهوة»، وسُجّلت في البندقية سنة 1570. أما أول مقهى في أوروبا فالمصادر تختلف عليه: ليفورنو 1632، أو البندقية 1640، وموقع مدينة فيينا الرسمي يقول البندقية 1647."
+       data-en="The Italian word caffè came from the Turkish kahve, from the Arabic qahwa, and it was recorded in Venice in 1570. As for Europe's first coffee house, the sources disagree: Livorno 1632, or Venice 1640; the City of Vienna's own site says Venice 1647.">كلمة caffè الإيطالية جاءت من التركية kahve، وهي من العربية «قهوة»، وسُجّلت في البندقية سنة 1570. أما أول مقهى في أوروبا فالمصادر تختلف عليه: ليفورنو 1632، أو البندقية 1640، وموقع مدينة فيينا الرسمي يقول البندقية 1647.</p>
+    <p data-ar="في لندن فتح باسكوا روزي مقهى في سانت مايكل كورنهيل حوالي 1652، ونشر منشوراً بعنوان «فضيلة شراب القهوة». وفي 29 ديسمبر 1675 أصدر الملك تشارلز الثاني إعلاناً بإغلاق المقاهي، فانتشر الغضب حتى أُلغي القرار. وفي 1688 ظهر اسم مقهى إدوارد لويد في «لندن غازيت» أول مرة، وهو أصل مؤسسة لويدز للتأمين."
+       data-en="In London, Pasqua Rosee opened a coffee house at St Michael Cornhill around 1652 and published a handbill titled 'The Vertue of the Coffee Drink'. On 29 December 1675 King Charles II issued a proclamation suppressing coffee houses; the outcry was such that it was withdrawn. In 1688 Edward Lloyd's coffee house appears in the London Gazette for the first time: the origin of Lloyd's of London.">في لندن فتح باسكوا روزي مقهى في سانت مايكل كورنهيل حوالي 1652، ونشر منشوراً بعنوان «فضيلة شراب القهوة». وفي 29 ديسمبر 1675 أصدر الملك تشارلز الثاني إعلاناً بإغلاق المقاهي، فانتشر الغضب حتى أُلغي القرار. وفي 1688 ظهر اسم مقهى إدوارد لويد في «لندن غازيت» أول مرة، وهو أصل مؤسسة لويدز للتأمين.</p>
+    <p data-ar="أما فيينا 1683 فلها حكايتان: الأسطورة تقول إن كولشيتسكي حصل على رخصة أول مقهى بعد الحصار، وموقع مدينة فيينا نفسه يصف هذه الحكاية بأنها أسطورة. والسجل يقول إن أول مقهى فتحه الأرمني يوهانس ديوداتو، وإن أول مقهى قدّم الجرائد للزبائن كان «كرامرشس» سنة 1720."
+       data-en="Vienna 1683 has two stories. The legend says Kolschitzky was granted the first coffee house licence after the siege; the City of Vienna's own site calls that a legend. The record says the first coffee house was opened by the Armenian Johannes Diodato, and that the first to serve newspapers was Kramer's from 1720.">أما فيينا 1683 فلها حكايتان: الأسطورة تقول إن كولشيتسكي حصل على رخصة أول مقهى بعد الحصار، وموقع مدينة فيينا نفسه يصف هذه الحكاية بأنها أسطورة. والسجل يقول إن أول مقهى فتحه الأرمني يوهانس ديوداتو، وإن أول مقهى قدّم الجرائد للزبائن كان «كرامرشس» سنة 1720.</p>
+    <div class="chips">
+      <span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل" data-en="Documented">مسجّل</span></span>
+      <span class="ev ev-contested"><i>~</i><span data-ar="أول مقهى في أوروبا" data-en="Europe's first coffee house">أول مقهى في أوروبا</span></span>
+      <span class="ev ev-legend"><i>!</i><span data-ar="حكاية كولشيتسكي" data-en="the Kolschitzky tale">حكاية كولشيتسكي</span></span>
+    </div>
+    <div class="srcs"><b data-ar="المصادر" data-en="Sources">المصادر</b>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Coffeehouse" target="_blank" rel="noopener noreferrer">Coffeehouse — first European coffee houses</a></li>
+        <li><a href="https://www.wien.gv.at/en/leisure/viennese-coffee-culture" target="_blank" rel="noopener noreferrer">City of Vienna — Viennese coffee house culture</a></li>
+        <li><a href="https://blog.oup.com/2012/10/pasqua-rosee-and-the-coffee-shop/" target="_blank" rel="noopener noreferrer">Oxford DNB blog — Pasqua Rosee</a></li>
+        <li><a href="https://quod.lib.umich.edu/e/eebo2/B19975.0001.001/1:1?rgn=div1&view=fulltext" target="_blank" rel="noopener noreferrer">Proclamation suppressing coffee houses, 1675</a></li>
+        <li><a href="https://www.lloyds.com/about-lloyds/history/coffee-and-commerce" target="_blank" rel="noopener noreferrer">Lloyd's — coffee and commerce</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">06</span></div>
+    <h2 data-ar="الجزر: كيف صارت القهوة عالمية" data-en="The islands: how coffee went global">الجزر: كيف صارت القهوة عالمية</h2>
+    <p class="lead" data-ar="سنة 1696 أرسل الحاكم الهولندي في ملبار شتلات أرابيكا من اليمن إلى حاكم باتافيا (جاكرتا اليوم)، وفي 1711 خرجت أولى الشحنات من جاوة إلى أوروبا عبر شركة الهند الشرقية الهولندية."
+       data-en="In 1696 the Dutch governor of Malabar sent Arabica seedlings from Yemen to the governor of Batavia (today's Jakarta), and in 1711 the first shipments left Java for Europe through the Dutch East India Company.">سنة 1696 أرسل الحاكم الهولندي في ملبار شتلات أرابيكا من اليمن إلى حاكم باتافيا (جاكرتا اليوم)، وفي 1711 خرجت أولى الشحنات من جاوة إلى أوروبا عبر شركة الهند الشرقية الهولندية.</p>
+    <p data-ar="حوالي 1720 نقل الضابط الفرنسي غابرييل دو كلييو شتلة إلى المارتينيك، وفي 1728 أُهديت نبتة واحدة إلى حاكم جامايكا، ومنها بدأ بن بلو ماونتن. وفي 1727 جلب الضابط البرتغالي فرانسيسكو دي ميلو بالهيتا بذوراً من غويانا الفرنسية إلى البرازيل، لكن البرازيل لم تصدّر بمعنى الكلمة إلا بعد نحو ثمانين سنة."
+       data-en="Around 1720 the French officer Gabriel de Clieu carried a seedling to Martinique; in 1728 a single plant was given to the governor of Jamaica, and Blue Mountain coffee began from it. In 1727 the Portuguese officer Francisco de Melo Palheta brought seeds from French Guiana to Brazil, though Brazil did not export meaningfully for about eighty years.">حوالي 1720 نقل الضابط الفرنسي غابرييل دو كلييو شتلة إلى المارتينيك، وفي 1728 أُهديت نبتة واحدة إلى حاكم جامايكا، ومنها بدأ بن بلو ماونتن. وفي 1727 جلب الضابط البرتغالي فرانسيسكو دي ميلو بالهيتا بذوراً من غويانا الفرنسية إلى البرازيل، لكن البرازيل لم تصدّر بمعنى الكلمة إلا بعد نحو ثمانين سنة.</p>
+    <p data-ar="في قرن واحد انتقلت الشجرة من غابة إثيوبية إلى جزيرة في الكاريبي وإلى أمريكا الجنوبية، وصارت واحدة من أهمّ سلع العالم."
+       data-en="In a single century the tree moved from an Ethiopian forest to a Caribbean island and to South America, and became one of the world's most important commodities.">في قرن واحد انتقلت الشجرة من غابة إثيوبية إلى جزيرة في الكاريبي وإلى أمريكا الجنوبية، وصارت واحدة من أهمّ سلع العالم.</p>
+    <div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل" data-en="Documented">مسجّل</span></span></div>
+    <div class="srcs"><b data-ar="المصادر" data-en="Sources">المصادر</b>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Coffee_production_in_Indonesia" target="_blank" rel="noopener noreferrer">Coffee production in Indonesia</a></li>
+        <li><a href="https://www.coffeereview.com/coffee-reference/coffee-basics/coffee-history/from-europe-to-the-caribbean/" target="_blank" rel="noopener noreferrer">Coffee Review — de Clieu and the Caribbean</a></li>
+        <li><a href="https://www.bluemountaincoffeejamaica.com/en/history" target="_blank" rel="noopener noreferrer">Blue Mountain Coffee Jamaica — history</a></li>
+        <li><a href="https://historialuso.arquivonacional.gov.br/index.php/historia-luso-brasileira/assuntos/brasil/caminhos-do-caf%C3%A9" target="_blank" rel="noopener noreferrer">Arquivo Nacional (Brazil) — caminhos do café</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="act reveal">
+    <div class="act-n"><span class="num">07</span></div>
+    <h2 data-ar="الآلة والموجة" data-en="The machine and the wave">الآلة والموجة</h2>
+    <p class="lead" data-ar="1884: أنجيلو موريوندو يسجّل في تورينو ماكينة بخار تحضّر بكميات كبيرة. 1901: لويجي بيتسيرا يسجّل تحسيناً في ميلانو. 1938: أكيلي جاجيا يصمّم ماكينة الرافعة بضغط يقارب تسعة بار، ومعها ظهرت الكريما. 1961: فايما E61 بمضخة كهربائية."
+       data-en="1884: Angelo Moriondo patents a steam machine in Turin that brews in bulk. 1901: Luigi Bezzera patents an improvement in Milan. 1938: Achille Gaggia designs the lever machine at roughly nine bar, and crema appears with it. 1961: the Faema E61 with an electric pump.">1884: أنجيلو موريوندو يسجّل في تورينو ماكينة بخار تحضّر بكميات كبيرة. 1901: لويجي بيتسيرا يسجّل تحسيناً في ميلانو. 1938: أكيلي جاجيا يصمّم ماكينة الرافعة بضغط يقارب تسعة بار، ومعها ظهرت الكريما. 1961: فايما E61 بمضخة كهربائية.</p>
+    <p data-ar="وفي البيت: ميليتا سجّلت فلتر الورق سنة 1908، وبياليتي أطلق المُوكا بوت سنة 1933. ثم 1966: ألفريد بيت يفتح «بيتس كوفي» في بيركلي، و1974: إرنا كنوتسن تصوغ مصطلح «القهوة المختصة»، و1982: تأسيس جمعية SCAA، و1995: عجلة النكهات التي حُدّثت سنة 2016 مع World Coffee Research."
+       data-en="At home: Melitta patented the paper filter in 1908, and Bialetti launched the Moka pot in 1933. Then 1966: Alfred Peet opens Peet's in Berkeley; 1974: Erna Knutsen coins 'specialty coffee'; 1982: the SCAA is founded; 1995: the flavour wheel, updated in 2016 with World Coffee Research.">وفي البيت: ميليتا سجّلت فلتر الورق سنة 1908، وبياليتي أطلق المُوكا بوت سنة 1933. ثم 1966: ألفريد بيت يفتح «بيتس كوفي» في بيركلي، و1974: إرنا كنوتسن تصوغ مصطلح «القهوة المختصة»، و1982: تأسيس جمعية SCAA، و1995: عجلة النكهات التي حُدّثت سنة 2016 مع World Coffee Research.</p>
+    <div class="pull" data-ar="«الموجة الثالثة» تُنسب عادة إلى مقال تريش روثجيب سنة 2003، لكن تيموثي كاسل استخدم العبارة في ديسمبر 1999. لذلك نكتبها: مختلف عليها."
+         data-en="The 'third wave' is usually credited to a 2003 article by Trish Rothgeb, but Timothy Castle used the phrase in December 1999. So we label it: sources disagree.">«الموجة الثالثة» تُنسب عادة إلى مقال تريش روثجيب سنة 2003، لكن تيموثي كاسل استخدم العبارة في ديسمبر 1999. لذلك نكتبها: مختلف عليها.</div>
+    <p data-ar="واليوم: منظّمة القهوة الدولية تقدّر إنتاج العالم في موسم 2023/24 بنحو 178 مليون كيس، منها 102.2 مليون أرابيكا و75.8 روبوستا، وفيتنام صارت ثاني أكبر منتج بعد أن كانت تنتج أقل من مليوني كيس في أوائل التسعينات."
+       data-en="Today: the International Coffee Organization estimated world production in 2023/24 at about 178 million bags, 102.2 million of them Arabica and 75.8 Robusta, and Vietnam has become the second largest producer after producing under two million bags in the early 1990s.">واليوم: منظّمة القهوة الدولية تقدّر إنتاج العالم في موسم 2023/24 بنحو 178 مليون كيس، منها 102.2 مليون أرابيكا و75.8 روبوستا، وفيتنام صارت ثاني أكبر منتج بعد أن كانت تنتج أقل من مليوني كيس في أوائل التسعينات.</p>
+    <div class="chips">
+      <span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل" data-en="Documented">مسجّل</span></span>
+      <span class="ev ev-contested"><i>~</i><span data-ar="الموجة الثالثة" data-en="third wave">الموجة الثالثة</span></span>
+    </div>
+    <div class="srcs"><b data-ar="المصادر" data-en="Sources">المصادر</b>
+      <ul>
+        <li><a href="https://www.aeki-aice.org/en/history-of-espresso/" target="_blank" rel="noopener noreferrer">AEKI — history of espresso</a></li>
+        <li><a href="https://www.gaggia.com/our-history/" target="_blank" rel="noopener noreferrer">Gaggia — our history</a></li>
+        <li><a href="https://library.ucdavis.edu/exhibit/brewed-awakening/second-wave/" target="_blank" rel="noopener noreferrer">UC Davis Library — the second wave</a></li>
+        <li><a href="https://sprudge.com/what-is-specialty-coffee-180293.html" target="_blank" rel="noopener noreferrer">Sprudge — Knutsen 1974, SCAA 1982</a></li>
+        <li><a href="https://sca.coffee/store/p/the-coffee-tasters-flavor-wheel-poster-english-dkx89" target="_blank" rel="noopener noreferrer">SCA — Coffee Taster's Flavor Wheel</a></li>
+        <li><a href="https://www.comunicaffe.com/ico-sees-2023-24-world-production-at-178-million-bags-up-5-8-on-year/" target="_blank" rel="noopener noreferrer">ICO — 2023/24 outlook</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- brochure -->
+  <section class="brochure reveal" id="brochure">
+    <div class="tag" data-ar="بروشور تعريفي" data-en="Introduction">بروشور تعريفي</div>
+    <h2 data-ar="أكاديمية الأيادي البيضاء" data-en="White Hands Academy">أكاديمية الأيادي البيضاء</h2>
+    <p data-ar="منصّة عربية لتدريب الباريستا، من البذرة إلى الفنجان: تدريب عملي، ومحتوى مبني على معايير القهوة المختصة، وكل معلومة معاها مصدرها."
+       data-en="An Arabic platform for barista training, from bean to cup: hands-on practice, content built on specialty coffee standards, and a source for every claim.">منصّة عربية لتدريب الباريستا، من البذرة إلى الفنجان: تدريب عملي، ومحتوى مبني على معايير القهوة المختصة، وكل معلومة معاها مصدرها.</p>
+    <div class="units">
+      <div class="unit"><b data-ar="الوحدة ١" data-en="Unit 1">الوحدة ١</b><span data-ar="الإسبريسو: إيه هو، تاريخه، والمتغيّرات اللي بتغيّر الطعم — وبجانبه التركش كوفي، وبعده مشروبات الإسبريسو: كابتشينو، لاتيه، سبانيش لاتيه، موكا." data-en="Espresso: what it is, its history, and the variables that change the taste — with Turkish coffee beside it, then espresso drinks: cappuccino, latte, Spanish latte, mocha.">الإسبريسو: إيه هو، تاريخه، والمتغيّرات اللي بتغيّر الطعم — وبجانبه التركش كوفي، وبعده مشروبات الإسبريسو: كابتشينو، لاتيه، سبانيش لاتيه، موكا.</span></div>
+      <div class="unit"><b data-ar="الوحدة ٢" data-en="Unit 2">الوحدة ٢</b><span data-ar="الفلتر والتذوّق: طرق التحضير، والاستخلاص، وعجلة النكهات بتاعة SCA." data-en="Filter and tasting: brew methods, extraction, and the SCA flavour wheel.">الفلتر والتذوّق: طرق التحضير، والاستخلاص، وعجلة النكهات بتاعة SCA.</span></div>
+      <div class="unit"><b data-ar="الوحدة ٣" data-en="Unit 3">الوحدة ٣</b><span data-ar="القهوة نفسها: أنواع البن، المعالجة، التحميص وملفات التحميص، ومعدات التحميص." data-en="Coffee itself: bean types, processing, roasting and roast profiles, and roasting equipment.">القهوة نفسها: أنواع البن، المعالجة، التحميص وملفات التحميص، ومعدات التحميص.</span></div>
+      <div class="unit"><b data-ar="الوحدة ٤" data-en="Unit 4">الوحدة ٤</b><span data-ar="إدارة المقهى: التكاليف، المعدات، وصيانتها." data-en="Cafe management: costs, equipment, and maintenance.">إدارة المقهى: التكاليف، المعدات، وصيانتها.</span></div>
+    </div>
+    <p class="note" data-ar="كل درس فيه عنصر تفاعلي. مسارات العصائر والبوبا جاية بعد كده. الدروس بتُضاف تدريجياً، والوحدات دي هي خطة المنهج."
+       data-en="Every lesson has an interactive element. Juice and boba tracks come next. Lessons are being added gradually; these are the curriculum plan.">كل درس فيه عنصر تفاعلي. مسارات العصائر والبوبا جاية بعد كده. الدروس بتُضاف تدريجياً، والوحدات دي هي خطة المنهج.</p>
+    <div class="cta no-print">
+      <a class="btn g" href="index.html" data-ar="ابدأ من المنهج" data-en="Start with the curriculum">ابدأ من المنهج</a>
+      <button class="btn" onclick="window.print()" data-ar="طباعة / PDF" data-en="Print / PDF">طباعة / PDF</button>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b data-ar="طريقة العمل" data-en="Method">طريقة العمل</b>
+    <p data-ar="كل معلومة في الحكاية دي مربوطة بمصدر مفتوح، وكل مصدر اتفتح واتقرأ في 2026-12-05. لو المصادر اختلفت، بنكتب إنها مختلف عليها. ولو مفيش مصدر، بنكتب إنها غير مثبتة."
+       data-en="Every claim in this story is tied to an open source, and every source was opened and read on 2026-12-05. Where sources disagree we say so. Where there is no source, we say it is unverified.">كل معلومة في الحكاية دي مربوطة بمصدر مفتوح، وكل مصدر اتفتح واتقرأ في 2026-12-05. لو المصادر اختلفت، بنكتب إنها مختلف عليها. ولو مفيش مصدر، بنكتب إنها غير مثبتة.</p>
+    <p class="footnote"><span data-ar="أكاديمية الأيادي البيضاء — صفحة الحكاية." data-en="White Hands Academy — the story page.">أكاديمية الأيادي البيضاء — صفحة الحكاية.</span> <a href="index.html" data-ar="رجوع للموقع" data-en="Back to the site">رجوع للموقع</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var lang='ar';
+  function setLang(l){
+    lang=l;
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+    document.querySelectorAll('[data-ar][data-en]').forEach(function(el){
+      var v=el.getAttribute('data-'+l); if(v!=null) el.textContent=v;
+    });
+    var b=document.getElementById('langBtn'); if(b) b.textContent=(l==='ar'?'English':'العربية');
+    try{localStorage.setItem('wha_lang',l);}catch(e){}
+  }
+  window.toggleLang=function(){ setLang(lang==='ar'?'en':'ar'); };
+  try{ var s=localStorage.getItem('wha_lang'); if(s==='en') setLang('en'); }catch(e){}
+  var prog=document.getElementById('prog');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -12% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>

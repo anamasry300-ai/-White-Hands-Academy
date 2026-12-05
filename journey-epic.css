@@ -137,3 +137,8 @@ html[dir="rtl"] .ep-check{border-radius:10px 0 0 10px}
   .ep-pin .ep-pl{font-size:calc(13px*var(--ep-s,1))}
 }
 @media (prefers-reduced-motion:reduce){.ep *{animation:none!important;transition:none!important}}
+
+/* link from the hero and the passport to the long-form story page */
+.ep-storylink{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:.86rem;font-weight:700;
+  color:var(--ep-gold,#d4a85a);text-decoration:none;border-bottom:1px solid rgba(212,168,90,.35);padding-bottom:2px}
+.ep-storylink:hover{border-bottom-color:var(--ep-gold,#d4a85a)}

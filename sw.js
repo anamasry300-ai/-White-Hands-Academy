@@ -1,4 +1,4 @@
-const CACHE = 'wha-v11';
+const CACHE = 'wha-v12';
 const FILES = [
   '.',
   'index.html',
@@ -9,6 +9,8 @@ const FILES = [
   'journey-map.js',
   'journey-epic.js',
   'journey-epic.css',
+  'story.html',
+  'CREDITS.md',
   'manifest.json'
 ];
 const LOCAL_IMGS = [

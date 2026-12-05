@@ -63,7 +63,7 @@ function heroHTML(){
     '<p>'+t('رحلة عبر القارات والقرون، وكل معلومة فيها موسومة بدرجة إثباتها: موثّق، أسطورة، مختلف عليه، أو غير مثبت. لأن أصدق قصة للقهوة هي التي تعترف بما لا تعرفه.','A trip across continents and centuries where every claim is labeled by how well it can be proven: documented, legend, contested, or unverified. The most honest story of coffee admits what it does not know.')+'</p>'+
     '<div class="ep-badges">'+['doc','legend','contested','unverified'].map(evBadge).join('')+'</div>'+
     '<div class="ep-stats"><div><b>'+CH.length+'</b><span>'+t('محطة','chapters')+'</span></div><div><b>'+Object.keys(M.places).length+'</b><span>'+t('مكان على الخريطة','places on the map')+'</span></div><div><b>'+srcCount+'</b><span>'+t('مصدر مفتوح','open sources')+'</span></div></div>'+
-    '<a class="ep-cta" href="#ep-atlas" data-ep-go="ep-atlas">'+t('ابدأ الرحلة','Begin the journey')+' <span aria-hidden="true">\u2193</span></a>'+
+    '<a class="ep-cta" href="#ep-atlas" data-ep-go="ep-atlas">'+t('ابدأ الرحلة','Begin the journey')+' <span aria-hidden="true">\u2193</span></a>'+'<a class="ep-storylink" href="story.html">'+t('أو اقرأ الحكاية كاملة، سبعة فصول','Or read the full story, seven chapters')+' <span aria-hidden="true">\u2192</span></a>'+
     '</div></section>';
 }
 function atlasHTML(){
@@ -120,7 +120,7 @@ function passHTML(){
     '<div class="ep-stamps">'+CH.map(function(c,i){
       return '<div class="ep-stamp'+(st.indexOf(c.id)>=0?' on':'')+'" data-id="'+c.id+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="36" class="in"/><text x="50" y="58" text-anchor="middle">'+(i+1)+'</text></svg><span>'+L(c.pl||PIN_NAMES[c.pin]||{en:c.pin})+'</span></div>';
     }).join('')+'</div><div class="ep-done" id="ep-done" hidden>'+t('أكملت الرحلة كاملة. ارجع إلى المنهج وطبّق ما تعلمته على كوب حقيقي.','You finished the whole route. Go back to the curriculum and apply it to a real cup.')+'</div>'+
-    '<div class="ep-actions"><button type="button" class="ep-btn" id="ep-reset">'+t('إعادة الأختام','Reset stamps')+'</button><button type="button" class="ep-btn ep-btn-g" onclick="rT(\'curriculum\')">'+t('اذهب إلى المنهج','Go to curriculum')+'</button></div></div></section>';
+    '<div class="ep-actions"><button type="button" class="ep-btn" id="ep-reset">'+t('إعادة الأختام','Reset stamps')+'</button><a class="ep-btn" href="story.html">'+t('الحكاية كاملة','The full story')+'</a><button type="button" class="ep-btn ep-btn-g" onclick="rT(\'curriculum\')">'+t('اذهب إلى المنهج','Go to curriculum')+'</button></div></div></section>';
 }
 function srcAllHTML(){
   var keys=Object.keys(S);
