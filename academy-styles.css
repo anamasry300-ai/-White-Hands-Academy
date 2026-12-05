@@ -2717,3 +2717,12 @@ a.ref-title:hover{text-decoration:underline}
 
 /* no horizontal scroll from decorative transforms or animated art */
 html,body{overflow-x:hidden;max-width:100%}
+
+/* lesson strip on phones: fade both ends so a half-scrolled title reads as "more to the side",
+   not as broken text (matters most in RTL) */
+@media (max-width:760px){
+  .ls-side-list{
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+  }
+}
