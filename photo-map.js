@@ -121,24 +121,24 @@
   "C3-5": [
     "gen_marketing"
   ],
-  "B4-0": [
+  "B4-1": [
     "filter",
     "v60",
     "chemex"
   ],
-  "B4-1": [
+  "B4-2": [
     "brew",
     "gen_dialin"
   ],
-  "B4-2": [
+  "B4-3": [
     "aroma",
     "gen_sensory"
   ],
-  "B4-3": [
+  "B4-4": [
     "gen_cupping_row",
     "cupping"
   ],
-  "B4-4": [
+  "B4-5": [
     "gen_water_filter",
     "gen_water_lab"
   ]
