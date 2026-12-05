@@ -63,7 +63,7 @@ function heroHTML(){
     '<p>'+t('رحلة عبر القارات والقرون، وكل معلومة فيها موسومة بدرجة إثباتها: موثّق، أسطورة، مختلف عليه، أو غير مثبت. لأن أصدق قصة للقهوة هي التي تعترف بما لا تعرفه.','A trip across continents and centuries where every claim is labeled by how well it can be proven: documented, legend, contested, or unverified. The most honest story of coffee admits what it does not know.')+'</p>'+
     '<div class="ep-badges">'+['doc','legend','contested','unverified'].map(evBadge).join('')+'</div>'+
     '<div class="ep-stats"><div><b>'+CH.length+'</b><span>'+t('محطة','chapters')+'</span></div><div><b>'+Object.keys(M.places).length+'</b><span>'+t('مكان على الخريطة','places on the map')+'</span></div><div><b>'+srcCount+'</b><span>'+t('مصدر مفتوح','open sources')+'</span></div></div>'+
-    '<a class="ep-cta" href="#ep-atlas" data-ep-go="ep-atlas">'+t('ابدأ الرحلة','Begin the journey')+' <span aria-hidden="true">\u2193</span></a>'+'<a class="ep-storylink" href="story.html">'+t('أو اقرأ الحكاية كاملة، سبعة فصول','Or read the full story, seven chapters')+' <span aria-hidden="true">\u2192</span></a>'+
+    '<a class="ep-cta" href="#ep-atlas" data-ep-go="ep-atlas">'+t('ابدأ الرحلة','Begin the journey')+' <span aria-hidden="true">\u2193</span></a>'+'<a class="ep-storylink" href="story.html">'+t('أو اقرأ الحكاية كاملة، سبعة فصول','Or read the full story, seven chapters')+' <span aria-hidden="true">\u2192</span></a>'+'<a class="ep-storylink" href="curriculum.html">'+t('خطة الوحدات ٢–٤','The Units 2–4 plan')+' <span aria-hidden="true">\u2192</span></a>'+
     '</div></section>';
 }
 function atlasHTML(){

@@ -1,4 +1,4 @@
-const CACHE = 'wha-v16';
+const CACHE = 'wha-v17';
 const FILES = [
   '.',
   'index.html',
@@ -13,6 +13,7 @@ const FILES = [
   'espresso-lab.html',
   'story-scenes.js',
   'story-magic.js',
+  'curriculum.html',
   'lesson-art.js',
   'CREDITS.md',
   'manifest.json'
