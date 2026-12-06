@@ -141,6 +141,44 @@
   "B4-5": [
     "gen_water_filter",
     "gen_water_lab"
+  ],
+  "B5-1": [
+    "u3_robusta_cherries",
+    "cherry",
+    "beans_tree"
+  ],
+  "B5-2": [
+    "farm",
+    "harvest",
+    "coffee_map"
+  ],
+  "B5-3": [
+    "gen_natural_beds",
+    "processing"
+  ],
+  "B5-4": [
+    "u3_roast_stages",
+    "roast",
+    "fresh_roast"
+  ],
+  "B5-5": [
+    "roastery",
+    "gen_roaster_drum"
+  ],
+  "B6-1": [
+    "gen_costs",
+    "team"
+  ],
+  "B6-2": [
+    "barista_work"
+  ],
+  "B6-3": [
+    "gen_cafe_plan",
+    "coffee_shop"
+  ],
+  "B6-4": [
+    "cafe",
+    "barista"
   ]
 };
   var CAP={
@@ -379,6 +417,98 @@
   "aroma": {
     "ar": "تقدير الرائحة قبل التذوّق",
     "en": "Reading the aroma before tasting"
+  },
+  "u3_robusta_cherries": {
+    "ar": "ثمار قهوة بين اليدين — صورة مولّدة بالذكاء الاصطناعي",
+    "en": "Coffee cherries in the hands — an AI-generated illustration"
+  },
+  "u3_arabica_branch": {
+    "ar": "فرع أرابيكا بثماره — صورة مولّدة بالذكاء الاصطناعي",
+    "en": "An arabica branch with cherries — an AI-generated illustration"
+  },
+  "u3_origin_bag": {
+    "ar": "كيس بن أخضر بتاج فاضي — صورة مولّدة",
+    "en": "A sack of green coffee with a blank tag — generated illustration"
+  },
+  "u3_washed_channels": {
+    "ar": "محطة معالجة مغسولة — صورة مولّدة",
+    "en": "A washed-process station — generated illustration"
+  },
+  "u3_roast_stages": {
+    "ar": "البن من الأخضر للفاتح والمتوسط والغامق — صورة مولّدة",
+    "en": "Beans from green to light, medium and dark — generated illustration"
+  },
+  "u3_fluidbed_roaster": {
+    "ar": "محمصة عيّنات صغيرة — صورة مولّدة",
+    "en": "A small sample roaster — generated illustration"
+  },
+  "u3_roastery_safety": {
+    "ar": "محمصة نضيفة ومنطقة شغل آمنة — صورة مولّدة",
+    "en": "A clean roastery and safe working area — generated illustration"
+  },
+  "u4_cost_flatlay": {
+    "ar": "أدوات حساب تكلفة الكوب — صورة مولّدة",
+    "en": "Tools for costing a cup — generated illustration"
+  },
+  "u4_bar_layout": {
+    "ar": "بار مرتّب حسب مسار الشغل — صورة مولّدة",
+    "en": "A bar laid out along the work flow — generated illustration"
+  },
+  "u4_machine_log": {
+    "ar": "تنضيف رأس المجموعة وسجل صيانة — صورة مولّدة",
+    "en": "Cleaning a group head, with a maintenance log — generated illustration"
+  },
+  "u4_first_month": {
+    "ar": "مراجعة سجلات اليوم — صورة مولّدة",
+    "en": "Reviewing the day's records — generated illustration"
+  },
+  "cherry": {
+    "ar": "ثمار قهوة على الفرع",
+    "en": "Coffee cherries on the branch"
+  },
+  "beans_tree": {
+    "ar": "أغصان قهوة بثمار خضراء",
+    "en": "Coffee branches with green cherries"
+  },
+  "harvest": {
+    "ar": "قطف الثمار باليد",
+    "en": "Picking cherries by hand"
+  },
+  "processing": {
+    "ar": "فرز الثمار باليد بعد القطف",
+    "en": "Sorting cherries by hand after harvest"
+  },
+  "roast": {
+    "ar": "تفريغ البن المحمّص في صينية التبريد",
+    "en": "Roasted beans pouring into the cooling tray"
+  },
+  "fresh_roast": {
+    "ar": "بن محمّص طازج",
+    "en": "Freshly roasted beans"
+  },
+  "roastery": {
+    "ar": "محمصة بأسطوانة",
+    "en": "A roastery with a drum roaster"
+  },
+  "coffee_shop": {
+    "ar": "مقهى من الداخل",
+    "en": "Inside a cafe"
+  },
+  "barista_work": {
+    "ar": "الباريستا بيرصّ البن بالتامبر",
+    "en": "A barista tamping a portafilter"
+  },
+  "barista": {
+    "ar": "مقهى بحديقة داخلية",
+    "en": "A cafe with an indoor garden"
+  },
+  "team": {
+    "ar": "ميزان ودورق صب قبل الجرعة",
+    "en": "A scale and a pouring kettle before the dose"
+  },
+  "cafe": {
+    "ar": "باريستا على بار فلتر",
+    "en": "A barista at a filter bar"
   }
 };
   window.galleryFor=function(key,lang){

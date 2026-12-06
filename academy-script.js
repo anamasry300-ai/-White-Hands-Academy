@@ -463,7 +463,7 @@ const PHOTOS={
     affogato:'photo-1509042239860-f550ce710b93'
   };
 // Local image path builder — checks images/ folder first, falls back to Unsplash
-const LOCAL_IMGS=new Set(['A0','A1','A2','A3','aerial','affogato','aroma','B1','B2','B3','barista','barista_work','beans','beans_tree','bezzera_patent','blossom','brazil_smuggle','brew','C1','C2','C3','cafe','cappuccino','chemex','cherry','coffee_bags','coffee_map','coffee_shop','coffee_story','coffee_timeline','coldbrew','comparison','cortado','cup','cupping','espresso','espresso_gen','espresso_mod','espresso_success','ethiopian','ethiopian_ceremony','farm','filter','flatwhite','fresh_roast','gaggia_lever','grinder','harvest','j0','j1','j10','j2','j3','j4','j5','j6','j7','j8','j9','journey','kaldy','kaldy_monk','lab','latte','macchiato','map','mecca_cafe','mocha_drink','moka','ottoman_cafe','plantation','processing','processing_methods','roast','roastery','sustainability','team','turkish','turkish_cup','turkish_delight','v60','vienna_siege','water','gen_water_lab','gen_water_filter','gen_water_recipe','gen_hardness','gen_brew_water','gen_roaster_drum','gen_burrs','gen_dialin','gen_cupping_row','gen_defects','gen_sensory','gen_latte_art','gen_natural_beds','gen_process_flavor','gen_cafe_plan','gen_costs','gen_marketing']);
+const LOCAL_IMGS=new Set(['u3_arabica_branch','u3_fluidbed_roaster','u3_origin_bag','u3_roast_stages','u3_roastery_safety','u3_robusta_cherries','u3_washed_channels','u4_bar_layout','u4_cost_flatlay','u4_first_month','u4_machine_log','A0','A1','A2','A3','aerial','affogato','aroma','B1','B2','B3','barista','barista_work','beans','beans_tree','bezzera_patent','blossom','brazil_smuggle','brew','C1','C2','C3','cafe','cappuccino','chemex','cherry','coffee_bags','coffee_map','coffee_shop','coffee_story','coffee_timeline','coldbrew','comparison','cortado','cup','cupping','espresso','espresso_gen','espresso_mod','espresso_success','ethiopian','ethiopian_ceremony','farm','filter','flatwhite','fresh_roast','gaggia_lever','grinder','harvest','j0','j1','j10','j2','j3','j4','j5','j6','j7','j8','j9','journey','kaldy','kaldy_monk','lab','latte','macchiato','map','mecca_cafe','mocha_drink','moka','ottoman_cafe','plantation','processing','processing_methods','roast','roastery','sustainability','team','turkish','turkish_cup','turkish_delight','v60','vienna_siege','water','gen_water_lab','gen_water_filter','gen_water_recipe','gen_hardness','gen_brew_water','gen_roaster_drum','gen_burrs','gen_dialin','gen_cupping_row','gen_defects','gen_sensory','gen_latte_art','gen_natural_beds','gen_process_flavor','gen_cafe_plan','gen_costs','gen_marketing']);
 function imgPath(key,w=600,q=80,mode){
   /* The owner's own generated photographs, served from the compressed copies in images/opt.
      Where a picture is missing for a slot, the original SVG art in lesson-art.js fills in,
@@ -1725,6 +1725,19 @@ const CM = [
     {title:{ar:'لغة التذوّق وعجلة النكهات',en:'Tasting language and the flavour wheel'},img:imgPath('aroma')},
     {title:{ar:'الكابينج صح',en:'Cupping, properly'},img:imgPath('gen_cupping_row')},
     {title:{ar:'الماء كمكوّن',en:'Water as an ingredient'},img:imgPath('gen_water_filter')}
+  ]},
+  {id:'B5',level:'B',title:{ar:'القهوة نفسها: البن والمعالجة والتحميص',en:'The coffee itself: bean, processing, roasting'},icon:'🌱',desc:{ar:'من الشجرة للتحميص، بمصادر',en:'From the tree to the roast, with sources'},img:imgPath('u3_arabica_branch'),lessons:[
+    {title:{ar:'الأنواع والأصناف',en:'Species and varieties'},img:imgPath('u3_arabica_branch')},
+    {title:{ar:'الأصل والاسم على الكيس',en:'Origin and the name on the bag'},img:imgPath('u3_origin_bag')},
+    {title:{ar:'المعالجة',en:'Processing'},img:imgPath('u3_washed_channels')},
+    {title:{ar:'التحميص: من الأسطوانة للبروفايل',en:'Roasting: from the drum to the profile'},img:imgPath('u3_roast_stages')},
+    {title:{ar:'معدات التحميص والسلامة',en:'Roasting equipment and safety'},img:imgPath('u3_roastery_safety')}
+  ]},
+  {id:'B6',level:'B',title:{ar:'إدارة المقهى: من أرقامك انت',en:'Running the cafe: from your own numbers'},icon:'📒',desc:{ar:'تكلفة وصيانة وبار وسجلات',en:'Costing, maintenance, bar flow and records'},img:imgPath('u4_bar_layout'),lessons:[
+    {title:{ar:'تكلفة المشروب',en:'Costing a drink'},img:imgPath('u4_cost_flatlay')},
+    {title:{ar:'المعدات والصيانة',en:'Equipment and maintenance'},img:imgPath('u4_machine_log')},
+    {title:{ar:'المنيو وسير الشغل',en:'Menu and workflow'},img:imgPath('u4_bar_layout')},
+    {title:{ar:'السجلات والفريق وأول شهر',en:'Records, staff and the first month'},img:imgPath('u4_first_month')}
   ]},
 ];
 
