@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الأول: الغابة والحبّة والحكاية — أكاديمية الأيادي البيضاء</title>
+<meta name="description" content="حكاية القهوة كمصوّرة: من غابة كافا وأسطورة الراعي، لأول شاربين موثّقين في اليمن، لحد الفنجان في إيدك. كل حكاية في صورة، وكل معلومة في دفتر بمصدرها.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0e1013">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'%3E%3Cellipse cx='40' cy='50' rx='18' ry='26' fill='%23d4a85a' transform='rotate(-10,40,50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1013; --ink:#f4efe4; --dim:#b6ae9f; --gold:#d4a85a; --gold2:#b8912f;
+  --paper:#f5eddd; --paperink:#2a2318; --line:rgba(212,168,90,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Cairo',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.8;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+[dir="ltr"] body{font-family:'Inter',system-ui,sans-serif;line-height:1.7}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(212,168,90,.35)}
+a:hover{border-bottom-color:var(--gold)}
+img{max-width:100%}
+
+/* progress */
+#prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:60;transition:width .1s linear}
+
+/* bar */
+.bar{position:fixed;top:0;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:10px;
+  padding:10px 16px;background:linear-gradient(to bottom,rgba(8,9,11,.85),rgba(8,9,11,0));pointer-events:none}
+.bar>*{pointer-events:auto}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.82rem;color:var(--ink);border:0}
+.bean{width:16px;height:22px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);
+  transform:rotate(-12deg);box-shadow:inset 0 -4px 7px rgba(0,0,0,.28);flex:0 0 auto}
+.sp{flex:1}
+.btn{border:1px solid rgba(255,255,255,.22);background:rgba(10,11,13,.4);color:var(--ink);
+  border-radius:999px;padding:6px 13px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;
+  backdrop-filter:blur(8px);transition:.2s;border-bottom:1px solid rgba(255,255,255,.22)}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.g{background:var(--gold);color:#1a1200;border-color:transparent}
+.btn.g:hover{filter:brightness(1.07)}
+
+/* cover */
+.cover{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cover::after{content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(8,9,11,.97) 0%,rgba(8,9,11,.82) 30%,rgba(8,9,11,.35) 62%,rgba(8,9,11,.55) 100%)}
+.cover .inner{width:100%;max-width:820px;margin:0 auto;padding:0 24px 9vh}
+.kicker{color:var(--gold);font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+h1{font-family:'Amiri','Cairo',serif;font-weight:700;font-size:clamp(2rem,8.4vw,3.6rem);
+  line-height:1.28;margin:.32em 0 .4em;letter-spacing:0}
+[dir="ltr"] h1{font-family:'Lora',Georgia,serif;line-height:1.15}
+.sub{font-family:'Amiri','Cairo',serif;font-size:clamp(1.05rem,4.2vw,1.35rem);color:#e8e0d2;
+  max-width:34rem;margin:0 0 1.1em;line-height:1.8}
+[dir="ltr"] .sub{font-family:'Lora',Georgia,serif}
+.hint{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;color:var(--dim)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.05)}
+.scrollcue{margin-top:22px;font-size:.72rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.scrollcue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* panels */
+.panel{position:relative;min-height:min(88svh,780px);display:flex;align-items:flex-end;
+  isolation:isolate;overflow:hidden}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2}
+.panel::after{content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(8,9,11,.97) 0%,rgba(8,9,11,.80) 34%,rgba(8,9,11,.12) 66%,rgba(8,9,11,.42) 100%)}
+.panel .inner{width:100%;max-width:760px;margin:0 auto;padding:0 24px 54px;
+  opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.panel.in .inner{opacity:1;transform:none}
+.pnum{font-family:'Inter',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.22em;color:var(--gold)}
+.ptitle{font-family:'Amiri','Cairo',serif;font-weight:700;font-size:clamp(1.45rem,5.6vw,2.2rem);
+  margin:.25em 0 .5em;line-height:1.35}
+[dir="ltr"] .ptitle{font-family:'Lora',Georgia,serif;line-height:1.2}
+.narr p{font-family:'Amiri','Cairo',serif;font-size:clamp(1.1rem,4.1vw,1.45rem);line-height:1.78;
+  margin:0 0 .5em;text-shadow:0 2px 22px rgba(0,0,0,.72)}
+[dir="ltr"] .narr p{font-family:'Lora',Georgia,serif;line-height:1.6}
+.narr p:last-child{margin-bottom:0}
+
+/* legend treatment */
+.panel.legend img{filter:saturate(.5) sepia(.22) contrast(.92) brightness(.95)}
+.panel.legend::before{content:'';position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 30%,rgba(8,9,11,.55) 78%)}
+.stamp{position:absolute;top:74px;inset-inline-end:20px;z-index:3;transform:rotate(-7deg);
+  border:2px dashed rgba(212,168,90,.85);color:var(--gold);border-radius:12px;
+  padding:7px 13px;font:800 .72rem/1.25 'Cairo';background:rgba(8,9,11,.45);backdrop-filter:blur(3px);
+  text-align:center;max-width:9.5rem}
+
+/* notebook */
+.note{position:relative;z-index:4;max-width:720px;margin:-30px auto 0;background:var(--paper);
+  color:var(--paperink);border-radius:5px;padding:24px 22px 20px;
+  box-shadow:0 22px 48px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.6) inset;
+  transform:rotate(-.5deg)}
+.note::after{content:'';position:absolute;inset:52px 0 14px 0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 28px,rgba(42,35,24,.09) 28px 29px)}
+.note .who{font:800 .68rem/1.4 'Cairo';letter-spacing:.06em;color:#8a6d1f;text-transform:uppercase;
+  display:flex;align-items:center;gap:7px}
+.note p{font-size:.92rem;line-height:1.95;margin:.55em 0;position:relative}
+.note .src{font-size:.78rem;color:#6b5a3a;margin-top:.7em;line-height:1.7}
+.note a{color:#7a5a12;border-bottom-color:rgba(122,90,18,.4)}
+.note .tag{display:inline-block;font:700 .68rem/1 'Cairo';letter-spacing:.04em;
+  background:rgba(138,109,31,.14);color:#7a5a12;border-radius:999px;padding:5px 9px;margin-top:.5em}
+
+/* end matter */
+.end{background:linear-gradient(to bottom,#12141a,#0e1013);padding:64px 0 80px;border-top:1px solid var(--line)}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+.end h2{font-family:'Amiri','Cairo',serif;font-size:clamp(1.5rem,5.4vw,2.1rem);margin:0 0 .2em}
+[dir="ltr"] .end h2{font-family:'Lora',Georgia,serif}
+.end .lead{color:var(--dim);margin:0 0 2em}
+.cols{display:grid;gap:16px}
+@media(min-width:700px){.cols{grid-template-columns:1fr 1fr}}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:18px 18px 14px}
+.card h3{font-size:.86rem;margin:0 0 .7em;letter-spacing:.02em;display:flex;gap:8px;align-items:center}
+.card.know h3{color:#7fd3a2}
+.card.dunno h3{color:#e8b45c}
+.card ul{margin:0;padding-inline-start:1.1em}
+.card li{font-size:.88rem;line-height:1.8;margin-bottom:.45em;color:#e3dccd}
+.next{margin:34px 0 0;padding:20px 22px;border-radius:14px;border:1px dashed var(--line);
+  background:rgba(212,168,90,.06)}
+.next b{color:var(--gold)}
+.srclist{margin:22px 0 0;font-size:.82rem;color:var(--dim);line-height:1.9}
+.srclist li{margin-bottom:.35em}
+.footlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+details.script{margin-top:30px;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 18px;background:rgba(255,255,255,.03)}
+details.script summary{cursor:pointer;font-weight:800;font-size:.9rem}
+details.script table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.8rem}
+details.script th,details.script td{border-bottom:1px solid rgba(255,255,255,.09);padding:8px 6px;text-align:start;vertical-align:top}
+details.script th{color:var(--gold);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.foot{padding:26px 0 40px;color:var(--dim);font-size:.76rem;text-align:center}
+@media(max-width:520px){
+  .panel{min-height:66svh}
+  .cover{min-height:96svh}
+  .stamp{top:64px;font-size:.66rem;padding:6px 10px}
+  .note{margin:-22px 12px 0;padding:20px 18px 16px}
+  .note p{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .panel .inner{opacity:1;transform:none;transition:none}
+  .scrollcue span{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<div class="bar">
+  <a class="brand" href="index.html"><span class="bean"></span><span data-ar="أكاديمية الأيادي البيضاء" data-en="White Hands Academy">أكاديمية الأيادي البيضاء</span></a>
+  <span class="sp"></span>
+  <button class="btn" id="langBtn" onclick="toggleLang()">English</button>
+  <a class="btn g" href="index.html" data-ar="الموقع" data-en="The site">الموقع</a>
+</div>
+
+<header class="cover">
+  <img src="images/opt/story_01_forest.jpg" alt="غابة جبلية في الضباب عند الفجر، شجيرات بن برية بثمار حمراء" data-ar-alt="غابة جبلية في الضباب عند الفجر، شجيرات بن برية بثمار حمراء" data-en-alt="A misty mountain forest at dawn, wild coffee shrubs with red cherries">
+  <div class="inner">
+    <div class="kicker" data-ar="حكاية القهوة · الفصل الأول" data-en="The story of coffee · Chapter one">حكاية القهوة · الفصل الأول</div>
+    <h1 data-ar="الغابة، والحبّة، والحكاية" data-en="The forest, the cherry, the tale">الغابة، والحبّة، والحكاية</h1>
+    <p class="sub" data-ar="من أول معزة أكلت الثمرة، لحد الفنجان اللي في إيدك. دي حكايتي أنا — القهوة — من الأول." data-en="From the first goat that ate the cherry to the cup in your hand. This is my story — coffee's own story — from the beginning.">من أول معزة أكلت الثمرة، لحد الفنجان اللي في إيدك. دي حكايتي أنا — القهوة — من الأول.</p>
+    <div class="hint">
+      <span class="chip">🖼️ <span data-ar="الصور بتحكي" data-en="The pictures tell it">الصور بتحكي</span></span>
+      <span class="chip">📓 <span data-ar="والدفتر فيه المصدر" data-en="the notebook has the sources">والدفتر فيه المصدر</span></span>
+    </div>
+    <div class="scrollcue"><span data-ar="انزل ↓" data-en="Scroll ↓">انزل ↓</span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="panel" aria-labelledby="p1t">
+  <img src="images/opt/story_01_forest.jpg" alt="غابة كافا عند الفجر" data-ar-alt="غابة كافا عند الفجر، شجيرات بن برية بثمار حمراء بين الأشجار العالية" data-en-alt="The Kafa forest at dawn, wild coffee shrubs with red cherries among tall trees">
+  <div class="inner">
+    <div class="pnum">01</div>
+    <h2 class="ptitle" id="p1t" data-ar="قبل الاسم" data-en="Before the name">قبل الاسم</h2>
+    <div class="narr">
+      <p data-ar="قبل ما يكون ليّا اسم، وقبل ما أكون مشروب، كنت شجرة بتكبر في ضل غابات جنوب غرب إثيوبيا." data-en="Before I had a name, before I was a drink, I was a tree growing in the shade of the forests of south-western Ethiopia.">قبل ما يكون ليّا اسم، وقبل ما أكون مشروب، كنت شجرة بتكبر في ضل غابات جنوب غرب إثيوبيا.</p>
+      <p data-ar="اليونسكو بتسمّي منطقة كافا «مركز الأصل والتنوع الوراثي» للبن الأرابيكا البري، وفيها قريب من خمسة آلاف صنف بري من النبتة." data-en="UNESCO calls the Kafa region the centre of origin and genetic diversity of wild arabica, and it holds close to five thousand wild varieties of the plant.">اليونسكو بتسمّي منطقة كافا «مركز الأصل والتنوع الوراثي» للبن الأرابيكا البري، وفيها قريب من خمسة آلاف صنف بري من النبتة.</p>
+    </div>
+  </div>
+</section>
+<aside class="note">
+  <div class="who">📓 <span data-ar="من دفتر نور" data-en="From Nour's notebook">من دفتر نور</span></div>
+  <p data-ar="دراسة جينوم في Nature Genetics (2024): الأرابيكا أصلها تهجين طبيعي بين نوعين، والحدث المؤسس اتقدّر من 350,000 لـ610,000 سنة. والأرابيكا مصدر حوالي 60% من منتجات القهوة في العالم." data-en="A 2024 genome study in Nature Genetics: arabica came from a natural hybrid of two species, and the founding event is dated to 350,000–610,000 years ago. Arabica is the source of about 60% of the world's coffee products.">دراسة جينوم في Nature Genetics (2024): الأرابيكا أصلها تهجين طبيعي بين نوعين، والحدث المؤسس اتقدّر من 350,000 لـ610,000 سنة. والأرابيكا مصدر حوالي 60% من منتجات القهوة في العالم.</p>
+  <p class="src" data-ar="المصدر: <a href=&quot;https://www.nature.com/articles/s41588-024-01695-w&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Nature Genetics 2024</a> · <a href=&quot;https://www.unesco.org/en/mab/kafa&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>UNESCO — Kafa</a>" data-en="Sources: <a href=&quot;https://www.nature.com/articles/s41588-024-01695-w&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Nature Genetics 2024</a> · <a href=&quot;https://www.unesco.org/en/mab/kafa&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>UNESCO — Kafa</a>">المصدر: Nature Genetics 2024 · UNESCO — Kafa</p>
+  <span class="tag" data-ar="✓ مسجّل في مصدر" data-en="✓ Documented">✓ مسجّل في مصدر</span>
+</aside>
+
+<!-- 2 -->
+<section class="panel" aria-labelledby="p2t">
+  <img src="images/opt/story_02_cherry.jpg" alt="مقطع تشريحي مكبّر لحبة قهوة بطبقاتها" data-ar-alt="مقطع تشريحي مكبّر لحبة قهوة: القشرة واللب والمخاط والورقة والبذرتين" data-en-alt="A magnified cutaway of a coffee cherry: skin, pulp, mucilage, parchment and the two seeds">
+  <div class="inner">
+    <div class="pnum">02</div>
+    <h2 class="ptitle" id="p2t" data-ar="اللي جوّا الثمرة" data-en="What is inside the cherry">اللي جوّا الثمرة</h2>
+    <div class="narr">
+      <p data-ar="الناس بتشوف ثمرة حمرا. أنا شايف حاجة تانية: قشرة، ولب حلو، ومخاط، وورقة، وجوّاها بذرتين." data-en="People see a red fruit. I see something else: a skin, a sweet pulp, a sticky mucilage, a parchment shell, and inside it, two seeds.">الناس بتشوف ثمرة حمرا. أنا شايف حاجة تانية: قشرة، ولب حلو، ومخاط، وورقة، وجوّاها بذرتين.</p>
+      <p data-ar="البذرة دي — اللي مش أكبر من حبة فول صغيرة — هي اللي هتلفّ العالم." data-en="That seed — no bigger than a small bean — is the one that will travel the world.">البذرة دي — اللي مش أكبر من حبة فول صغيرة — هي اللي هتلفّ العالم.</p>
+    </div>
+  </div>
+</section>
+<aside class="note">
+  <div class="who">📓 <span data-ar="من دفتر نور" data-en="From Nour's notebook">من دفتر نور</span></div>
+  <p data-ar="الترتيب من برّه لجوّه: قشرة الثمرة، ثم اللب، ثم المخاط، ثم ورقة (parchment)، ثم قشرة فضية رقيقة، ثم البذرة. الطبقات دي هي اللي بتحدد كل خطوة بعد كده: التقشير، والتخمير، والتجفيف." data-en="From outside in: the fruit skin, the pulp, the mucilage, the parchment, a thin silver skin, then the seed. Those layers decide every step after this: pulping, fermenting, drying.">الترتيب من برّه لجوّه: قشرة الثمرة، ثم اللب، ثم المخاط، ثم ورقة (parchment)، ثم قشرة فضية رقيقة، ثم البذرة. الطبقات دي هي اللي بتحدد كل خطوة بعد كده: التقشير، والتخمير، والتجفيف.</p>
+  <p class="src" data-ar="المصدر: <a href=&quot;https://drwakefield.com/news-and-views/the-birth-of-the-washed-coffee-process/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>DRWakefield — The Birth of the Washed Coffee Process</a>" data-en="Source: <a href=&quot;https://drwakefield.com/news-and-views/the-birth-of-the-washed-coffee-process/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>DRWakefield — The Birth of the Washed Coffee Process</a>">المصدر: DRWakefield — The Birth of the Washed Coffee Process</p>
+  <span class="tag" data-ar="✓ مسجّل في مصدر" data-en="✓ Documented">✓ مسجّل في مصدر</span>
+</aside>
+
+<!-- 3 -->
+<section class="panel legend" aria-labelledby="p3t">
+  <img src="images/opt/story_03_legend.jpg" alt="لوحة أسطورية: راعي والماعز تحت شجرة بن" data-ar-alt="لوحة بأسلوب ذكري: راعي شاب تحت شجرة بن عند الغروب، وثلاث معزات بترقص" data-en-alt="A memory-like painting: a young herder under a coffee tree at dusk, three goats dancing">
+  <div class="stamp" data-ar="أسطورة&lt;br&gt;مش وثيقة" data-en="LEGEND&lt;br&gt;not a record">أسطورة<br>مش وثيقة</div>
+  <div class="inner">
+    <div class="pnum">03</div>
+    <h2 class="ptitle" id="p3t" data-ar="الحكاية اللي كلنا عارفينها" data-en="The tale everyone knows">الحكاية اللي كلنا عارفينها</h2>
+    <div class="narr">
+      <p data-ar="الحكاية اللي سمعتها: راعي في إثيوبيا، ماعز رقّص، ورهبان صلّوا الليل كله." data-en="The story you have heard: a herder in Ethiopia, goats that danced, and monks who prayed all night.">الحكاية اللي سمعتها: راعي في إثيوبيا، ماعز رقّص، ورهبان صلّوا الليل كله.</p>
+      <p data-ar="حلوة. ومحدش قدر يثبتها. وعشان كده مش هحكيها كأنها حصلت — هحكيها باسمها." data-en="It is beautiful. Nobody has proved it. So I will not tell it as if it happened — I will tell it by its name.">حلوة. ومحدش قدر يثبتها. وعشان كده مش هحكيها كأنها حصلت — هحكيها باسمها.</p>
+    </div>
+  </div>
+</section>
+<aside class="note">
+  <div class="who">📓 <span data-ar="من دفتر نور" data-en="From Nour's notebook">من دفتر نور</span></div>
+  <p data-ar="أقدم نسخة مطبوعة معروفة من حكاية الراعي: روما، 1671 — والراعي فيها من غير اسم، والحكاية متسجّلة في اليمن مش إثيوبيا. اسم «كلدي» ظهر في نص فرنسي سنة 1882. ومفيش مصدر اتفحص بيروي راعي حقيقي، لا في اليمن ولا في إثيوبيا." data-en="The earliest printed version of the goat story found: Rome, 1671 — with an unnamed herder, set in Yemen, not Ethiopia. The name &quot;Kaldi&quot; turns up in a French text of 1882. No source consulted documents a real goatherd, in Yemen or Ethiopia.">أقدم نسخة مطبوعة معروفة من حكاية الراعي: روما، 1671 — والراعي فيها من غير اسم، والحكاية متسجّلة في اليمن مش إثيوبيا. اسم «كلدي» ظهر في نص فرنسي سنة 1882. ومفيش مصدر اتفحص بيروي راعي حقيقي، لا في اليمن ولا في إثيوبيا.</p>
+  <p class="src" data-ar="المصدر: <a href=&quot;https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Coffearium — Where coffee comes from: legends and evidence</a>" data-en="Source: <a href=&quot;https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Coffearium — Where coffee comes from: legends and evidence</a>">المصدر: Coffearium — Where coffee comes from: legends and evidence</p>
+  <span class="tag" data-ar="! أسطورة — متحكية باسمها" data-en="! Legend — told as a legend">! أسطورة — متحكية باسمها</span>
+</aside>
+
+<!-- 4 -->
+<section class="panel" aria-labelledby="p4t">
+  <img src="images/opt/story_04_yemen.jpg" alt="غرفة حجرية بالليل، رجال حول مصابيح وفناجين" data-ar-alt="غرفة حجرية في مرتفعات اليمن بالليل: مصابيح زيت، وثلاثة رجال بملابس بسيطة وفناجين صغيرة، ومخطوطات على رف" data-en-alt="A stone room in the Yemeni highlands at night: oil lamps, three men in simple robes with small cups, manuscripts on a shelf">
+  <div class="inner">
+    <div class="pnum">04</div>
+    <h2 class="ptitle" id="p4t" data-ar="أول ناس شربتني" data-en="The first people who drank me">أول ناس شربتني</h2>
+    <div class="narr">
+      <p data-ar="أول ناس موثّق إنهم شربوني كانوا صوفيين في اليمن، في القرن الخامس عشر. كانوا بيسهروا على الذكر، وأنا كنت السبب." data-en="The first people documented drinking me were Sufis in Yemen, in the fifteenth century. They stayed awake for night prayer, and I was the reason.">أول ناس موثّق إنهم شربوني كانوا صوفيين في اليمن، في القرن الخامس عشر. كانوا بيسهروا على الذكر، وأنا كنت السبب.</p>
+      <p data-ar="وسمّوني «قهوة». والكلمة دي كان معناها قبل كده حاجة تانية خالص." data-en="And they called me qahwa. That word had meant something quite different before.">وسمّوني «قهوة». والكلمة دي كان معناها قبل كده حاجة تانية خالص.</p>
+    </div>
+  </div>
+</section>
+<aside class="note">
+  <div class="who">📓 <span data-ar="من دفتر نور" data-en="From Nour's notebook">من دفتر نور</span></div>
+  <p data-ar="أقدم شاربين موثّقين: جماعات صوفية في اليمن، القرن الخامس عشر، حسب مؤرخي المصادر العربية. المصادر المعاصرة قليلة، فالتواريخ دي مش مضبوطة لليوم. والاسم: في الشعر العربي القديم «قهوة» كانت تعني الخمر، والتحوّل لمعنى المشروب — دراسة 2026 بترجّح أواخر القرن 14، ودراسة تانية بتقول القرن 16." data-en="The earliest documented drinkers: Sufi communities in Yemen in the fifteenth century, according to historians of the Arabic sources. Contemporary sources are scarce, so those dates are not exact. The name: in early Arabic poetry qahwa meant wine, and the shift to the drink is dated by a 2026 study to the late fourteenth century, while another study places it in the sixteenth.">أقدم شاربين موثّقين: جماعات صوفية في اليمن، القرن الخامس عشر، حسب مؤرخي المصادر العربية. المصادر المعاصرة قليلة، فالتواريخ دي مش مضبوطة لليوم. والاسم: في الشعر العربي القديم «قهوة» كانت تعني الخمر، والتحوّل لمعنى المشروب — دراسة 2026 بترجّح أواخر القرن 14، ودراسة تانية بتقول القرن 16.</p>
+  <p class="src" data-ar="المصدر: <a href=&quot;https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Coffearium</a>" data-en="Source: <a href=&quot;https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Coffearium</a>">المصدر: Coffearium</p>
+  <span class="tag" data-ar="✓ مسجّل في مصدر — والمصادر نفسها بتقول إن التواريخ تقديرية" data-en="✓ Documented — the sources themselves call the dates approximate">✓ مسجّل في مصدر — والمصادر نفسها بتقول إن التواريخ تقديرية</span>
+</aside>
+
+<!-- 5 -->
+<section class="panel" aria-labelledby="p5t">
+  <img src="images/opt/story_05_terraces.jpg" alt="مدرّجات زراعية حجرية في جبال اليمن عند الفجر" data-ar-alt="مدرّجات زراعية حجرية في جبال اليمن عند الفجر، شجيرات بن، ومدينة بعيدة والبحر" data-en-alt="Stone-walled terraces in the mountains of Yemen at first light, coffee shrubs, a distant town and the sea">
+  <div class="inner">
+    <div class="pnum">05</div>
+    <h2 class="ptitle" id="p5t" data-ar="النبتة تسافر" data-en="The plant travels">النبتة تسافر</h2>
+    <div class="narr">
+      <p data-ar="من إثيوبيا لليمن، البذرة سافرت. واليمن زرعتني في جناين مدرّجة على الجبال، وقعدت حوالي 150 سنة كده." data-en="From Ethiopia to Yemen the seed travelled. Yemen planted me in small terraced gardens in the mountains, and there I stayed for about 150 years.">من إثيوبيا لليمن، البذرة سافرت. واليمن زرعتني في جناين مدرّجة على الجبال، وقعدت حوالي 150 سنة كده.</p>
+      <p data-ar="ومن ميناء المخا، بدأت الحكاية تطلع للعالم." data-en="And from the port of Mocha, the story began to leave for the world.">ومن ميناء المخا، بدأت الحكاية تطلع للعالم.</p>
+    </div>
+  </div>
+</section>
+<aside class="note">
+  <div class="who">📓 <span data-ar="من دفتر نور" data-en="From Nour's notebook">من دفتر نور</span></div>
+  <p data-ar="دراسة جينية سنة 2022 بترجّح إن البذور وصلت اليمن من إثيوبيا في القرن 15، وبعض الكتّاب بيقولوا القرن 16. وحسب تاريخ من 2003، الزراعة قعدت حوالي 150 سنة في جناين مدرّجة صغيرة في جبال اليمن." data-en="A 2022 genetic study places the seed arriving in Yemen from Ethiopia in the fifteenth century, with some authors saying the sixteenth. A 2003 history says cultivation stayed for about 150 years in small terraced gardens in Yemen's mountains.">دراسة جينية سنة 2022 بترجّح إن البذور وصلت اليمن من إثيوبيا في القرن 15، وبعض الكتّاب بيقولوا القرن 16. وحسب تاريخ من 2003، الزراعة قعدت حوالي 150 سنة في جناين مدرّجة صغيرة في جبال اليمن.</p>
+  <p class="src" data-ar="المصدر: <a href=&quot;https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Coffearium</a>" data-en="Source: <a href=&quot;https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Coffearium</a>">المصدر: Coffearium</p>
+  <span class="tag" data-ar="✓ مسجّل في مصدر" data-en="✓ Documented">✓ مسجّل في مصدر</span>
+</aside>
+
+<!-- 6 -->
+<section class="panel" aria-labelledby="p6t">
+  <img src="images/opt/story_06_today.jpg" alt="باريستا في مقهى حديث بتحمل فنجان ودفتر" data-ar-alt="شابة باريستا بحجاب زيتوني وسترة مستردة وراء بار خشبي، بتحمل فنجان قهوة ودفتر مفتوح، وشمس الغروب على واجهة المقهى" data-en-alt="A young barista in an olive headscarf and mustard jacket behind a wooden counter, holding a cup and an open notebook, golden hour light">
+  <div class="inner">
+    <div class="pnum">06</div>
+    <h2 class="ptitle" id="p6t" data-ar="وأنا في إيدك" data-en="And me, in your hands">وأنا في إيدك</h2>
+    <div class="narr">
+      <p data-ar="بعد كل ده، آخر مشهد في الحكاية بيكتبه حد تاني: انت." data-en="After all that, the last scene is written by someone else: you.">بعد كل ده، آخر مشهد في الحكاية بيكتبه حد تاني: انت.</p>
+      <p data-ar="نفس البذرة، نفس الحكاية، بس إيد مختلفة. اللي بتعمله انت على البار — الجرعة، والطحن، والميّة — هو الفصل الجديد." data-en="Same seed, same story, different hands. What you do behind the bar — the dose, the grind, the water — is the new chapter.">نفس البذرة، نفس الحكاية، بس إيد مختلفة. اللي بتعمله انت على البار — الجرعة، والطحن، والميّة — هو الفصل الجديد.</p>
+    </div>
+  </div>
+</section>
+<aside class="note">
+  <div class="who">📓 <span data-ar="من دفتر نور" data-en="From Nour's notebook">من دفتر نور</span></div>
+  <p data-ar="اللي في إيدك دلوقتي: بذرة اتزرعت، واتقطفت، واتحمّصت، واتطحنت، واتحضّرت. كل خطوة في الأكاديمية بتعلّمك تتحكم في خطوة واحدة من دول — من الوحدة الأولى (أصول القهوة) للوحدة الرابعة (إدارة المقهى)." data-en="What is in your hand now: a seed that was grown, picked, roasted, ground and brewed. Every step in the academy teaches you to control one of those steps — from Unit 1 (origins) to Unit 4 (running the cafe).">اللي في إيدك دلوقتي: بذرة اتزرعت، واتقطفت، واتحمّصت، واتطحنت، واتحضّرت. كل خطوة في الأكاديمية بتعلّمك تتحكم في خطوة واحدة من دول — من الوحدة الأولى (أصول القهوة) للوحدة الرابعة (إدارة المقهى).</p>
+  <span class="tag" data-ar="🔗 الفصل ده بيغطي الوحدة 1 — الدروس 1 و2 و3" data-en="🔗 This chapter covers Unit 1 — lessons 1, 2 and 3">🔗 الفصل ده بيغطي الوحدة 1 — الدروس 1 و2 و3</span>
+</aside>
+
+</main>
+
+<section class="end">
+  <div class="wrap">
+    <h2 data-ar="آخر الفصل: إيه اللي نعرفه، وإيه اللي لسه مش عارفينه" data-en="End of chapter: what we know, and what we don't">آخر الفصل: إيه اللي نعرفه، وإيه اللي لسه مش عارفينه</h2>
+    <p class="lead" data-ar="الحكاية حلوة، بس العلم مش بيسيب الحكاية تسبق الوثيقة. دي القايمة اللي بنقف عندها." data-en="The story is lovely, but the record does not let the story run ahead of the evidence. This is the list we stop at.">الحكاية حلوة، بس العلم مش بيسيب الحكاية تسبق الوثيقة. دي القايمة اللي بنقف عندها.</p>
+    <div class="cols">
+      <div class="card know">
+        <h3>✓ <span data-ar="نعرفه — بمصدر" data-en="What we know — with a source">نعرفه — بمصدر</span></h3>
+        <ul>
+          <li data-ar="البن الأرابيكا البري مكانه جنوب غرب إثيوبيا، وكافا مركز الأصل والتنوع الوراثي (UNESCO)." data-en="Wild arabica grows in south-western Ethiopia, and Kafa is the centre of origin and genetic diversity (UNESCO).">البن الأرابيكا البري مكانه جنوب غرب إثيوبيا، وكافا مركز الأصل والتنوع الوراثي (UNESCO).</li>
+          <li data-ar="الأرابيكا هجين طبيعي بين نوعين، والحدث المؤسس من 350 لـ610 ألف سنة (Nature Genetics 2024)." data-en="Arabica is a natural hybrid of two species, founded 350,000–610,000 years ago (Nature Genetics 2024).">الأرابيكا هجين طبيعي بين نوعين، والحدث المؤسس من 350 لـ610 ألف سنة (Nature Genetics 2024).</li>
+          <li data-ar="أقدم شاربين موثّقين: صوفية اليمن، القرن 15 (Coffearium)." data-en="Earliest documented drinkers: Sufis in Yemen, 15th century (Coffearium).">أقدم شاربين موثّقين: صوفية اليمن، القرن 15 (Coffearium).</li>
+          <li data-ar="أول زراعة للأرابيكا في اليمن من بذور إثيوبية، القرن 15 أو 16 (Coffearium، دراسة 2022)." data-en="First cultivation of arabica in Yemen from Ethiopian seed, 15th or 16th century (Coffearium, 2022 study).">أول زراعة للأرابيكا في اليمن من بذور إثيوبية، القرن 15 أو 16 (Coffearium، دراسة 2022).</li>
+        </ul>
+      </div>
+      <div class="card dunno">
+        <h3>? <span data-ar="لسه مش عارفينه" data-en="What we don't know yet">لسه مش عارفينه</span></h3>
+        <ul>
+          <li data-ar="مين أول واحد شرب القهوة. مفيش سجل بيرد على السؤال ده." data-en="Who drank coffee first. No record answers that.">مين أول واحد شرب القهوة. مفيش سجل بيرد على السؤال ده.</li>
+          <li data-ar="هل الراعي صاحب الحكاية كان موجود أصلًا. مفيش مصدر بيروي راعي حقيقي." data-en="Whether the herder existed at all. No source documents a real goatherd.">هل الراعي صاحب الحكاية كان موجود أصلًا. مفيش مصدر بيروي راعي حقيقي.</li>
+          <li data-ar="إمتى بالظبط كلمة «قهوة» بقت تعني المشروب: دراسة بتقول أواخر القرن 14، ودراسة بتقول القرن 16." data-en="Exactly when qahwa came to mean the drink: one study says the late 14th century, another the 16th.">إمتى بالظبط كلمة «قهوة» بقت تعني المشروب: دراسة بتقول أواخر القرن 14، ودراسة بتقول القرن 16.</li>
+          <li data-ar="تواريخ حكاية بابا بودان في الهند — المصادر نفسها بتختلف فيها." data-en="The dates of the Baba Budan story in India — the sources disagree among themselves.">تواريخ حكاية بابا بودان في الهند — المصادر نفسها بتختلف فيها.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="next">
+      <b data-ar="الفصل الجاي:" data-en="Next chapter:">الفصل الجاي:</b>
+      <span data-ar="لما القهوة بقت مكان. من مكة للقاهرة لإسطنبول، ولما اتفتحت المقاهي واتقفلت بالأوامر الرسمية." data-en="When coffee became a place. From Mecca to Cairo to Istanbul, and the coffeehouses that opened — and were shut by decree.">لما القهوة بقت مكان. من مكة للقاهرة لإسطنبول، ولما اتفتحت المقاهي واتقفلت بالأوامر الرسمية.</span>
+    </div>
+
+    <ul class="srclist">
+      <li><span data-ar="مصادر الفصل:" data-en="Chapter sources:">مصادر الفصل:</span></li>
+      <li><a href="https://www.nature.com/articles/s41588-024-01695-w" target="_blank" rel="noopener noreferrer">Nature Genetics (2024) — the Coffea arabica genome</a></li>
+      <li><a href="https://www.unesco.org/en/mab/kafa" target="_blank" rel="noopener noreferrer">UNESCO — Kafa Biosphere Reserve</a></li>
+      <li><a href="https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/" target="_blank" rel="noopener noreferrer">Coffearium — Where coffee comes from: legends and evidence</a></li>
+      <li><a href="https://drwakefield.com/news-and-views/the-birth-of-the-washed-coffee-process/" target="_blank" rel="noopener noreferrer">DRWakefield — The Birth of the Washed Coffee Process</a></li>
+    </ul>
+
+    <details class="script">
+      <summary data-ar="🎬 سكريبت الفصل — نسخة الفيديو (6 مشاهد)" data-en="🎬 Chapter script — video version (6 scenes)">🎬 سكريبت الفصل — نسخة الفيديو (6 مشاهد)</summary>
+      <p style="font-size:.82rem;color:var(--dim)" data-ar="نفس المشاهد دي هي أساس حلقة يوتيوب. النص الكامل بالتعليق الصوتي وملاحظات الصورة في ملف السكريبت في المستودع (docs/story-script-ch01.md)." data-en="These same scenes are the basis of a YouTube episode. The full script with voice-over and shot notes is in the repo (docs/story-script-ch01.md).">نفس المشاهد دي هي أساس حلقة يوتيوب. النص الكامل بالتعليق الصوتي وملاحظات الصورة في ملف السكريبت في المستودع (docs/story-script-ch01.md).</p>
+      <table>
+        <tr><th data-ar="مشهد" data-en="Scene">مشهد</th><th data-ar="الزمن" data-en="Time">الزمن</th><th data-ar="التعليق الصوتي (أول سطر)" data-en="Voice-over (opening line)">التعليق الصوتي</th></tr>
+        <tr><td>01</td><td>0:00</td><td data-ar="«قبل ما يكون ليّا اسم…»" data-en="&quot;Before I had a name…&quot;">«قبل ما يكون ليّا اسم…»</td></tr>
+        <tr><td>02</td><td>0:50</td><td data-ar="«الناس بتشوف ثمرة حمرا…»" data-en="&quot;People see a red fruit…&quot;">«الناس بتشوف ثمرة حمرا…»</td></tr>
+        <tr><td>03</td><td>1:40</td><td data-ar="«الحكاية اللي سمعتها…»" data-en="&quot;The story you have heard…&quot;">«الحكاية اللي سمعتها…»</td></tr>
+        <tr><td>04</td><td>2:45</td><td data-ar="«أول ناس موثّق إنهم شربوني…»" data-en="&quot;The first people documented drinking me…&quot;">«أول ناس موثّق إنهم شربوني…»</td></tr>
+        <tr><td>05</td><td>3:50</td><td data-ar="«من إثيوبيا لليمن…»" data-en="&quot;From Ethiopia to Yemen…&quot;">«من إثيوبيا لليمن…»</td></tr>
+        <tr><td>06</td><td>4:45</td><td data-ar="«آخر مشهد بيكتبه حد تاني…»" data-en="&quot;The last scene is written by someone else…&quot;">«آخر مشهد بيكتبه حد تاني…»</td></tr>
+      </table>
+    </details>
+
+    <div class="footlinks">
+      <a class="btn g" href="index.html" data-ar="رجوع للأكاديمية" data-en="Back to the academy">رجوع للأكاديمية</a>
+      <a class="btn" href="story.html" data-ar="النسخة النصية: حكاية القهوة" data-en="The written version: the story of coffee">النسخة النصية: حكاية القهوة</a>
+    </div>
+  </div>
+  <div class="foot" data-ar="كل صور الفصل دي رسوم مولّدة بالذكاء الاصطناعي للتوضيح، ومكتوب عليها كده في صفحة الحقوق. مفيش صورة بتدّعي إنها مكان حقيقي أو شخص حقيقي." data-en="Every illustration in this chapter is AI-generated for illustration, and is labelled as such on the credits page. No image claims to be a real place or a real person.">كل صور الفصل دي رسوم مولّدة بالذكاء الاصطناعي للتوضيح، ومكتوب عليها كده في صفحة الحقوق. مفيش صورة بتدّعي إنها مكان حقيقي أو شخص حقيقي.</div>
+</section>
+
+<script>
+(function(){
+  var KEY='wha_story_lang';
+  var html=document.documentElement;
+
+  function apply(l){
+    html.lang=l; html.dir=(l==='ar')?'rtl':'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      var v=el.getAttribute('data-'+l);
+      if(v!=null) el.innerHTML=v;
+    });
+    document.querySelectorAll('img[data-ar-alt]').forEach(function(img){
+      var a=img.getAttribute('data-'+l+'-alt'); if(a) img.alt=a;
+    });
+    document.getElementById('langBtn').textContent=(l==='ar')?'English':'العربية';
+    try{localStorage.setItem(KEY,l);}catch(e){}
+  }
+  window.toggleLang=function(){
+    apply(html.lang.indexOf('ar')===0?'en':'ar');
+  };
+  var saved='ar';
+  try{ saved=localStorage.getItem(KEY)||'ar'; }catch(e){}
+  if(saved!=='ar') apply(saved);
+
+  // reveal panels
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+    },{rootMargin:'-10% 0px -10% 0px',threshold:.12});
+    document.querySelectorAll('.panel').forEach(function(p){ io.observe(p); });
+  } else {
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.add('in'); });
+  }
+
+  // progress
+  var prog=document.getElementById('prog'), raf=false;
+  function upd(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0? Math.min(100,window.scrollY/h*100):0)+'%';
+    raf=false;
+  }
+  window.addEventListener('scroll',function(){ if(!raf){ raf=true; requestAnimationFrame(upd); } },{passive:true});
+  upd();
+})();
+</script>
+</body>
+</html>
