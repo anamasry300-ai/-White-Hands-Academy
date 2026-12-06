@@ -122,3 +122,18 @@ fitting photograph, and it still draws the Coffee Journey scenes and the story p
 
 Nothing else. There is no analytics, no tracker, no ad script, and no third-party
 JavaScript library. The Content-Security-Policy in `index.html` enforces this list.
+
+## §1.8 — درس «جوّا الشوت» (espresso-why.html) — مصادر جديدة
+
+الدرس ده مبني على مصادر اتقرأت فعلًا (كل رابط اتفتح واتقرأ في 2026-12-06):
+
+1. Jonathan Gagné, «A Study of Espresso Puck Resistance and How Puck Preparation Affects it», Coffee ad Astra, 16 Jan 2021 — https://coffeeadastra.com/2021/01/16/a-study-of-espresso-puck-resistance-and-how-puck-preparation-affects-it/
+2. Samo Smrke, André Eiermann, Chahan Yeretzian, «The role of fines in espresso extraction dynamics», Scientific Reports, 7 Mar 2024 — https://www.nature.com/articles/s41598-024-55831-x
+3. «Dynamics of liquid infiltration into an espresso bed using time-resolved micro-computed tomography», Physics of Fluids 37(1), 2025 — https://pubs.aip.org/aip/pof/article/37/1/013383/3332668/Dynamics-of-liquid-infiltration-into-an-espresso
+4. Stéphane Ribes / Decent Espresso, «Preinfusion: basic principles, preinfusion on a Decent, and PCT ratio», 13 Aug 2026 — https://decentespresso.com/docs/preinfusion_basic_principles_preinfusion_on_a_decent_and_pct_ratio
+5. Decent Espresso, «The nine bar question», 25 Aug 2026 (يحمل بيانات Waszkiewicz et al. 2026) — https://decentespresso.com/blog/the_nine_bar_question
+6. «A model for the permeability of coffee pucks validated using X-ray computed micro-tomography», Royal Society Open Science 13(4), 2026 — https://royalsocietypublishing.org/rsos/article/13/4/252031/481206/A-model-for-the-permeability-of-coffee-pucks
+
+**اللي المصادر مش متفقة عليه واتكتب صريحًا في الدرس:** الرقم ٩ بار ومنين جه · الضغط الأمثل في النطاق العملي · هل الترطيب بيرفع الاستخلاص ولا بينظّم التدفّق بس · انتفاخ الحبيبات · أرقام SCA (إرشاد من استبيان ٢٧٥ باريستا ٢٠١٧).
+
+**الصور المستخدمة في الدرس:** grinder.jpg, gen_dialin.jpg, espresso_gen.jpg, espresso_mod.jpg, espresso_success.jpg, cup.jpg — من مجموعة المستخدم والصور المولّدة الموجودة أصلًا في المستودع. الرسمان التوضيحيان (مقطع القرص والخط الزمني) SVG أصلي داخل الصفحة.

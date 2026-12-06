@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جوّا الشوت: كل خطوة وليه — أكاديمية الأيادي البيضاء</title>
+<meta name="description" content="درس الإسبريسو بالمصادر: إيه اللي بيحصل فيزيائيًا في كل مرحلة من الشوت — الترطيب، أول قطرة، التدفّق الرئيسي، والنهاية — وليه، وإيه اللي بيبوظ من غيرها.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#14161c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'%3E%3Cellipse cx='40' cy='50' rx='18' ry='26' fill='%23d4a85a' transform='rotate(-10,40,50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1115;--surface:#1a1d24;--surface2:#20242c;--ink:#f2ede3;--ink-dim:#a8a29a;
+  --gold:#d4a85a;--gold2:#b8912f;--line:rgba(212,168,90,.18);
+  --green:#5fbf8a;--amber:#e0b34a;--orange:#e08a4a;--grey:#8b93a1;--maxw:760px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b1f27 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--ink);font-family:'Cairo','Inter',system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+[dir="ltr"] body{font-family:'Inter','Cairo',system-ui,sans-serif;line-height:1.7}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(212,168,90,.35)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+#prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:50}
+.bar{position:sticky;top:0;z-index:40;background:rgba(15,17,21,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.bar-in{max-width:960px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem;border:0;color:var(--ink)}
+.bean{width:22px;height:30px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg);flex:0 0 auto}
+.sp{flex:1}
+.btn{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;
+  font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.07)}
+.btn.g{background:var(--gold);color:#1a1200;border-color:transparent}
+header.hero{padding:56px 0 30px;text-align:center}
+.kicker{color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(1.9rem,6.4vw,2.9rem);line-height:1.2;margin:.35em 0 .3em;font-weight:900}
+.sub{color:var(--ink-dim);font-size:1rem;max-width:34rem;margin:0 auto}
+.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.ev{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 11px;
+  border:1px solid currentColor;white-space:nowrap}
+.ev i{font-style:normal;width:15px;height:15px;border-radius:50%;display:inline-grid;place-items:center;font-size:.6rem;color:#101216}
+.ev-doc{color:var(--green)}.ev-doc i{background:var(--green)}
+.ev-legend{color:var(--amber)}.ev-legend i{background:var(--amber)}
+.ev-contested{color:var(--orange)}.ev-contested i{background:var(--orange)}
+.ev-unv{color:var(--grey)}.ev-unv i{background:var(--grey)}
+main{padding:10px 0 40px}
+.act{padding:40px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.act-n .num{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:800;color:var(--gold2);border:1px solid var(--line);
+  border-radius:8px;padding:2px 9px;display:inline-block;margin-bottom:8px}
+.act h2{font-size:clamp(1.3rem,4.3vw,1.8rem);margin:.1em 0 .2em;font-weight:900;line-height:1.3}
+.act p{margin:.85em 0;color:#e7e2d8}
+.act p.lead{font-size:1.05rem;color:var(--ink)}
+blockquote{margin:22px 0;border-inline-start:3px solid var(--gold);padding:4px 0 4px 18px;color:#efe9dd;font-size:.98rem}
+[dir="ltr"] blockquote{padding-left:18px}
+blockquote cite{display:block;color:var(--ink-dim);font-size:.8rem;font-style:normal;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.srcs{font-size:.8rem;color:var(--ink-dim);margin-top:8px}
+.srcs ul{margin:6px 0 0;padding-inline-start:18px}
+.srcs li{margin:3px 0}
+/* lab */
+.lab{margin:24px 0 6px;background:linear-gradient(180deg,#191d24,#14171d);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.lab h3{margin:.1em 0 .1em;font-size:1.15rem;font-weight:900}
+.lab .hint{color:var(--ink-dim);font-size:.85rem;margin:0 0 16px}
+.ctl{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:8px;min-height:34px}
+.row label{flex:0 0 7.4rem;font-size:.8rem;font-weight:700;color:#d9d3c8;line-height:1.3}
+.row input[type=range]{flex:1 1 auto;min-width:0}
+.row output{flex:0 0 3.1rem;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:800;color:var(--gold);text-align:end}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:rgba(255,255,255,.13)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold);
+  border:3px solid #14171d;box-shadow:0 0 0 1px var(--gold);margin-top:-7px}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.13)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid #14171d}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
+.ro{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;text-align:center}
+.ro b{display:block;font-family:'Inter',sans-serif;font-size:1.15rem;font-weight:800;color:var(--gold);line-height:1.2}
+.ro span{font-size:.72rem;color:var(--ink-dim)}
+.verdict{border-radius:14px;padding:14px 16px;border:1px solid;margin-bottom:12px}
+.verdict .v{font-weight:900;font-size:1.02rem;margin-bottom:4px}
+.verdict ul{margin:8px 0 0;padding-inline-start:18px;font-size:.87rem;line-height:1.7}
+.v-under{color:#f0c27a;border-color:rgba(240,194,122,.45);background:rgba(240,194,122,.07)}
+.v-over{color:#e08a4a;border-color:rgba(224,138,74,.45);background:rgba(224,138,74,.07)}
+.v-ok{color:#5fbf8a;border-color:rgba(95,191,138,.45);background:rgba(95,191,138,.07)}
+.cupwrap{display:flex;align-items:flex-end;gap:16px;margin:6px 0 14px}
+.cup{width:78px;height:64px;border-radius:0 0 26px 26px;border:3px solid #3a3f49;border-top:0;position:relative;overflow:hidden;background:#12151a;flex:0 0 auto}
+.cup .liq{position:absolute;inset:auto 0 0 0;height:70%;background:linear-gradient(180deg,#c9a06a,#6b4a26);transition:background .4s}
+.cup .crema{position:absolute;inset:0 0 auto 0;height:9px;background:#d9b98a;opacity:.9}
+.cupnote{font-size:.8rem;color:var(--ink-dim)}
+/* drinks table */
+.tbl{width:100%;border-collapse:collapse;margin:18px 0 6px;font-size:.88rem}
+.tbl th,.tbl td{text-align:start;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.tbl th{color:var(--gold);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.tbl td b{color:#fff}
+@media(max-width:600px){
+  .row label{flex:0 0 6.6rem;font-size:.74rem}
+  .readout{grid-template-columns:1fr 1fr}
+  .tbl{font-size:.82rem}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+}
+footer{padding:30px 0 60px;color:var(--ink-dim);font-size:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+footer ul{padding-inline-start:18px}footer li{margin:4px 0;word-break:break-word}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* --- lesson additions --- */
+.dia{width:100%;height:auto;display:block;margin:18px 0 6px;background:#12151a;border:1px solid var(--line);border-radius:16px;padding:10px 6px}
+.dl{font-family:'Cairo','Inter',sans-serif;font-size:11px;fill:#a8a29a}
+.dl.light{fill:#f2ede3}.dl.gold{fill:#d4a85a}.dl.dark{fill:#1a1200}
+.fig{margin:18px 0 6px}
+.fig img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+.fig figcaption{font-size:.78rem;color:var(--ink-dim);margin-top:8px;line-height:1.6}
+.three{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0 6px}
+.box{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.025)}
+.box h4{margin:0 0 6px;font-size:.82rem;font-weight:900;letter-spacing:.02em}
+.box p{margin:.45em 0;font-size:.92rem;line-height:1.75;color:#e7e2d8}
+.b-what{border-inline-start:3px solid #5fbf8a}.b-what h4{color:#5fbf8a}
+.b-why{border-inline-start:3px solid #d4a85a}.b-why h4{color:#d4a85a}
+.b-no{border-inline-start:3px solid #e08a4a}.b-no h4{color:#e08a4a}
+@media(min-width:720px){.three{grid-template-columns:1fr 1fr 1fr;gap:10px}}
+.dis{border-top:1px solid rgba(255,255,255,.07);padding:14px 0}
+.dis h4{margin:0 0 4px;font-size:.95rem;font-weight:900;color:var(--orange)}
+.dis p{margin:.3em 0;font-size:.9rem;color:#e7e2d8}
+.pr{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin:10px 0;background:rgba(255,255,255,.025)}
+.pnum{font-family:'Inter',sans-serif;font-weight:900;color:#1a1200;background:var(--gold);border-radius:8px;width:26px;height:26px;display:grid;place-items:center;font-size:.8rem;flex:0 0 auto}
+.pr h4{margin:0 0 4px;font-size:.92rem}
+.pr p{margin:0;font-size:.87rem;color:var(--ink-dim);line-height:1.7}
+.note{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(212,168,90,.05);margin:20px 0}
+.note p{margin:0;font-size:.88rem;color:#efe9dd}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="index.html"><span class="bean"></span><span data-ar="أكاديمية الأيادي البيضاء" data-en="White Hands Academy">أكاديمية الأيادي البيضاء</span></a>
+  <span class="sp"></span>
+  <button class="btn" id="langBtn" onclick="toggleLang()">English</button>
+  <a class="btn" href="espresso-lab.html" data-ar="الدرس الأول" data-en="Lesson one">الدرس الأول</a>
+  <a class="btn g" href="index.html" data-ar="الموقع" data-en="The site">الموقع</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker" data-ar="الوحدة ١ · الدرس التاني" data-en="Unit 1 · Lesson two">الوحدة ١ · الدرس التاني</div>
+  <h1 data-ar="جوّا الشوت: كل خطوة، وليه" data-en="Inside the shot: every step, and why">جوّا الشوت: كل خطوة، وليه</h1>
+  <p class="sub" data-ar="مش وصفة. الشوت سلسلة تغيّرات فيزيائية: القرص بيتضغط، الميّة بتشرب، القرص بيتشبّع، والتدفّق بيبدأ. كل مرحلة هنا بتجاوب على تلات أسئلة: إيه اللي بيحصل، ليه بنعملها، وإيه اللي بيبوظ من غيرها."
+     data-en="Not a recipe. A shot is a chain of physical changes: the bed compresses, water wicks in, the puck saturates, and flow begins. Every stage here answers three questions: what is happening, why the step exists, and what goes wrong without it.">مش وصفة. الشوت سلسلة تغيّرات فيزيائية: القرص بيتضغط، الميّة بتشرب، القرص بيتشبّع، والتدفّق بيبدأ. كل مرحلة هنا بتجاوب على تلات أسئلة: إيه اللي بيحصل، ليه بنعملها، وإيه اللي بيبوظ من غيرها.</p>
+  <div class="legend">
+    <span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل في مصدر" data-en="In a source">مسجّل في مصدر</span></span>
+    <span class="ev ev-contested"><i>~</i><span data-ar="المصادر بتختلف" data-en="Sources disagree">المصادر بتختلف</span></span>
+    <span class="ev ev-unv"><i>?</i><span data-ar="لسه مش محسوم" data-en="Not settled">لسه مش محسوم</span></span>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+<section class="act reveal">
+  <p class="lead" data-ar="الدرس ده مبني على اللي بنقدر نقيسه، مش على عادة متوارثة. كل رقم هنا مكتوب جنبه مصدره، وكل حاجة المصادر مش متأكدة منها مكتوب عليها كده. وفي الآخر قسم كامل عن النقاط اللي المصادر بتختلف فيها — لأن ده جزء من الحقيقة، مش عيب فيها."
+     data-en="This lesson is built on what can be measured, not on inherited habit. Every number carries its source, and anything the sources have not settled is labelled as such. There is a whole section on where the sources disagree — because that is part of the truth, not a flaw in it.">الدرس ده مبني على اللي بنقدر نقيسه، مش على عادة متوارثة. كل رقم هنا مكتوب جنبه مصدره، وكل حاجة المصادر مش متأكدة منها مكتوب عليها كده. وفي الآخر قسم كامل عن النقاط اللي المصادر بتختلف فيها — لأن ده جزء من الحقيقة، مش عيب فيها.</p>
+  
+<svg class="dia" viewBox="0 0 360 132" role="img" aria-label="shot timeline">
+  <rect x="16" y="40" width="328" height="30" rx="7" fill="#20242c"/>
+  <rect x="16" y="40" width="120" height="30" rx="7" fill="#2f6f9e" opacity=".8"/>
+  <rect x="136" y="40" width="66" height="30" fill="#6b4a26"/>
+  <rect x="202" y="40" width="98" height="30" fill="#8a5a20"/>
+  <rect x="300" y="40" width="44" height="30" rx="7" fill="#d4a85a" opacity=".9"/>
+  <text x="76" y="60" text-anchor="middle" class="dl light" data-ar="ترطيب" data-en="pre-infusion">ترطيب</text>
+  <text x="169" y="60" text-anchor="middle" class="dl light" data-ar="أول قطرة" data-en="first drops">أول قطرة</text>
+  <text x="251" y="60" text-anchor="middle" class="dl light" data-ar="تدفّق رئيسي" data-en="main flow">تدفّق رئيسي</text>
+  <text x="322" y="60" text-anchor="middle" class="dl dark" data-ar="بلوند" data-en="blond">بلوند</text>
+  <text x="16" y="86" text-anchor="middle" class="dl">0</text>
+  <text x="136" y="86" text-anchor="middle" class="dl">11s</text>
+  <text x="202" y="86" text-anchor="middle" class="dl">17s</text>
+  <text x="300" y="86" text-anchor="middle" class="dl">26s</text>
+  <text x="344" y="86" text-anchor="middle" class="dl">30s</text>
+  <text x="180" y="112" text-anchor="middle" class="dl" data-ar="الأرقام من إعداد جاني ٢٠٢١: أول قطرة ١١–١٢ ث، والتشبّع الكامل ~١٧ ث" data-en="Timings from Gagne 2021: first drops at 11-12 s, full saturation ~17 s">الأرقام من إعداد جاني ٢٠٢١: أول قطرة ١١–١٢ ث، والتشبّع الكامل ~١٧ ث</text>
+</svg>
+  
+<svg class="dia" viewBox="0 0 360 300" role="img" aria-label="puck cross section">
+  <defs>
+    <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a26"/><stop offset="1" stop-color="#3a2712"/></linearGradient>
+    <linearGradient id="dry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a44"/><stop offset="1" stop-color="#5c4224"/></linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8b93a1"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5fbf8a"/></marker>
+  </defs>
+  <rect x="90" y="24" width="180" height="14" rx="3" fill="#2b3038"/>
+  <rect x="90" y="38" width="180" height="28" fill="#2f6f9e" opacity=".6"/>
+  <rect x="90" y="66" width="180" height="88" fill="url(#wet)"/>
+  <rect x="90" y="154" width="180" height="44" fill="url(#dry)"/>
+  <rect x="90" y="198" width="180" height="6" fill="#2b3038"/>
+  <path d="M90 66 H270" stroke="#d4a85a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="180" y="53" text-anchor="middle" class="dl light" data-ar="ضغط ١–٤ بار" data-en="1-4 bar">ضغط ١–٤ بار</text>
+  <text x="180" y="104" text-anchor="middle" class="dl light" data-ar="قرص متشبّع" data-en="saturated bed">قرص متشبّع</text>
+  <text x="180" y="180" text-anchor="middle" class="dl light" data-ar="قرص لسه ناشف" data-en="still-dry bed">قرص لسه ناشف</text>
+  <text x="276" y="82" class="dl gold" data-ar="جبهة الترطيب" data-en="wetting front">جبهة الترطيب</text>
+  <path d="M86 90 q-18 -18 -4 -38" stroke="#8b93a1" fill="none" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="44" y="100" text-anchor="middle" class="dl" data-ar="هوا خارج" data-en="air out">هوا خارج</text>
+  <path d="M180 204 v22" stroke="#d4a85a" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="180" y="244" text-anchor="middle" class="dl gold" data-ar="أول قطرة" data-en="first drop">أول قطرة</text>
+  <text x="180" y="16" text-anchor="middle" class="dl" data-ar="ميّة داخلة من فوق" data-en="water in from above">ميّة داخلة من فوق</text>
+</svg>
+</section>
+<section class="act reveal">
+<div class="act-n"><span class="num">01</span></div>
+<h2 data-ar="التحضير — القرص قبل ما الميّة تلمسه" data-en="Prep — the puck before water touches it">التحضير — القرص قبل ما الميّة تلمسه</h2>
+<figure class="fig"><img src="images/opt/grinder.jpg" alt="القرص مش كتلة واحدة: توزيع حبيبات ثنائي القمة، ونسبة فاينز هي اللي بتحكم النفاذية." loading="lazy"><figcaption data-ar="القرص مش كتلة واحدة: توزيع حبيبات ثنائي القمة، ونسبة فاينز هي اللي بتحكم النفاذية." data-en="The bed is not one lump: a bimodal grind, and the share of fines is what sets permeability.">القرص مش كتلة واحدة: توزيع حبيبات ثنائي القمة، ونسبة فاينز هي اللي بتحكم النفاذية.</figcaption></figure>
+<div class="three">
+<div class="box b-what"><h4 data-ar="اللي بيحصل" data-en="What is happening">اللي بيحصل</h4><p data-ar="جرعة ١٨–٢٠ جرام في سلّة ١٨ جرام بتاخد حوالي ٣٠ سم³ بعد الكبس، وده اللي بيحدد شكل المساحة اللي الميّة هتعدي منها." data-en="An 18-20 g dose in an 18 g basket takes about 30 cm3 after tamping, and that shape is the path water will take.">جرعة ١٨–٢٠ جرام في سلّة ١٨ جرام بتاخد حوالي ٣٠ سم³ بعد الكبس، وده اللي بيحدد شكل المساحة اللي الميّة هتعدي منها.</p><p data-ar="الطحنة مش حبيبات متساوية: توزيع ثنائي القمة (bimodal) فيه «فاينز» أقل من ١٠٠ ميكرون. زيادة نسبة الفاينز بتقلل نفاذية القرص، فالتدفّق يقل والزمن يطول." data-en="The grind is not uniform: a bimodal distribution with &quot;fines&quot; under 100 microns. More fines lower the bed&#x27;s permeability, so flow drops and time lengthens.">الطحنة مش حبيبات متساوية: توزيع ثنائي القمة (bimodal) فيه «فاينز» أقل من ١٠٠ ميكرون. زيادة نسبة الفاينز بتقلل نفاذية القرص، فالتدفّق يقل والزمن يطول.</p></div>
+<div class="box b-why"><h4 data-ar="ليه بنعملها" data-en="Why the step exists">ليه بنعملها</h4><p data-ar="لأن كل اللي بعد كده مبني على قرص متساوي الكثافة. الكبس مش بيعمل طعم، بيعمل مقاومة أولية معروفة تقدر تبني عليها." data-en="Because everything after this rests on an even bed. Tamping does not make flavour; it sets a known initial resistance you can build on.">لأن كل اللي بعد كده مبني على قرص متساوي الكثافة. الكبس مش بيعمل طعم، بيعمل مقاومة أولية معروفة تقدر تبني عليها.</p></div>
+<div class="box b-no"><h4 data-ar="من غيرها" data-en="Without it">من غيرها</h4><p data-ar="كثافة مش متساوية = الميّة تختار أسهل طريق من أول ثانية، فالقرص يتفتت من نصه قبل ما الاستخلاص يبدأ." data-en="An uneven bed means water picks the easiest path from the first second, and the puck splits before extraction even starts.">كثافة مش متساوية = الميّة تختار أسهل طريق من أول ثانية، فالقرص يتفتت من نصه قبل ما الاستخلاص يبدأ.</p></div>
+</div>
+<div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — Smrke 2024" data-en="Documented — Smrke 2024">مسجّل — Smrke 2024</span></span><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — Ribes/Decent" data-en="Documented — Ribes/Decent">مسجّل — Ribes/Decent</span></span></div>
+<div class="srcs"><span data-ar="المصادر:" data-en="Sources:">المصادر:</span><ul><li data-ar="Smrke, Eiermann &amp; Yeretzian, «The role of fines in espresso extraction dynamics», Scientific Reports, 2024 — ٢٠ جرام، ٩ بار، ٤٠ جرام ناتج، كبس ٢٠ كجم." data-en="Smrke, Eiermann &amp; Yeretzian, &quot;The role of fines in espresso extraction dynamics&quot;, Scientific Reports, 2024 — 20 g dose, 9 bar, 40 g yield, 20 kgf tamp.">Smrke, Eiermann &amp; Yeretzian, «The role of fines in espresso extraction dynamics», Scientific Reports, 2024 — ٢٠ جرام، ٩ بار، ٤٠ جرام ناتج، كبس ٢٠ كجم.</li><li data-ar="Ribes / Decent Espresso, «Preinfusion: basic principles…», 2026 — ٢٠ جرام في سلّة ١٨ جرام = ٣٠ سم³ مكبوسة." data-en="Ribes / Decent Espresso, &quot;Preinfusion: basic principles...&quot;, 2026 — 20 g in an 18 g basket = 30 cm3 tamped.">Ribes / Decent Espresso, «Preinfusion: basic principles…», 2026 — ٢٠ جرام في سلّة ١٨ جرام = ٣٠ سم³ مكبوسة.</li></ul></div>
+</section>
+<section class="act reveal">
+<div class="act-n"><span class="num">02</span></div>
+<h2 data-ar="الترطيب الأولي — أول مرة الميّة تشوف البن" data-en="Pre-infusion — the first time water meets the coffee">الترطيب الأولي — أول مرة الميّة تشوف البن</h2>
+<figure class="fig"><img src="images/opt/gen_dialin.jpg" alt="الترطيب مش «تسخين»: هو المرحلة اللي الميّة بتشرب فيها قرص ناشف وفيه هوا." loading="lazy"><figcaption data-ar="الترطيب مش «تسخين»: هو المرحلة اللي الميّة بتشرب فيها قرص ناشف وفيه هوا." data-en="Pre-infusion is not a warm-up: it is the stage where water wicks into a dry bed that still holds air.">الترطيب مش «تسخين»: هو المرحلة اللي الميّة بتشرب فيها قرص ناشف وفيه هوا.</figcaption></figure>
+<div class="three">
+<div class="box b-what"><h4 data-ar="اللي بيحصل" data-en="What is happening">اللي بيحصل</h4><p data-ar="قبل الترطيب القرص فيه صلب وهوا. أول ما الميّة تدخل، القرص يبقى فيه تلات أطوار مع بعض: صلب، سائل، وهوا لسه بيخرج — والجبهة الرطبة بتتحرك لتحت." data-en="Before pre-infusion the bed is solid plus air. Once water enters, the bed holds three phases at once — solid, liquid and escaping air — and a wetting front moves downward.">قبل الترطيب القرص فيه صلب وهوا. أول ما الميّة تدخل، القرص يبقى فيه تلات أطوار مع بعض: صلب، سائل، وهوا لسه بيخرج — والجبهة الرطبة بتتحرك لتحت.</p><p data-ar="البن المحمّص بيطلق ثاني أكسيد الكربون، وفيه هوا محبوس في المسام. الحبيبات بتبدأ تنتفخ، والميّة بتنتشر بالخاصية الشعرية." data-en="Roasted coffee releases CO2 and traps air in its pores. Particles begin to swell and water wicks in by capillary action.">البن المحمّص بيطلق ثاني أكسيد الكربون، وفيه هوا محبوس في المسام. الحبيبات بتبدأ تنتفخ، والميّة بتنتشر بالخاصية الشعرية.</p><p data-ar="أول ما المساحة فوق القرص تتملى ميّة، الضغط يبدأ يعلى — لأن الميّة مش قابلة للانضغاط، فأي حاجة بتتضغط لازم تكون القرص نفسه." data-en="Once the headspace above the bed fills with water, pressure starts to rise — water is effectively incompressible, so anything compressing has to be the puck itself.">أول ما المساحة فوق القرص تتملى ميّة، الضغط يبدأ يعلى — لأن الميّة مش قابلة للانضغاط، فأي حاجة بتتضغط لازم تكون القرص نفسه.</p><p data-ar="والقرص بيتصرف زي سوستة: بيتضغط تحت الضغط ويرجع يتمدد لو الضغط اتشال — ده اتشاف مباشرة في بورتافيلتر شفاف." data-en="And the puck behaves like a spring: it compresses under pressure and springs back when pressure is released — seen directly through transparent portafilters.">والقرص بيتصرف زي سوستة: بيتضغط تحت الضغط ويرجع يتمدد لو الضغط اتشال — ده اتشاف مباشرة في بورتافيلتر شفاف.</p></div>
+<div class="box b-why"><h4 data-ar="ليه بنعملها" data-en="Why the step exists">ليه بنعملها</h4><p data-ar="لأن الترطيب المتساوي معناه إن كل الحبيبات بتبدأ من نفس اللحظة وبنفس الحرارة. من غير كده، الاستخلاص بيبقى مزيج من قرص متشبّع وقرص ناشف." data-en="Because even wetting means every particle starts at the same moment and the same temperature. Without it, the shot is a mix of a wet bed and a dry one.">لأن الترطيب المتساوي معناه إن كل الحبيبات بتبدأ من نفس اللحظة وبنفس الحرارة. من غير كده، الاستخلاص بيبقى مزيج من قرص متشبّع وقرص ناشف.</p><p data-ar="والمرحلة دي مش هامش صغير: الترطيب ممكن ياخد لحد تلت زمن الشوت." data-en="And this stage is no small margin: infiltration can take up to one third of the shot time.">والمرحلة دي مش هامش صغير: الترطيب ممكن ياخد لحد تلت زمن الشوت.</p></div>
+<div class="box b-no"><h4 data-ar="من غيرها" data-en="Without it">من غيرها</h4><p data-ar="قرص ناشف في النص ومسرّب من الجناب = قنوات من أول لحظة، وحرارة مش متساوية من فوق لتحت، وطعم مش متكرر." data-en="A dry centre and a leaky edge means channelling from the first moment, an uneven temperature top to bottom, and a taste you cannot repeat.">قرص ناشف في النص ومسرّب من الجناب = قنوات من أول لحظة، وحرارة مش متساوية من فوق لتحت، وطعم مش متكرر.</p></div>
+</div>
+<div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — AIP 2025" data-en="Documented — AIP 2025">مسجّل — AIP 2025</span></span><span class="ev ev-contested"><i>~</i><span data-ar="الانتفاخ: المصادر بتختلف" data-en="Swelling: sources disagree">الانتفاخ: المصادر بتختلف</span></span></div>
+<div class="srcs"><span data-ar="المصادر:" data-en="Sources:">المصادر:</span><ul><li data-ar="«Dynamics of liquid infiltration into an espresso bed using time-resolved micro-computed tomography», Physics of Fluids 37(1), 2025 — تلات أطوار، تلت الزمن، وحالة الانتفاخ." data-en="&quot;Dynamics of liquid infiltration into an espresso bed using time-resolved micro-computed tomography&quot;, Physics of Fluids 37(1), 2025 — three phases, one third of brew time, swelling state.">«Dynamics of liquid infiltration into an espresso bed using time-resolved micro-computed tomography», Physics of Fluids 37(1), 2025 — تلات أطوار، تلت الزمن، وحالة الانتفاخ.</li><li data-ar="Gagné, «A Study of Espresso Puck Resistance…», Coffee ad Astra, 2021 — ضغط الهدسبيس، انضغاط القرص زي السوستة." data-en="Gagne, &quot;A Study of Espresso Puck Resistance...&quot;, Coffee ad Astra, 2021 — headspace pressure, spring-like compression.">Gagné, «A Study of Espresso Puck Resistance…», Coffee ad Astra, 2021 — ضغط الهدسبيس، انضغاط القرص زي السوستة.</li></ul></div>
+</section>
+<section class="act reveal">
+<div class="act-n"><span class="num">03</span></div>
+<h2 data-ar="أول سكب — من أول قطرة للتشبّع" data-en="First pour — from the first drop to full saturation">أول سكب — من أول قطرة للتشبّع</h2>
+<figure class="fig"><img src="images/opt/espresso_gen.jpg" alt="عتبة التخلل: اللحظة اللي الميّة بتعدي فيها من تحت القرص، والمقاومة تبقى رقم حقيقي." loading="lazy"><figcaption data-ar="عتبة التخلل: اللحظة اللي الميّة بتعدي فيها من تحت القرص، والمقاومة تبقى رقم حقيقي." data-en="The percolation threshold: the moment water passes under the puck and resistance becomes a real number.">عتبة التخلل: اللحظة اللي الميّة بتعدي فيها من تحت القرص، والمقاومة تبقى رقم حقيقي.</figcaption></figure>
+<div class="three">
+<div class="box b-what"><h4 data-ar="اللي بيحصل" data-en="What is happening">اللي بيحصل</h4><p data-ar="قبل أول قطرة، مقاومة القرص مش معناها حاجة — لأن الميّة لسه ما وصلتش لكل حاجة. بعد أول قطرة، التدفّق الداخل بيقرب من التدفّق الخارج، والمقاومة بتوصل قمتها وبعدها تبدأ تنزل." data-en="Before the first drop, puck resistance means little because water has not reached everything. After it, inflow approaches outflow, resistance peaks, then begins to fall.">قبل أول قطرة، مقاومة القرص مش معناها حاجة — لأن الميّة لسه ما وصلتش لكل حاجة. بعد أول قطرة، التدفّق الداخل بيقرب من التدفّق الخارج، والمقاومة بتوصل قمتها وبعدها تبدأ تنزل.</p><p data-ar="في إعداد جاني: أول قطرة عند ١١–١٢ ثانية، والتشبّع الكامل حوالي ١٧ ثانية — من بعدها التدفّق الداخل = التدفّق الخارج." data-en="In Gagne&#x27;s setup: first drops at 11-12 s, full saturation around 17 s — after that, inflow equals outflow.">في إعداد جاني: أول قطرة عند ١١–١٢ ثانية، والتشبّع الكامل حوالي ١٧ ثانية — من بعدها التدفّق الداخل = التدفّق الخارج.</p><p data-ar="وفي نفس المرحلة الفاينز بتبدأ تهاجر لتحت، فالنفاذية بتتغيّر أثناء الشوت نفسه." data-en="In the same window fines begin to migrate downward, so permeability changes during the shot itself.">وفي نفس المرحلة الفاينز بتبدأ تهاجر لتحت، فالنفاذية بتتغيّر أثناء الشوت نفسه.</p></div>
+<div class="box b-why"><h4 data-ar="ليه بنعملها" data-en="Why the step exists">ليه بنعملها</h4><p data-ar="لأن اللحظة دي أول قياس حقيقي عندك: زمن أول قطرة بيقولك هل الطحنة والجرعة في النطاق، قبل ما تضيّع الشوت كله." data-en="Because this is your first real measurement: the time to first drop tells you whether grind and dose are in range, before you waste the whole shot.">لأن اللحظة دي أول قياس حقيقي عندك: زمن أول قطرة بيقولك هل الطحنة والجرعة في النطاق، قبل ما تضيّع الشوت كله.</p></div>
+<div class="box b-no"><h4 data-ar="من غيرها" data-en="Without it">من غيرها</h4><p data-ar="أول قطرة متأخرة جدًا = قرص مضغوط زيادة أو طحنة ناعمة: الشوت ينسد، أو يعدّي فجأة بعدها (gush). وأول قطرة بدري جدًا = مقاومة ضعيفة، والميّة هتعدي من غير ما تستخلص." data-en="A very late first drop means an over-compressed or too-fine bed: the shot chokes, or gushes after it. A very early one means weak resistance and water passing without extracting.">أول قطرة متأخرة جدًا = قرص مضغوط زيادة أو طحنة ناعمة: الشوت ينسد، أو يعدّي فجأة بعدها (gush). وأول قطرة بدري جدًا = مقاومة ضعيفة، والميّة هتعدي من غير ما تستخلص.</p></div>
+</div>
+<div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — Gagné 2021" data-en="Documented — Gagne 2021">مسجّل — Gagné 2021</span></span></div>
+<div class="srcs"><span data-ar="المصادر:" data-en="Sources:">المصادر:</span><ul><li data-ar="Gagné 2021 — أول قطرة ١١–١٢ ث، تشبّع ~١٧ ث، قمة المقاومة ثم انخفاضها." data-en="Gagne 2021 — first drops 11-12 s, saturation ~17 s, resistance peak then decline.">Gagné 2021 — أول قطرة ١١–١٢ ث، تشبّع ~١٧ ث، قمة المقاومة ثم انخفاضها.</li><li data-ar="Smrke 2024 — هجرة الفاينز وتأثيرها على النفاذية." data-en="Smrke 2024 — fines migration and its effect on permeability.">Smrke 2024 — هجرة الفاينز وتأثيرها على النفاذية.</li></ul></div>
+</section>
+<section class="act reveal">
+<div class="act-n"><span class="num">04</span></div>
+<h2 data-ar="السكب التاني — التدفّق الرئيسي" data-en="Second pour — the main flow">السكب التاني — التدفّق الرئيسي</h2>
+<figure class="fig"><img src="images/opt/espresso_mod.jpg" alt="هنا بيخرج أغلب اللي في الفنجان، والقرص بيتغيّر وهو شغال." loading="lazy"><figcaption data-ar="هنا بيخرج أغلب اللي في الفنجان، والقرص بيتغيّر وهو شغال." data-en="Most of the cup is built here, and the bed is changing while it happens.">هنا بيخرج أغلب اللي في الفنجان، والقرص بيتغيّر وهو شغال.</figcaption></figure>
+<div class="three">
+<div class="box b-what"><h4 data-ar="اللي بيحصل" data-en="What is happening">اللي بيحصل</h4><p data-ar="في شوت عادي حوالي ٢٠% من كتلة البن الجاف بتستخلص في الفنجان. النسبة دي هي «الاستخلاص» اللي بنتكلم عنه." data-en="In a normal shot about 20% of the dry coffee mass ends up dissolved in the cup. That is the extraction yield we talk about.">في شوت عادي حوالي ٢٠% من كتلة البن الجاف بتستخلص في الفنجان. النسبة دي هي «الاستخلاص» اللي بنتكلم عنه.</p><p data-ar="التدفّق مش بيتناسب خط مستقيم مع الضغط: بيتقارب من الجذر التربيعي، لأن القرص بيتضغط والمسام بتضيق أثناء الشوت." data-en="Flow does not scale linearly with pressure: it tracks roughly the square root, because the bed compresses and pores narrow during the shot.">التدفّق مش بيتناسب خط مستقيم مع الضغط: بيتقارب من الجذر التربيعي، لأن القرص بيتضغط والمسام بتضيق أثناء الشوت.</p><p data-ar="وفي قياس ٢٠٢٦ على ٦٠ شوت و١١ ضغط مختلف: التدفّق بيوصل قمته حوالي ٤.٥ بار وبعدها يثبت، و٧–١١ بار بيدّوا تدفّق شبه متساوي." data-en="A 2026 study of 60 shots at 11 pressures: flow peaks near 4.5 bar then plateaus, and 7-11 bar give nearly identical flow.">وفي قياس ٢٠٢٦ على ٦٠ شوت و١١ ضغط مختلف: التدفّق بيوصل قمته حوالي ٤.٥ بار وبعدها يثبت، و٧–١١ بار بيدّوا تدفّق شبه متساوي.</p></div>
+<div class="box b-why"><h4 data-ar="ليه بنعملها" data-en="Why the step exists">ليه بنعملها</h4><p data-ar="لأن ده النطاق اللي بتتحكم فيه في النتيجة: لو عايز استخلاص أعلى، الطريق مش «ضغط أعلى» — الطريق نفاذية وترطيب أفضل، أو ناتج أطول." data-en="Because this is the window where you control the result: if you want more extraction, the lever is not more pressure — it is better permeability and wetting, or a longer yield.">لأن ده النطاق اللي بتتحكم فيه في النتيجة: لو عايز استخلاص أعلى، الطريق مش «ضغط أعلى» — الطريق نفاذية وترطيب أفضل، أو ناتج أطول.</p></div>
+<div class="box b-no"><h4 data-ar="من غيرها" data-en="Without it">من غيرها</h4><p data-ar="لو الضغط عالي والتدفّق عالي، القرص بيتآكل والقنوات بتتفتح. ولو الطحنة ناعمة زيادة، الاستخلاص يبقى غير متساوي والناتج يقل — يعني الطحنة الأنعم مش دايمًا استخلاص أعلى." data-en="High pressure with high flow erodes the bed and opens channels. And when the grind is too fine, extraction becomes uneven and yield falls — finer does not mean more extracted.">لو الضغط عالي والتدفّق عالي، القرص بيتآكل والقنوات بتتفتح. ولو الطحنة ناعمة زيادة، الاستخلاص يبقى غير متساوي والناتج يقل — يعني الطحنة الأنعم مش دايمًا استخلاص أعلى.</p></div>
+</div>
+<div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — Waszkiewicz 2026" data-en="Documented — Waszkiewicz 2026">مسجّل — Waszkiewicz 2026</span></span><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — Gagné" data-en="Documented — Gagne">مسجّل — Gagné</span></span><span class="ev ev-contested"><i>~</i><span data-ar="الضغط الأمثل: المصادر بتختلف" data-en="Optimum pressure: sources disagree">الضغط الأمثل: المصادر بتختلف</span></span></div>
+<div class="srcs"><span data-ar="المصادر:" data-en="Sources:">المصادر:</span><ul><li data-ar="Waszkiewicz et al. 2026، عبر Decent Espresso «The nine bar question» — ٦٠ شوت، ١١ ضغط، قمة عند ~٤.٥ بار." data-en="Waszkiewicz et al. 2026, via Decent Espresso &quot;The nine bar question&quot; — 60 shots, 11 pressures, peak near 4.5 bar.">Waszkiewicz et al. 2026، عبر Decent Espresso «The nine bar question» — ٦٠ شوت، ١١ ضغط، قمة عند ~٤.٥ بار.</li><li data-ar="Gagné — التدفّق ~جذر الضغط، و«حيطة» حوالي ١٠ بار." data-en="Gagne — flow tracks roughly the square root of pressure, with a wall near 10 bar.">Gagné — التدفّق ~جذر الضغط، و«حيطة» حوالي ١٠ بار.</li><li data-ar="Smrke 2024 — الطحنة الناعمة زيادة → استخلاص غير متساوي وناتج أقل." data-en="Smrke 2024 — too fine a grind means uneven extraction and lower yield.">Smrke 2024 — الطحنة الناعمة زيادة → استخلاص غير متساوي وناتج أقل.</li></ul></div>
+</section>
+<section class="act reveal">
+<div class="act-n"><span class="num">05</span></div>
+<h2 data-ar="النهاية — إمتى توقّف الشوت" data-en="The end — when to stop the shot">النهاية — إمتى توقّف الشوت</h2>
+<figure class="fig"><img src="images/opt/espresso_success.jpg" alt="البلوندينج علامة بصرية، لكن القرار بيتاخد بالوزن." loading="lazy"><figcaption data-ar="البلوندينج علامة بصرية، لكن القرار بيتاخد بالوزن." data-en="Blonding is a visual cue, but the decision is made on weight.">البلوندينج علامة بصرية، لكن القرار بيتاخد بالوزن.</figcaption></figure>
+<div class="three">
+<div class="box b-what"><h4 data-ar="اللي بيحصل" data-en="What is happening">اللي بيحصل</h4><p data-ar="البلوندينج: الكريما بتفتح لون والتدفّق يبقى أفتح وأسرع، لأن اللي بيخرج بقى أقل تركيزًا." data-en="Blonding: the crema pales and the flow runs lighter and faster, because what leaves the puck is less concentrated.">البلوندينج: الكريما بتفتح لون والتدفّق يبقى أفتح وأسرع، لأن اللي بيخرج بقى أقل تركيزًا.</p><p data-ar="النهاية بتتحدد بالوزن (نسبة الجرعة للناتج)، والزمن يبقى نتيجة مش هدف." data-en="The end is set by weight (dose-to-yield ratio); time becomes a result, not a target.">النهاية بتتحدد بالوزن (نسبة الجرعة للناتج)، والزمن يبقى نتيجة مش هدف.</p><p data-ar="في دراسة Smrke على بن معيّن: أحسن تقييم حسي كان عند حوالي ٣٠ ثانية و١٩–٢٠% استخلاص. والشوتات الأسرع من المعتاد (turbo) حافظت على مركبات عطرية أكتر لكن بناتج أقل." data-en="In Smrke&#x27;s study on one coffee: the best sensory score came at about 30 s and 19-20% yield. Faster &quot;turbo&quot; shots kept more volatile aroma compounds but at a lower yield.">في دراسة Smrke على بن معيّن: أحسن تقييم حسي كان عند حوالي ٣٠ ثانية و١٩–٢٠% استخلاص. والشوتات الأسرع من المعتاد (turbo) حافظت على مركبات عطرية أكتر لكن بناتج أقل.</p></div>
+<div class="box b-why"><h4 data-ar="ليه بنعملها" data-en="Why the step exists">ليه بنعملها</h4><p data-ar="لأن الزمن بيتغيّر مع البن والرطوبة وعمر التحميص. الوزن هو الشيء الوحيد اللي بيفضل ثابت من يوم ليوم." data-en="Because time shifts with the coffee, humidity and roast age. Weight is the only thing that stays put from day to day.">لأن الزمن بيتغيّر مع البن والرطوبة وعمر التحميص. الوزن هو الشيء الوحيد اللي بيفضل ثابت من يوم ليوم.</p></div>
+<div class="box b-no"><h4 data-ar="من غيرها" data-en="Without it">من غيرها</h4><p data-ar="لو وقفت بالزمن، النتيجة بتتغيّر عليك كل يوم من غير ما تعرف ليه، ومش هتعرف تكرر الشوت اللي عجبك." data-en="If you stop on time, the result drifts daily without a reason you can name, and you cannot repeat the shot you liked.">لو وقفت بالزمن، النتيجة بتتغيّر عليك كل يوم من غير ما تعرف ليه، ومش هتعرف تكرر الشوت اللي عجبك.</p></div>
+</div>
+<div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — Smrke 2024" data-en="Documented — Smrke 2024">مسجّل — Smrke 2024</span></span><span class="ev ev-contested"><i>~</i><span data-ar="النسبة المثالية تختلف بالبن" data-en="Ideal ratio varies by coffee">النسبة المثالية تختلف بالبن</span></span></div>
+<div class="srcs"><span data-ar="المصادر:" data-en="Sources:">المصادر:</span><ul><li data-ar="Smrke 2024 — أحسن تقييم عند ~٣٠ ث و١٩–٢٠% للبن المستخدم، وتأثير الشوت السريع على العطور." data-en="Smrke 2024 — best score near 30 s and 19-20% for their coffee, and the effect of fast shots on aroma.">Smrke 2024 — أحسن تقييم عند ~٣٠ ث و١٩–٢٠% للبن المستخدم، وتأثير الشوت السريع على العطور.</li></ul></div>
+</section>
+<section class="act reveal">
+<div class="act-n"><span class="num">06</span></div>
+<h2 data-ar="الأعطال — إيه اللي بتبص له" data-en="Faults — what you actually look at">الأعطال — إيه اللي بتبص له</h2>
+<figure class="fig"><img src="images/opt/cup.jpg" alt="أربع صور للأعطال، وكل واحدة ليها سبب فيزيائي." loading="lazy"><figcaption data-ar="أربع صور للأعطال، وكل واحدة ليها سبب فيزيائي." data-en="Four fault patterns, each with a physical cause.">أربع صور للأعطال، وكل واحدة ليها سبب فيزيائي.</figcaption></figure>
+<div class="three">
+<div class="box b-what"><h4 data-ar="اللي بيحصل" data-en="What is happening">اللي بيحصل</h4><p data-ar="قنوات (channelling): تدفّق سريع مع طعم حاد أو مسطّح، وقرص فيه حفرة بعد الشوت. السبب: كثافة مش متساوية أو ترطيب مش متساوي." data-en="Channelling: fast flow with a sharp or flat taste, and a cratered puck afterwards. Cause: uneven density or uneven wetting.">قنوات (channelling): تدفّق سريع مع طعم حاد أو مسطّح، وقرص فيه حفرة بعد الشوت. السبب: كثافة مش متساوية أو ترطيب مش متساوي.</p><p data-ar="جوشينج (gush): تأخير في الأول وبعدها انفجار تدفّق. السبب: ميّة بتتجمّع فوق القرص لحد ما تلاقي طريق." data-en="Gush: a delay, then a burst of flow. Cause: water pooling above the bed until it finds a path.">جوشينج (gush): تأخير في الأول وبعدها انفجار تدفّق. السبب: ميّة بتتجمّع فوق القرص لحد ما تلاقي طريق.</p><p data-ar="انسداد (choked): مفيش تدفّق أصلًا. السبب: طحنة ناعمة زيادة، جرعة كبيرة، أو نسبة فاينز عالية." data-en="Choked: no flow at all. Cause: too fine a grind, too big a dose, or a high share of fines.">انسداد (choked): مفيش تدفّق أصلًا. السبب: طحنة ناعمة زيادة، جرعة كبيرة، أو نسبة فاينز عالية.</p><p data-ar="حفر على سطح القرص (cratering): بتظهر مع تدفّق ترطيب منخفض جدًا أو عالي جدًا — الاتنين بيدّوا سطح غير متساوي." data-en="Cratering on the puck surface: appears with very low or very high pre-infusion flow — both leave an uneven surface.">حفر على سطح القرص (cratering): بتظهر مع تدفّق ترطيب منخفض جدًا أو عالي جدًا — الاتنين بيدّوا سطح غير متساوي.</p></div>
+<div class="box b-why"><h4 data-ar="ليه بنعملها" data-en="Why the step exists">ليه بنعملها</h4><p data-ar="لأن كل عطل ليه بصمة: شكل التدفّق + شكل القرص + الطعم. التلاتة مع بعض بيقولوك السبب، مش التخمين." data-en="Because every fault has a signature: flow shape, puck shape, taste. The three together name the cause instead of guessing.">لأن كل عطل ليه بصمة: شكل التدفّق + شكل القرص + الطعم. التلاتة مع بعض بيقولوك السبب، مش التخمين.</p></div>
+<div class="box b-no"><h4 data-ar="من غيرها" data-en="Without it">من غيرها</h4><p data-ar="لو بصّيت على الطعم بس، هتعدّل الطحنة في كل اتجاه وانت مش عارف السبب — وده اللي بيخلي الضبط يلف في مكانه." data-en="Look at taste alone and you will move the grind in every direction without knowing why, which is what makes dialling in go in circles.">لو بصّيت على الطعم بس، هتعدّل الطحنة في كل اتجاه وانت مش عارف السبب — وده اللي بيخلي الضبط يلف في مكانه.</p></div>
+</div>
+<div class="chips"><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — Ribes/Decent" data-en="Documented — Ribes/Decent">مسجّل — Ribes/Decent</span></span><span class="ev ev-doc"><i>✓</i><span data-ar="مسجّل — Smrke 2024" data-en="Documented — Smrke 2024">مسجّل — Smrke 2024</span></span></div>
+<div class="srcs"><span data-ar="المصادر:" data-en="Sources:">المصادر:</span><ul><li data-ar="Ribes / Decent Espresso 2026 — حفر السطح مع تدفّق ترطيب أقل من ١ مل/ث أو أعلى من ٥ مل/ث." data-en="Ribes / Decent Espresso 2026 — surface cratering below 1 mL/s or above 5 mL/s pre-infusion flow.">Ribes / Decent Espresso 2026 — حفر السطح مع تدفّق ترطيب أقل من ١ مل/ث أو أعلى من ٥ مل/ث.</li><li data-ar="Smrke 2024 — الفاينز والنفاذية والاستخلاص غير المتساوي." data-en="Smrke 2024 — fines, permeability and uneven extraction.">Smrke 2024 — الفاينز والنفاذية والاستخلاص غير المتساوي.</li></ul></div>
+</section>
+<section class="act reveal" id="disagree">
+  <div class="act-n"><span class="num">07</span></div>
+  <h2 data-ar="اللي المصادر مش متفقة عليه" data-en="Where the sources disagree">اللي المصادر مش متفقة عليه</h2>
+  <div class="dis"><h4 data-ar="٩ بار مش رقم مبني على اختبار موثّق." data-en="9 bar is not a number built on documented testing.">٩ بار مش رقم مبني على اختبار موثّق.</h4><p data-ar="جاي من مقاس سوستة رافعة الأربعينات (جاجيا)، وFAEMA E61 نقلته بمضخة سنة ١٩٦١. اللي في الأدبيات: انحراف التدفّق عن الخطية عند حوالي ٥–٧ بار (Petracco &amp; Suggi Liverani ١٩٩٣)، مش ٩." data-en="It comes from the spring size of 1940s levers (Gaggia); FAEMA&#x27;s E61 copied it with a pump in 1961. The literature puts the departure from linear flow near 5-7 bar (Petracco &amp; Suggi Liverani 1993), not 9.">جاي من مقاس سوستة رافعة الأربعينات (جاجيا)، وFAEMA E61 نقلته بمضخة سنة ١٩٦١. اللي في الأدبيات: انحراف التدفّق عن الخطية عند حوالي ٥–٧ بار (Petracco &amp; Suggi Liverani ١٩٩٣)، مش ٩.</p></div><div class="dis"><h4 data-ar="الضغط الأمثل في النطاق العملي." data-en="The optimum pressure in the working range.">الضغط الأمثل في النطاق العملي.</h4><p data-ar="في قياس ٢٠٢٦ التدفّق بيثبت من ٧ لـ١١ بار. وفرضية إن ٩.٥ بار بداية انضغاط تاني هي فرضية صاحبها نفسه بيقول عليها «مفيش دليل»." data-en="In the 2026 data flow plateaus from 7 to 11 bar. The idea that 9.5 bar marks secondary compression is a hypothesis whose own author says has no evidence behind it.">في قياس ٢٠٢٦ التدفّق بيثبت من ٧ لـ١١ بار. وفرضية إن ٩.٥ بار بداية انضغاط تاني هي فرضية صاحبها نفسه بيقول عليها «مفيش دليل».</p></div><div class="dis"><h4 data-ar="الترطيب: بيحسّن الاستخلاص ولا بينظّم التدفّق بس؟" data-en="Pre-infusion: does it improve extraction, or only steady the flow?">الترطيب: بيحسّن الاستخلاص ولا بينظّم التدفّق بس؟</h4><p data-ar="اللي متأكدين منه: ترطيب متساوي بيقلل القنوات وبيوحّد الحرارة. اللي مش محسوم: هل ده لوحده بيرفع نسبة الاستخلاص." data-en="What is established: even wetting reduces channelling and evens temperature. What is not settled: whether that alone raises extraction yield.">اللي متأكدين منه: ترطيب متساوي بيقلل القنوات وبيوحّد الحرارة. اللي مش محسوم: هل ده لوحده بيرفع نسبة الاستخلاص.</p></div><div class="dis"><h4 data-ar="الانتفاخ: ١٥% في أول ٣٠ ثانية، ولا مفيش انتفاخ ملحوظ؟" data-en="Swelling: 15% in the first 30 s, or no measurable swelling?">الانتفاخ: ١٥% في أول ٣٠ ثانية، ولا مفيش انتفاخ ملحوظ؟</h4><p data-ar="دراستين بيتناقضوا في نفس السؤال، وواحدة منهم بتقول مفيش تغيير ملحوظ من ٣٠ ثانية لـ٥ دقايق." data-en="Two studies contradict each other on the same question, one finding no significant change from 30 s to 5 min.">دراستين بيتناقضوا في نفس السؤال، وواحدة منهم بتقول مفيش تغيير ملحوظ من ٣٠ ثانية لـ٥ دقايق.</p></div><div class="dis"><h4 data-ar="أرقام SCA إرشاد مش قانون." data-en="SCA numbers are guidance, not law.">أرقام SCA إرشاد مش قانون.</h4><p data-ar="٩٠.٥–٩٦.١°م، ٩–١٠ بار، ٢٠–٣٠ ثانية، ١:١.٥–١:٢.٥ — والأرقام دي نفسها جاية من استبيان ٢٧٥ باريستا سنة ٢٠١٧، مش من تجربة مضبوطة." data-en="90.5-96.1 C, 9-10 bar, 20-30 s, 1:1.5-1:2.5 — and those figures come from a 2017 survey of 275 baristas, not a controlled trial.">٩٠.٥–٩٦.١°م، ٩–١٠ بار، ٢٠–٣٠ ثانية، ١:١.٥–١:٢.٥ — والأرقام دي نفسها جاية من استبيان ٢٧٥ باريستا سنة ٢٠١٧، مش من تجربة مضبوطة.</p></div>
+</section>
+<section class="act reveal" id="practice">
+  <div class="act-n"><span class="num">08</span></div>
+  <h2 data-ar="تلات تجارب تعملها بنفسك" data-en="Three experiments you run yourself">تلات تجارب تعملها بنفسك</h2>
+  <div class="pr"><span class="pnum">١</span><div><h4 data-ar="غيّر الترطيب بس" data-en="Change pre-infusion only">غيّر الترطيب بس</h4><p data-ar="نفس الجرعة والطحنة والحرارة. جرّب ٣ ترطيبات: بدون، ٥ ثواني، ١٠ ثواني. سجّل زمن أول قطرة والوزن عند ٢٥ ثانية." data-en="Same dose, grind and temperature. Try three: none, 5 s, 10 s. Record time to first drop and weight at 25 s.">نفس الجرعة والطحنة والحرارة. جرّب ٣ ترطيبات: بدون، ٥ ثواني، ١٠ ثواني. سجّل زمن أول قطرة والوزن عند ٢٥ ثانية.</p></div></div><div class="pr"><span class="pnum">٢</span><div><h4 data-ar="غيّر الضغط بس" data-en="Change pressure only">غيّر الضغط بس</h4><p data-ar="٦ بار مقابل ٩ بار بنفس كل حاجة. لو الطعم قريب، يبقى الضغط مش المتغيّر اللي تستحق تلف حوله." data-en="6 bar against 9 bar with everything else fixed. If the taste is close, pressure is not the variable worth circling.">٦ بار مقابل ٩ بار بنفس كل حاجة. لو الطعم قريب، يبقى الضغط مش المتغيّر اللي تستحق تلف حوله.</p></div></div><div class="pr"><span class="pnum">٣</span><div><h4 data-ar="غيّر الطحنة بس" data-en="Change grind only">غيّر الطحنة بس</h4><p data-ar="درجة أنعم ودرجة أخشن، ونفس الناتج بالوزن. الفرق في الزمن هو اللي بيتعلّم منه." data-en="One step finer and one coarser, same yield by weight. The difference in time is the lesson.">درجة أنعم ودرجة أخشن، ونفس الناتج بالوزن. الفرق في الزمن هو اللي بيتعلّم منه.</p></div></div>
+  <div class="note"><p data-ar="القاعدة الوحيدة: متغيّر واحد كل مرة. لو غيّرت اتنين، مش هتعرف أي واحد عمل الفرق — والدرس كله بيتكلم عن السبب."
+    data-en="The only rule: one variable at a time. Change two and you cannot tell which one made the difference — and this whole lesson is about cause.">القاعدة الوحيدة: متغيّر واحد كل مرة. لو غيّرت اتنين، مش هتعرف أي واحد عمل الفرق — والدرس كله بيتكلم عن السبب.</p></div>
+</section>
+</div></main>
+
+<footer><div class="wrap">
+  <h3 style="color:var(--gold);font-size:.95rem;margin:0 0 8px" data-ar="المصادر — كلها اتقرأت قبل ما تتكتب" data-en="Sources — all read before being written">المصادر — كلها اتقرأت قبل ما تتكتب</h3>
+  <ul><li><span data-ar="Gagné، «A Study of Espresso Puck Resistance and How Puck Preparation Affects it»، Coffee ad Astra، ١٦ يناير ٢٠٢١" data-en="Gagne, &quot;A Study of Espresso Puck Resistance and How Puck Preparation Affects it&quot;, Coffee ad Astra, 16 Jan 2021">Gagné، «A Study of Espresso Puck Resistance and How Puck Preparation Affects it»، Coffee ad Astra، ١٦ يناير ٢٠٢١</span><br><a href="https://coffeeadastra.com/2021/01/16/a-study-of-espresso-puck-resistance-and-how-puck-preparation-affects-it/" target="_blank" rel="noopener">https://coffeeadastra.com/2021/01/16/a-study-of-espresso-puck-resistance-and-how-puck-preparation-affects-it/</a></li><li><span data-ar="Smrke، Eiermann، Yeretzian، «The role of fines in espresso extraction dynamics»، Scientific Reports، ٧ مارس ٢٠٢٤" data-en="Smrke, Eiermann, Yeretzian, &quot;The role of fines in espresso extraction dynamics&quot;, Scientific Reports, 7 Mar 2024">Smrke، Eiermann، Yeretzian، «The role of fines in espresso extraction dynamics»، Scientific Reports، ٧ مارس ٢٠٢٤</span><br><a href="https://www.nature.com/articles/s41598-024-55831-x" target="_blank" rel="noopener">https://www.nature.com/articles/s41598-024-55831-x</a></li><li><span data-ar="«Dynamics of liquid infiltration into an espresso bed using time-resolved micro-computed tomography»، Physics of Fluids 37(1)، ٢٠٢٥" data-en="&quot;Dynamics of liquid infiltration into an espresso bed using time-resolved micro-computed tomography&quot;, Physics of Fluids 37(1), 2025">«Dynamics of liquid infiltration into an espresso bed using time-resolved micro-computed tomography»، Physics of Fluids 37(1)، ٢٠٢٥</span><br><a href="https://pubs.aip.org/aip/pof/article/37/1/013383/3332668/Dynamics-of-liquid-infiltration-into-an-espresso" target="_blank" rel="noopener">https://pubs.aip.org/aip/pof/article/37/1/013383/3332668/Dynamics-of-liquid-infiltration-into-an-espresso</a></li><li><span data-ar="Ribes / Decent Espresso، «Preinfusion: basic principles, preinfusion on a Decent, and PCT ratio»، ١٣ أغسطس ٢٠٢٦" data-en="Ribes / Decent Espresso, &quot;Preinfusion: basic principles, preinfusion on a Decent, and PCT ratio&quot;, 13 Aug 2026">Ribes / Decent Espresso، «Preinfusion: basic principles, preinfusion on a Decent, and PCT ratio»، ١٣ أغسطس ٢٠٢٦</span><br><a href="https://decentespresso.com/docs/preinfusion_basic_principles_preinfusion_on_a_decent_and_pct_ratio" target="_blank" rel="noopener">https://decentespresso.com/docs/preinfusion_basic_principles_preinfusion_on_a_decent_and_pct_ratio</a></li><li><span data-ar="Decent Espresso، «The nine bar question»، ٢٥ أغسطس ٢٠٢٦ (فيه بيانات Waszkiewicz et al. ٢٠٢٦)" data-en="Decent Espresso, &quot;The nine bar question&quot;, 25 Aug 2026 (carrying Waszkiewicz et al. 2026 data)">Decent Espresso، «The nine bar question»، ٢٥ أغسطس ٢٠٢٦ (فيه بيانات Waszkiewicz et al. ٢٠٢٦)</span><br><a href="https://decentespresso.com/blog/the_nine_bar_question" target="_blank" rel="noopener">https://decentespresso.com/blog/the_nine_bar_question</a></li><li><span data-ar="«A model for the permeability of coffee pucks validated using X-ray computed micro-tomography»، Royal Society Open Science 13(4)، ٢٠٢٦" data-en="&quot;A model for the permeability of coffee pucks validated using X-ray computed micro-tomography&quot;, Royal Society Open Science 13(4), 2026">«A model for the permeability of coffee pucks validated using X-ray computed micro-tomography»، Royal Society Open Science 13(4)، ٢٠٢٦</span><br><a href="https://royalsocietypublishing.org/rsos/article/13/4/252031/481206/A-model-for-the-permeability-of-coffee-pucks" target="_blank" rel="noopener">https://royalsocietypublishing.org/rsos/article/13/4/252031/481206/A-model-for-the-permeability-of-coffee-pucks</a></li></ul>
+  <p style="margin-top:14px" data-ar="الدرس ده جزء من أكاديمية الأيادي البيضاء. الصور والأرقام مرجعها المستودع وCREDITS.md." data-en="This lesson is part of White Hands Academy. Images and figures are credited in the repository and CREDITS.md.">الدرس ده جزء من أكاديمية الأيادي البيضاء. الصور والأرقام مرجعها المستودع وCREDITS.md.</p>
+  <p><a href="espresso-lab.html" data-ar="الدرس الأول: الإسبريسو والمعمل" data-en="Lesson one: espresso and the lab">الدرس الأول: الإسبريسو والمعمل</a> · <a href="curriculum.html" data-ar="خطة الوحدات" data-en="Curriculum">خطة الوحدات</a></p>
+</div></footer>
+
+<script>
+(function(){
+  var lang='ar';
+  function setLang(l){
+    lang=l;
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      var v=el.getAttribute('data-'+l); if(v!==null) el.textContent=v;
+    });
+    var b=document.getElementById('langBtn'); if(b) b.textContent=(l==='ar'?'English':'العربي');
+    try{localStorage.setItem('wha_lang',l);}catch(e){}
+  }
+  window.toggleLang=function(){ setLang(lang==='ar'?'en':'ar'); };
+  try{ var s=localStorage.getItem('wha_lang'); if(s==='en') setLang('en'); }catch(e){}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  var pr=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    pr.style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
