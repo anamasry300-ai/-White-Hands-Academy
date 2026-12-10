@@ -46,3 +46,30 @@ the capital), Istanbul 1554 (coffeehouses as public opinion), Venice (the first 
 sources disagree), London 1652-1675 (penny universities, the royal ban), Vienna 1683
 (the siege and the legend), Java 1696, Brazil 1727, Bezzera 1901, Gaggia 1948,
 third wave, today. Each needs a hook, not a date.
+
+## Episodes (YouTube): 3-4 adjacent scenes per episode
+
+The channel is @luccaacademy. Every scene carries an `ep` field (episode number)
+and every episode needs a title, a complete arc (open with the hook, close on a
+turn), and a 60-90 second runtime. Scene data therefore groups like this:
+
+| Episode | Scenes | Arc |
+|---|---|---|
+| 1. A goat, a boy, a fire | 1-4 (Kafa) | discovery -> the first cup |
+| 2. The night that changed a city | 5-8 (Yemen, Mocha) | the drink that keeps you awake -> the port |
+| 3. Coffee becomes a crime | 9-12 (Mecca, Cairo) | the ban -> the argument that travels |
+| 4. The house of talk | 13-16 (Istanbul) | coffeehouses as public opinion |
+| 5. Europe opens a door | 17-20 (Venice, London) | the first cafes -> the royal ban |
+| 6. Sacks after the siege | 21-24 (Vienna, Java) | legend versus record -> the colony crop |
+| 7. The machine | 25-28 (Brazil, Bezzera, Gaggia) | the crop -> pressure -> crema |
+| 8. Today | 29-30 (third wave, now) | the cup you are holding |
+
+For each episode the deliverables are:
+1. `journey.html` scenes (image, one line, hook, source, ep number).
+2. An Arabic voice-over script: 60-90 seconds, written to the scenes, one
+   paragraph per scene, marked where the cut falls on a pause.
+3. A shot list for the edit: per scene, camera move (slow zoom in / pan left /
+   hold), transition (dissolve 0.6s), and the music cue.
+
+Ahmed records the voice-over; the edit is assembled from the scene images with
+slow Ken Burns moves, so the scenes must be full-bleed and high resolution.
