@@ -2364,6 +2364,7 @@ function rT(tab){
   let tabs=[
     {id:'home',ic:'🏠',ar:'الرئيسية',en:'Home'},
     {id:'curriculum',ic:'📚',ar:'المنهج',en:'Curriculum'},
+    {id:'definitions',ic:'📖',ar:'التعريفات',en:'Definitions'},
     {id:'journey',ic:'☕',ar:'رحلة القهوة',en:'Coffee Journey'},
     {id:'exams',ic:'📝',ar:'الاختبارات',en:'Exams'},
     {id:'profile',ic:'⭐',ar:'ملفي',en:'Profile'},
@@ -2375,6 +2376,7 @@ function rT(tab){
   pageTransition(()=>{
     if(curTab === 'home') $('root').innerHTML = sHome();
     else if(curTab === 'curriculum') $('root').innerHTML = sCurriculum();
+    else if(curTab === 'definitions') $('root').innerHTML = sDefinitions();
     else if(curTab === 'journey') $('root').innerHTML = sJourney();
     else if(curTab === 'exams') $('root').innerHTML = sExams();
     else if(curTab === 'profile') $('root').innerHTML = sProfile();
