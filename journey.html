@@ -60,6 +60,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 .top{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;align-items:center;gap:10px;
   padding:calc(env(safe-area-inset-top,0px) + 14px) var(--pad) 12px;
   background:linear-gradient(180deg,rgba(9,8,7,.72),rgba(9,8,7,0))}
+.brand-logo{height:26px;width:auto;display:block}
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.92rem;color:var(--cream);text-decoration:none}
 .bean{width:15px;height:21px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg);flex:0 0 auto}
 .top .sp{flex:1}
@@ -115,6 +116,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
   background:radial-gradient(120% 80% at 50% 0%,#2a2015 0%,#0b0a09 68%);transition:opacity .6s,visibility .6s}
 .intro.gone{opacity:0;visibility:hidden}
 .intro-in{max-width:560px}
+.intro-logo{height:34px;width:auto;display:block;margin:0 auto 18px}
 .intro .k{font-size:.74rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
 .intro h1{font-size:clamp(2rem,8.6vw,3.4rem);line-height:1.16;margin:14px 0 12px;font-weight:900;
   background:linear-gradient(180deg,#fff 15%,#e7cf9a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -130,7 +132,8 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 
 <div class="intro" id="intro">
   <div class="intro-in">
-    <div class="k" data-ar="أكاديمية لوكا · رحلة القهوة" data-en="Lucca Academy · The coffee journey">أكاديمية لوكا · رحلة القهوة</div>
+    <img class="intro-logo" src="images/logo/lucca-academy-light.svg" alt="Lucca Academy" height="34">
+    <div class="k" data-ar="رحلة القهوة" data-en="The coffee journey">رحلة القهوة</div>
     <h1 data-ar="حكاية تبدأ بشجرة" data-en="A story that starts with a tree">حكاية تبدأ بشجرة</h1>
     <p data-ar="مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة."
        data-en="One scene after another: from an Ethiopian slope to the port of Mocha. Swipe, or tap Next, and walk with the bean step by step.">مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة.</p>
@@ -140,7 +143,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 </div>
 
 <div class="top">
-  <a class="brand" href="index.html"><span class="bean"></span><span data-ar="لوكا" data-en="Lucca">لوكا</span></a>
+  <a class="brand" href="index.html"><img class="brand-logo" src="images/logo/lucca-academy-light.svg" alt="Lucca Academy — أكاديمية لوكا" height="26"></a>
   <div class="sp"></div>
   <button class="chip" id="langBtn">English</button>
 </div>

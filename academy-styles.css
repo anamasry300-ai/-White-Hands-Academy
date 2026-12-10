@@ -2818,3 +2818,8 @@ html[lang="en"] .def-conf{border-right:0;border-left:3px solid var(--accent)}
   .def-line{font-size:.92rem}
   .def-more,.def-conf,.def-hook{font-size:.85rem}
 }
+
+/* English wordmark */
+.brand-logo,.logo-wrap .brand-logo{height:24px;width:auto;display:block}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap .brand-logo{height:30px}

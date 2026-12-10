@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 100" role="img" aria-label="Lucca Academy">
+  <defs>
+    <linearGradient id="bean" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8c070"/><stop offset="1" stop-color="#a87c28"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(44 50) rotate(-12)">
+    <ellipse rx="17" ry="25" fill="url(#bean)"/>
+    <path d="M0 -25 C 9 -14, -9 14, 0 25" fill="none" stroke="#6b4a1e" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <text x="86" y="47" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="1.2" fill="#14161c">LUCCA</text>
+  <text x="88" y="74" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="6.4" fill="#a87c28">ACADEMY</text>
+</svg>
