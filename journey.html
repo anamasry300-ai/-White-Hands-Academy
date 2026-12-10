@@ -32,7 +32,22 @@ html[lang="en"] .scene{direction:ltr}
 .scene .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);
   transition:transform 9s linear;background:#171310}
 .scene.on .art{transform:scale(1)}
-.scene.teaser .cap{bottom:auto;top:46%;transform:translateY(-50%);padding-bottom:0}
+.scene.teaser .scrim{background:linear-gradient(180deg,rgba(9,8,7,.86) 0%,rgba(9,8,7,.7) 38%,rgba(9,8,7,.92) 100%)}
+.endcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 86px) var(--pad) calc(env(safe-area-inset-bottom,0px) + 116px)}
+.endlogo{height:clamp(34px,9vw,46px);width:auto;display:block;margin-bottom:2px}
+.endcard .ek{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+html[lang="ar"] .endcard .ek{letter-spacing:.02em;font-size:.82rem;text-transform:none}
+.endcard h2{margin:0;font-size:clamp(1.9rem,7.4vw,2.9rem);font-weight:900;line-height:1.2;
+  background:linear-gradient(180deg,#fff 15%,#e7cf9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.endcard .etext{margin:0;max-width:34rem;font-size:clamp(.98rem,3.7vw,1.12rem);line-height:1.7;color:rgba(243,236,225,.8)}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1c1405;font-weight:900;
+  padding:13px 24px;border-radius:99px;box-shadow:0 12px 36px rgba(210,171,78,.28)}
+.btn-line{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(243,236,225,.24);border-radius:99px;
+  padding:13px 22px;font-weight:800;font-size:.9rem;color:var(--cream);text-decoration:none;background:rgba(20,17,14,.5)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.endcard .esrc{max-width:32rem;font-size:.72rem;line-height:1.65;color:rgba(243,236,225,.5);margin-top:4px}
 .scrim{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(9,8,7,.62) 0%,rgba(9,8,7,.06) 30%,rgba(9,8,7,.42) 58%,rgba(9,8,7,.93) 88%,#0b0a09 100%)}
 .cap{position:absolute;inset-inline:0;bottom:0;padding:0 var(--pad) 140px;max-width:860px;margin:0 auto}
@@ -254,10 +269,18 @@ function build(){
   var h='';
   SCN.forEach(function(s,k){
     h+='<figure class="scene'+(s.teaser?' teaser':'')+'" data-k="'+k+'">';
-    if(s.teaser){h+='<div class="art" style="background:radial-gradient(120% 90% at 50% 20%,#2a2015,#0b0a09 70%)"></div>';}
+    if(s.teaser){h+='<img class="art" src="images/journey/08-mocha.jpg" alt="" loading="lazy" decoding="async">';}
     else{h+='<img class="art" src="images/journey/'+s.img+'" alt="" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';}
     h+='<div class="scrim"></div>';
     if(s.ev){var m=MARK[s.ev];h+='<div class="badge b-'+s.ev+'"><i></i>'+T({ar:m.ar,en:m.en})+'</div>';}
+    if(s.teaser){
+      h+='<div class="endcard"><img class="endlogo" src="images/logo/lucca-academy-light.svg" alt="Lucca Academy">'
+       +'<div class="ek">'+T(s.place)+'</div><h2>'+T(s.yr)+'</h2><p class="etext">'+T(s.line)+'</p>'
+       +'<div class="endbtns"><button type="button" class="btn-gold" id="restart">'+(lang==='ar'?'ابدأ من الأول':'Start over')+'</button>'
+       +'<a class="btn-line" href="espresso-why.html">'+(lang==='ar'?'شوف درس الإسبريسو':'See the espresso lesson')+'</a></div>'
+       +'<div class="esrc">'+T(s.src)+'</div></div>';
+      h+='</figure>';return;
+    }
     h+='<figcaption class="cap"><div class="place"><span>'+T(s.place)+'</span> <span class="yr">'+T(s.yr)+'</span></div>';
     h+='<p class="line">'+T(s.line)+'</p>';
     if(s.url){h+='<button class="src-btn" type="button">'+(lang==='ar'?'المصدر':'Source')+'</button><div class="src">'+T(s.src)+' <a href="'+s.url+'" target="_blank" rel="noopener">'+T(s.sl)+'</a></div>';}
@@ -269,6 +292,8 @@ function build(){
   document.getElementById('stops').innerHTML=st;
   var ti='';for(var j=0;j<SCN.length-1;j++){ti+='<b></b>'}
   document.getElementById('ties').innerHTML=ti;
+  var rb=document.getElementById('restart');
+  if(rb)rb.addEventListener('click',function(){i=0;paint();document.getElementById('intro').classList.add('gone')});
   track.querySelectorAll('.src-btn').forEach(function(b){
     b.addEventListener('click',function(){b.nextElementSibling.classList.toggle('open')});
   });
