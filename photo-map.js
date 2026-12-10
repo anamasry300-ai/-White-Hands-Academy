@@ -1,4 +1,4 @@
-/* Photo placement for White Hands Academy.
+/* Photo placement for Lucca Academy.
    Every photograph here is the owner's own generated image, stored in images/opt/
    as a compressed copy for phones. Hero images are photographs; infographic images
    (charts, maps, timelines) are shown inline at full width where their text is readable. */

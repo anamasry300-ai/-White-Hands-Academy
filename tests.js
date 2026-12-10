@@ -1,4 +1,4 @@
-/* Minimal test suite for White Hands Academy (no framework) */
+/* Minimal test suite for Lucca Academy (no framework) */
 const vm = require('vm');
 const fs = require('fs');
 const path = require('path');
@@ -152,8 +152,8 @@ function main() {
   appended = [];
   vm.runInContext('setLang("ar"); showCertificate("A",0); setLang("en"); showCertificate("A",0); setLang("ar"); showExamCertificate(); setLang("en"); showExamCertificate();', ctx);
   const certHtml = appended.map(x => x.innerHTML || '').join('\n');
-  check(/Certificate of Completion issued by White Hands Academy/.test(certHtml), 'module cert has "issued by White Hands Academy"');
-  check(/شهادة إتمام صادرة عن أكاديمية الأيادي البيضاء/.test(certHtml), 'module cert Arabic issuer');
+  check(/Certificate of Completion issued by Lucca Academy/.test(certHtml), 'module cert has "issued by Lucca Academy"');
+  check(/شهادة إتمام صادرة عن أكاديمية لوكا/.test(certHtml), 'module cert Arabic issuer');
   check(!/SCA international barista training standards/.test(certHtml), 'no SCA alignment claim in cert');
   check(!/Aligned with SCA/.test(certHtml), 'no "Aligned with SCA" in cert');
   check(/Certificate of Completion/.test(certHtml), 'exam cert still "Certificate of Completion"');

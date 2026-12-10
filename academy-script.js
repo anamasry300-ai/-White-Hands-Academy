@@ -1,4 +1,4 @@
-/* ===== WHITE HANDS ACADEMY ===== */
+/* ===== LUCCA ACADEMY ===== */
 
 let lang = 'ar';
 let curTab = '';
@@ -651,7 +651,7 @@ L['A1-0'] = {
   </div>
 </div>
 </div>
-<p style="margin-top:10px">طوال رحلتك في أكاديمية الأيادي البيضاء، رح تتعلم ليه الفرق بين النوعين مش مجرد فرق في السعر — هو فرق في كل حاجة: الزراعة، المعالجة، التحميص، التحضير، والتذوق.</p>
+<p style="margin-top:10px">طوال رحلتك في أكاديمية لوكا، رح تتعلم ليه الفرق بين النوعين مش مجرد فرق في السعر — هو فرق في كل حاجة: الزراعة، المعالجة، التحميص، التحضير، والتذوق.</p>
 `,
   en: `
 <div class="img-c"><img src="${photo('coffee_story')}" alt="" loading="lazy"><div class="cap">📜 Coffee's Journey Through History — From Ethiopia to the World</div></div>
@@ -684,7 +684,7 @@ L['A1-0'] = {
   </div>
 </div>
 </div>
-<p style="margin-top:10px">Throughout your journey in White Hands Academy, you'll learn why the difference between these two is not just about price — it's about everything: farming, processing, roasting, brewing, and tasting.</p>
+<p style="margin-top:10px">Throughout your journey in Lucca Academy, you'll learn why the difference between these two is not just about price — it's about everything: farming, processing, roasting, brewing, and tasting.</p>
 `
 };
 
@@ -2435,7 +2435,7 @@ function sHome(){
     '<div class="hero-media" style="background-image:url('+imgPath('barista')+')"></div>' +
     '<div class="hero-glow"></div>' +
     '<p class="hero-eyebrow">'+__({ar:'قهوة مختصة • تدريب عملي • تقييم حسي',en:'Specialty Coffee • Hands-on Training • Sensory Evaluation'})+'</p>' +
-    '<h2>'+__({ar:'أكاديمية الأيادي البيضاء',en:'White Hands Academy'})+'</h2>' +
+    '<h2>'+__({ar:'أكاديمية لوكا',en:'Lucca Academy'})+'</h2>' +
     '<div class="gold-divider"></div>' +
     '<p>'+__({ar:'منصة عربية لتعلّم القهوة المختصة خطوة بخطوة — من أصل الحبّة وعلومها إلى التحضير والتذوّق وإدارة المقهى. المحتوى مبنيّ على معايير SCA العالمية.',en:'An Arabic-first platform for learning specialty coffee step by step — from bean origin and science through brewing, sensory evaluation and cafe management. Content is built on global SCA standards.'})+'</p>' +
     '<div class="hero-ctas">' +
@@ -2520,7 +2520,7 @@ function sHome(){
     }).join('') + '</ul></details></section>';
 
   h += '<footer class="site-footer">' +
-    '<div class="sf-brand"><strong>'+__({ar:'أكاديمية أيادي البيضاء',en:'White Hands Academy'})+'</strong>' +
+    '<div class="sf-brand"><strong>'+__({ar:'أكاديمية أيادي البيضاء',en:'Lucca Academy'})+'</strong>' +
     '<span>'+__({ar:'منصة تعليمية في القهوة المختصة — من البداية إلى الاحتراف.',en:'A specialty-coffee education platform — from start to mastery.'})+'</span></div>' +
     '<nav class="sf-links">' +
       '<button onclick="rT(\'home\')">'+__({ar:'الرئيسية',en:'Home'})+'</button>' +
@@ -2884,10 +2884,10 @@ function showExamCertificate(){
   let lv = LV[curExamLevel];
   let date = new Date();
   let dStr = date.toLocaleDateString(lang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'long',day:'numeric'});
-  let name = __({ar:'طالب أكاديمية الأيادي البيضاء',en:'White Hands Academy Student'});
+  let name = __({ar:'طالب أكاديمية لوكا',en:'Lucca Academy Student'});
   let ov = document.createElement('div');
   ov.className = 'cert-overlay';
-  ov.innerHTML = '<div class="cert-card glass-gold gradient-border"><div class="cert-badge">أكاديمية الأيادي البيضاء<br><small>White Hands Academy</small></div>' +
+  ov.innerHTML = '<div class="cert-card glass-gold gradient-border"><div class="cert-badge">أكاديمية لوكا<br><small>Lucca Academy</small></div>' +
     '<div class="cert-gold-line"></div>' +
     '<div class="cert-icon floating">' + lv.ic + '</div>' +
     '<h2>' + __({ar:'شهادة إتمام',en:'Certificate of Completion'}) + '</h2>' +
@@ -2912,15 +2912,15 @@ function showCertificate(level, mi){
   let dStr = date.toLocaleDateString(lang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'long',day:'numeric'});
   let ov = document.createElement('div');
   ov.className = 'cert-overlay';
-  ov.innerHTML = '<div class="cert-card glass-gold gradient-border"><div class="cert-badge">اكاديمية الأيادي البيضاء<br><small>White Hands Academy</small></div>' +
+  ov.innerHTML = '<div class="cert-card glass-gold gradient-border"><div class="cert-badge">أكاديمية لوكا<br><small>Lucca Academy</small></div>' +
     '<div class="cert-gold-line"></div>' +
     '<div class="cert-icon floating">' + lv.ic + '</div>' +
     '<h2>' + __({ar:'شهادة إتمام',en:'Certificate of Completion'}) + '</h2>' +
     '<p class="cert-p1">' + __({ar:'نشهد بأن',en:'This certifies that'}) + '</p>' +
-    '<div class="cert-name">' + __({ar:'طالب أكاديمية الأيادي البيضاء',en:'White Hands Academy Student'}) + '</div>' +
+    '<div class="cert-name">' + __({ar:'طالب أكاديمية لوكا',en:'Lucca Academy Student'}) + '</div>' +
     '<p class="cert-p2">' + __({ar:'قد أكمل بنجاح وحدة',en:'has successfully completed the module'}) + '</p>' +
     '<div class="cert-mod">' + lv.ic + ' ' + __(m.title) + '</div>' +
-    '<p class="cert-p3">' + __({ar:'شهادة إتمام صادرة عن أكاديمية الأيادي البيضاء',en:'Certificate of Completion issued by White Hands Academy'}) + '</p>' +
+    '<p class="cert-p3">' + __({ar:'شهادة إتمام صادرة عن أكاديمية لوكا',en:'Certificate of Completion issued by Lucca Academy'}) + '</p>' +
     '<div class="cert-gold-line"></div>' +
     '<div class="cert-foot"><div><strong>' + __({ar:'التاريخ',en:'Date'}) + '</strong><br>' + dStr + '</div><div><strong>' + __({ar:'المستوى',en:'Level'}) + '</strong><br>' + __(lv.name) + '</div><div><strong>' + __({ar:'الدروس',en:'Lessons'}) + '</strong><br>' + m.lessons.length + '</div></div>' +
     '<button class="btn btn-sm magnetic-btn" onclick="this.closest(\'.cert-overlay\').remove()">' + __({ar:'✕ إغلاق',en:'✕ Close'}) + '</button>' +
@@ -2979,11 +2979,11 @@ function sJourney(){
     {yr:'الموجة الثالثة',enYr:'Third Wave',ic:'🌊',img:'j9',
       title:{ar:'الموجة الثالثة — القهوة كفن وعلم',en:'Third Wave — Coffee as Art & Science'},
       story:[{ar:'في التسعينات، بدأت موجة جديدة في عالم القهوة. لم تعد القهوة مجرد سلعة — أصبحت منتجاً حرفياً يُقدَّر مثل النبيذ. بدأ المحمصون في تتبع مصدر البن من مزرعة واحدة، ومعاملة كل حبة بن باحترام يستحقه.',en:'In the 1990s, a new wave began in the coffee world. Coffee was no longer just a commodity — it became an artisan product appreciated like wine. Roasters began tracing beans from a single farm, treating each coffee cherry with the respect it deserves.'},
-       {ar:'دخلت أجهزة قياس TDS ومنحنيات الاستخلاص والمقاييس الرقمية إلى عالم القهوة. الباريستا أصبح عالماً يتذوق ويحلل ويبتكر. ظهرت طرق تحضير جديدة: V60، AeroPress، Chemex، Cold Brew. واليوم، أكاديمية الأيادي البيضاء تواصل هذه الرحلة.',en:'TDS meters, extraction curves, and digital scales entered the coffee world. The barista became a scientist who tastes, analyzes, and creates. New brewing methods emerged: V60, AeroPress, Chemex, Cold Brew. And today, White Hands Academy continues this journey.'}],
+       {ar:'دخلت أجهزة قياس TDS ومنحنيات الاستخلاص والمقاييس الرقمية إلى عالم القهوة. الباريستا أصبح عالماً يتذوق ويحلل ويبتكر. ظهرت طرق تحضير جديدة: V60، AeroPress، Chemex، Cold Brew. واليوم، أكاديمية لوكا تواصل هذه الرحلة.',en:'TDS meters, extraction curves, and digital scales entered the coffee world. The barista became a scientist who tastes, analyzes, and creates. New brewing methods emerged: V60, AeroPress, Chemex, Cold Brew. And today, Lucca Academy continues this journey.'}],
       facts:[{ar:'الموجة الثالثة بدأت في التسعينات',en:'Third Wave began in the 1990s'},{ar:'القهوة أصبحت مثل النبيذ في التقييم',en:'Coffee is now evaluated like wine'},{ar:'طرق تحضير جديدة غيرت كل شيء',en:'New brewing methods changed everything'}]},
     {yr:'2024',enYr:'2024',ic:'🤲',img:'j10',
-      title:{ar:'أكاديمية الأيادي البيضاء',en:'White Hands Academy'},
-      story:[{ar:'في عام 2024، انطلقت أكاديمية الأيادي البيضاء — أول منصة تعليمية عربية متكاملة لتدريب الباريستا. من البذرة إلى الفنجان، نأخذك في رحلة تعلم شاملة: 3 مستويات، 9 وحدات، عشرات الدروس التفاعلية، واختبارات تقيس مستواك.',en:'In 2024, White Hands Academy launched — the first integrated Arabic barista training platform. From seed to cup, we take you on a comprehensive learning journey: 3 levels, 9 modules, dozens of interactive lessons, and exams that measure your progress.'},
+      title:{ar:'أكاديمية لوكا',en:'Lucca Academy'},
+      story:[{ar:'في عام 2024، انطلقت أكاديمية لوكا — أول منصة تعليمية عربية متكاملة لتدريب الباريستا. من البذرة إلى الفنجان، نأخذك في رحلة تعلم شاملة: 3 مستويات، 9 وحدات، عشرات الدروس التفاعلية، واختبارات تقيس مستواك.',en:'In 2024, Lucca Academy launched — the first integrated Arabic barista training platform. From seed to cup, we take you on a comprehensive learning journey: 3 levels, 9 modules, dozens of interactive lessons, and exams that measure your progress.'},
        {ar:'رسالتنا: نشر ثقافة القهوة المختصة باللغة العربية، بمحتوى تعليمي احترافي مبنيّ على معايير SCA العالمية. نحن نؤمن أن القهوة ليست مجرد مشروب — إنها علم وفن وثقافة تستحق أن تُدرَّس بأعلى معايير الجودة.',en:'Our mission: spreading specialty coffee culture in Arabic, with professional educational content based on global SCA standards. We believe coffee is not just a drink — it is a science, an art, and a culture that deserves to be taught at the highest quality standards.'}],
       facts:[{ar:'3 مستويات — A • B • C',en:'3 Levels — A • B • C'},{ar:'محتوى مبنيّ على مراجع SCA',en:'Content based on SCA references'},{ar:'شهادات إتمام من الأكاديمية',en:'Academy completion certificates'}]}
   ];
@@ -3249,8 +3249,8 @@ function sProfile(){
 /* ===== AI Coffee Assistant ===== */
 const AI = {
   kb:[
-    {tags:['hello','hi','مرحبا','السلام','مساء','صباح','hey','سلام'],ar:'مرحباً بك في أكاديمية الأيادي البيضاء! 😊 أنا مساعد القهوة الذكي. اسألني عن أي شيء في عالم القهوة: أنواع البن، طرق التحضير، التحميص، الإسبريسو، اللاتيه، وأكثر!',en:'Welcome to White Hands Academy! 😊 I\'m your coffee assistant. Ask me anything about coffee: bean types, brewing methods, roasting, espresso, latte art, and more!'},
-    {tags:['اسم','what is your name','who are you','انت مين'],ar:'أنا 🧠 باريستا الذكي — مساعد أكاديمية الأيادي البيضاء. اقدر أساعدك في كل حاجة عن القهوة!',en:'I\'m 🧠 Barista AI — the White Hands Academy assistant. I can help you with everything about coffee!'},
+    {tags:['hello','hi','مرحبا','السلام','مساء','صباح','hey','سلام'],ar:'مرحباً بك في أكاديمية لوكا! 😊 أنا مساعد القهوة الذكي. اسألني عن أي شيء في عالم القهوة: أنواع البن، طرق التحضير، التحميص، الإسبريسو، اللاتيه، وأكثر!',en:'Welcome to Lucca Academy! 😊 I\'m your coffee assistant. Ask me anything about coffee: bean types, brewing methods, roasting, espresso, latte art, and more!'},
+    {tags:['اسم','what is your name','who are you','انت مين'],ar:'أنا 🧠 باريستا الذكي — مساعد أكاديمية لوكا. اقدر أساعدك في كل حاجة عن القهوة!',en:'I\'m 🧠 Barista AI — the Lucca Academy assistant. I can help you with everything about coffee!'},
     {tags:['arabica','ارابيكا','أرابيكا','arabic'],ar:'🌱 **البن الأرابيكا** — أشهر أنواع القهوة وأجودها. نسبة كافيين أقل (1.2-1.5%)، طعم أحلى وناعم، رائحة فواكه وزهور. تزرع في مرتفعات 600-2000 متر. أشهر الدول: إثيوبيا، كولومبيا، البرازيل، كينيا.',en:'🌱 **Arabica** — The most popular and highest quality coffee. Lower caffeine (1.2-1.5%), sweeter and smoother taste, fruity and floral aroma. Grown at 600-2000m elevation. Top origins: Ethiopia, Colombia, Brazil, Kenya.'},
     {tags:['robusta','روبوستا','رو busta'],ar:'🌰 **البن الروبوستا** — أقوى وأكثر مرارة من الأرابيكا. نسبة كافيين أعلى (2.2-2.7%)، يُزرع في المنخفضات. يُستخدم بكثرة في الإسبريسو الإيطالي والإبسو لزيادة الكريما والقوام.',en:'🌰 **Robusta** — Stronger and more bitter than Arabica. Higher caffeine (2.2-2.7%), grown at lower elevations. Widely used in Italian espresso blends for better crema and body.'},
     {tags:['espresso','إسبريسو','اسبرسو','اسبريسو','espresso shot'],ar:'☕ **الإسبريسو** — قلب القهوة المختصة. 7-9 جرام بن مطحون ناعم، 25-30 مل ماء بضغط 9 بار، حرارة 92-96°م، وقت 25-30 ثانية. النتيجة: فنجان مركز بكريما ذهبية.',en:'☕ **Espresso** — The heart of specialty coffee. 7-9g finely ground coffee, 25-30ml water at 9 bar pressure, 92-96°C, 25-30 seconds. Result: a concentrated shot with golden crema.'},
@@ -3261,10 +3261,10 @@ const AI = {
     {tags:['كافيين','caffeine','الكافيين'],ar:'⚡ **الكافيين** — المنبه الطبيعي في القهوة. الأرابيكا: 1.2-1.5% | الروبوستا: 2.2-2.7%. الإسبريسو (30مل): ~63mg كافيين. فنجان V60 (250مل): ~120-200mg. الجرعة الآمنة يومياً: حتى 400mg.',en:'⚡ **Caffeine** — Coffee\'s natural stimulant. Arabica: 1.2-1.5% | Robusta: 2.2-2.7%. Espresso (30ml): ~63mg. V60 cup (250ml): ~120-200mg. Safe daily limit: up to 400mg.'},
     {tags:['كولد برو','cold brew','كول برو','cold brew'],ar:'🧊 **الكولد برو** — القهوة الباردة المنقوعة. بن خشن + ماء بارد لمدة 12-24 ساعة في الثلاجة. طعم ناعم، حلاوة طبيعية، كافيين عالي. النسبة: 1:8 بن لماء. تقدم مع ثلج وحليب حسب الرغبة!',en:'🧊 **Cold Brew** — Cold steeped coffee. Coarse grounds + cold water for 12-24 hours in the fridge. Smooth taste, natural sweetness, high caffeine. Ratio: 1:8 coffee to water. Serve over ice!'},
     {tags:['طعم','flavor','نكهة','taste','sweet','حلو','مر','bitter','حامض','sour','fruity','فواكه'],ar:'👅 **نكهات القهوة** — تختلف حسب: أصل البن، درجة التحميص، طريقة التحضير. الفواكه والتوت ← بن إثيوبي. الشوكولاتة والمكسرات ← بن برازيلي. الزهور والياسمين ← بن كيني. الحموضة الزائدة ← تحميص فاتح أو استخلاص زائد.',en:'👅 **Coffee Flavors** — Vary by: origin, roast level, brewing method. Fruits & berries ← Ethiopian. Chocolate & nuts ← Brazilian. Floral & jasmine ← Kenyan. Excess acidity ← under-roasted or over-extracted.'},
-    {tags:['باريستا','barista','skill','مهارات'],ar:'👨‍🍳 **مهارات الباريستا** — 1) ضبط الطاحونة (Grinder Calibration) 2) توزيع البن (Distribution) 3) الضغط (Tamping) بقوة ~15kg 4) تحضير الإسبريسو 5) تبخير الحليب 6) اللاتيه آرت. أكاديمية الأيادي البيضاء بتعلمك كل ده! 💪',en:'👨‍🍳 **Barista Skills** — 1) Grinder Calibration 2) Distribution 3) Tamping (~15kg pressure) 4) Espresso pulling 5) Milk steaming 6) Latte Art. White Hands Academy teaches all of this! 💪'},
+    {tags:['باريستا','barista','skill','مهارات'],ar:'👨‍🍳 **مهارات الباريستا** — 1) ضبط الطاحونة (Grinder Calibration) 2) توزيع البن (Distribution) 3) الضغط (Tamping) بقوة ~15kg 4) تحضير الإسبريسو 5) تبخير الحليب 6) اللاتيه آرت. أكاديمية لوكا بتعلمك كل ده! 💪',en:'👨‍🍳 **Barista Skills** — 1) Grinder Calibration 2) Distribution 3) Tamping (~15kg pressure) 4) Espresso pulling 5) Milk steaming 6) Latte Art. Lucca Academy teaches all of this! 💪'},
     {tags:['طحنة','grind','grind size','ناعم','خشن','coarse'],ar:'⚙️ **الطحنة** — حجم الطحن يحدد سرعة الاستخلاص. ناعم جداً ← إبريك (Turkish). ناعم ← إسبريسو. متوسط ← V60. متوسط خشن ← Chemex. خشن ← French Press. خشن جداً ← Cold Brew.',en:'⚙️ **Grind Size** — Determines extraction speed. Extra fine ← Turkish. Fine ← Espresso. Medium ← V60. Medium-coarse ← Chemex. Coarse ← French Press. Extra coarse ← Cold Brew.'},
     {tags:['ماء','water','نسبة','ratio'],ar:'💧 **الماء** — 98% من فنجان القهوة! TDS مثالي: 150ppm (المدى المقبول 75-250ppm). كلوريد الكالسيوم والمغنيسيوم يساعدان في الاستخلاص. النسبة الذهبية: 60g بن / 1 لتر ماء (لـ V60). للإسبريسو: 1:2 (بن:ماء) = 18g بن → 36g إسبريسو.',en:'💧 **Water** — 98% of your coffee cup! Ideal TDS: 150ppm (acceptable 75-250ppm). Calcium and magnesium help extraction. Golden ratio: 60g coffee / 1L water (for V60). For espresso: 1:2 (coffee:water) = 18g → 36g espresso.'},
-    {tags:['شهادة','certificate','cert','اعتماد'],ar:'📜 **الشهادات** — أكاديمية الأيادي البيضاء تمنح شهادات إتمام لكل مستوى (A, B, C) بعد اجتياز الاختبارات. الشهادات صادرة عن الأكاديمية بعد استيفاء متطلبات كل مستوى. أظهر مهاراتك واحصل على شهادتك! 🎓',en:'📜 **Certificates** — White Hands Academy awards completion certificates for each level (A, B, C) after passing exams. Certificates are issued by the Academy upon completing its requirements. Show your skills and earn your certificate! 🎓'},
+    {tags:['شهادة','certificate','cert','اعتماد'],ar:'📜 **الشهادات** — أكاديمية لوكا تمنح شهادات إتمام لكل مستوى (A, B, C) بعد اجتياز الاختبارات. الشهادات صادرة عن الأكاديمية بعد استيفاء متطلبات كل مستوى. أظهر مهاراتك واحصل على شهادتك! 🎓',en:'📜 **Certificates** — Lucca Academy awards completion certificates for each level (A, B, C) after passing exams. Certificates are issued by the Academy upon completing its requirements. Show your skills and earn your certificate! 🎓'},
     {tags:['مستوى','level','levels','levels a','levels b','levels c'],ar:'📚 **المستويات:** A (مبتدئ): أساسيات القهوة، أصل البن، تحضير بسيط. B (متوسط): علم التحميص، الإسبريسو، اللاتيه. C (متقدم): تحكيم القهوة، كابينج، إدارة مقهى. ابدأ من A وانتقل للاحتراف!',en:'📚 **Levels:** A (Beginner): Coffee basics, bean origins, simple brewing. B (Intermediate): Roasting science, espresso, latte art. C (Advanced): Coffee judging, cupping, cafe management. Start from A and level up!'},
     {tags:['كابينج','cupping','tasting','تذوق'],ar:'🧪 **الكابينج** — التحكيم الاحترافي للقهوة. تطبيق بروتوكول SCA: تقييم الرائحة (Fragrance/Aroma)، النكهة (Flavor)، الحموضة (Acidity)، القوام (Body)، التوازن (Balance)، النهاية (Aftertaste). كل صفة من 0-10.',en:'🧪 **Cupping** — Professional coffee judging. SCA protocol: evaluate Fragrance/Aroma, Flavor, Acidity, Body, Balance, Aftertaste. Each attribute scored 0-10.'},
     {tags:['معالجة','processing','مغسول','washed','طبيعي','natural','عسل','honey'],ar:'🫘 **طرق المعالجة:** المغسول (Washed): نظيف، حموضة عالية. الطبيعي (Natural): فواكه، حلاوة، ثقل. العسل (Honey): وسط بينهم. كل طريقة بتأثر على طعم القهوة النهائي.',en:'🫘 **Processing Methods:** Washed: clean, high acidity. Natural: fruity, sweet, heavy body. Honey: in between. Each method affects the final cup taste.'},

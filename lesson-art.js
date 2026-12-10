@@ -1,4 +1,4 @@
-/* White Hands Academy — original art for lesson headers.
+/* Lucca Academy — original art for lesson headers.
    Every shape below is drawn here in code as SVG. No photographs, no third-party
    assets, nothing borrowed: the only licence involved is this repository's own.
    Each lesson key (A1-1, B2-3, …) maps deterministically to its own composition,
@@ -212,7 +212,7 @@
   function art(key, lang){
     var sc=sceneInner(key);
     var svg='<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+sc.body+'</svg>';
-    var credit=(lang==='en')?'Original illustration · White Hands Academy':'رسم أصلي · أكاديمية الأيادي البيضاء';
+    var credit=(lang==='en')?'Original illustration · Lucca Academy':'رسم أصلي · أكاديمية لوكا';
     return '<div class="ls-hero-art">'+svg+'<span class="la-credit">'+credit+'</span></div>';
   }
 
