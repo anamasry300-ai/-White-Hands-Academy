@@ -142,3 +142,24 @@ html[dir="rtl"] .ep-check{border-radius:10px 0 0 10px}
 .ep-storylink{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:.86rem;font-weight:700;
   color:var(--ep-gold,#d4a85a);text-decoration:none;border-bottom:1px solid rgba(212,168,90,.35);padding-bottom:2px}
 .ep-storylink:hover{border-bottom-color:var(--ep-gold,#d4a85a)}
+
+/* ---------- restored original journey (photos, stops, countries) ----------
+   The block was written for the dark theme; these rules make it read in both
+   themes without touching the original markup or content. */
+.jrny-restored{color:var(--text)}
+.jrny-restored .jrny-body h3{color:var(--accent-dark)}
+.jrny-restored .jrny-body p{color:var(--text-muted)}
+.jrny-restored .jrny-card{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.jrny-restored .jrny-facts{background:linear-gradient(135deg,rgba(201,168,76,.10),rgba(201,168,76,.03));border:1px solid rgba(201,168,76,.28)}
+.jrny-restored .jrny-facts-title{color:var(--accent-dark)}
+.jrny-restored .jrny-fact{color:var(--text-muted)}
+.jrny-restored .jrny-track{background:var(--border)}
+.jrny-restored .jrny-marker{background:var(--surface);color:var(--accent-dark);border:2px solid var(--accent)}
+.jrny-restored .budget-bar{background:var(--bg-warm);border:1px solid var(--border)}
+.jrny-restored .budget-lbl{color:var(--text)}
+.jrny-restored .budget-track{background:rgba(0,0,0,.08)}
+.jrny-restored .hl,.jrny-restored .ok-box{background:var(--bg-warm);border:1px solid var(--border);color:var(--text)}
+.jrny-restored .img-c .cap{color:var(--text-muted)}
+.jrny-restored h3{color:var(--text)}
+html[data-theme="dark"] .jrny-restored .jrny-body h3{color:var(--accent-light)}
+html[data-theme="dark"] .jrny-restored .budget-track{background:rgba(255,255,255,.08)}

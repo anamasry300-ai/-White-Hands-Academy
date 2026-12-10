@@ -138,7 +138,14 @@ window.sJourneyEpic = function(){
   return '<div class="ep" id="ep">'+heroHTML()+atlasHTML()+timeHTML()+mythHTML()+cultHTML()+techHTML()+passHTML()+srcAllHTML()+'</div>';
 };
 window.sJourneyLegacy = window.sJourney;
-window.sJourney = window.sJourneyEpic;
+/* The Journey tab shows the original journey first (photographs, the 11 stops,
+   producing and consuming countries) and then the Odyssey below it.
+   Nothing is removed: the epic is appended, the legacy content stays. */
+window.sJourney = function(){
+  var legacy = '';
+  try{ if(typeof window.sJourneyLegacy === 'function') legacy = window.sJourneyLegacy(); }catch(e){ legacy = ''; }
+  return (legacy ? '<div class="jrny-restored" id="jrny-restored">' + legacy + '</div>' : '') + window.sJourneyEpic();
+};
 
 /* ---------- behaviour ---------- */
 var cleanup = [];
