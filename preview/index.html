@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .track{display:flex;height:100%;will-change:transform;transition:transform .62s cubic-bezier(.22,.61,.36,1)}
 .scene{position:relative;flex:0 0 100%;margin:0;height:100%;overflow:hidden;direction:rtl}
 html[lang="en"] .scene{direction:ltr}
-.scene .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);
+.scene .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);
   transition:transform 9s linear;background:#171310}
 .scene.on .art{transform:scale(1)}
 .scene.teaser .scrim{background:linear-gradient(180deg,rgba(9,8,7,.86) 0%,rgba(9,8,7,.7) 38%,rgba(9,8,7,.92) 100%)}
@@ -39,7 +39,7 @@ html[lang="en"] .scene{direction:ltr}
 .endlogo{height:clamp(34px,9vw,46px);width:auto;display:block;margin-bottom:2px}
 .endcard .ek{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 html[lang="ar"] .endcard .ek{letter-spacing:.02em;font-size:.82rem;text-transform:none}
-.endcard h2{text-wrap:balance;margin:0;font-size:clamp(1.9rem,7.4vw,2.9rem);font-weight:900;line-height:1.2;
+.endcard h2{margin:0;font-size:clamp(1.9rem,7.4vw,2.9rem);font-weight:900;line-height:1.2;
   background:linear-gradient(180deg,#fff 15%,#e7cf9a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .endcard .etext{margin:0;max-width:34rem;font-size:clamp(.98rem,3.7vw,1.12rem);line-height:1.7;color:rgba(243,236,225,.8)}
 .endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
@@ -49,11 +49,9 @@ html[lang="ar"] .endcard .ek{letter-spacing:.02em;font-size:.82rem;text-transfor
   padding:13px 22px;font-weight:800;font-size:.9rem;color:var(--cream);text-decoration:none;background:rgba(20,17,14,.5)}
 .btn-line:hover{border-color:var(--gold);color:var(--gold)}
 .endcard .esrc{max-width:32rem;font-size:.72rem;line-height:1.65;color:rgba(243,236,225,.5);margin-top:4px}
-.scene picture{position:absolute;inset:0;display:block}
-@media (max-width:700px){.scene .art{object-position:50% 62%!important}}
 .scrim{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(9,8,7,.34) 0%,rgba(9,8,7,0) 24%,rgba(9,8,7,0) 44%,rgba(9,8,7,.5) 72%,rgba(9,8,7,.88) 100%)}
-.cap{position:absolute;inset-inline:0;bottom:0;padding:0 var(--pad) 140px;max-width:860px;margin:0 auto}
+  background:linear-gradient(180deg,rgba(9,8,7,.62) 0%,rgba(9,8,7,.06) 30%,rgba(9,8,7,.42) 58%,rgba(9,8,7,.93) 88%,#0b0a09 100%)}
+.cap{position:absolute;inset-inline:0;bottom:0;padding:0 var(--pad) 176px;max-width:860px;margin:0 auto}
 .place{display:block;font-size:.82rem;font-weight:700;letter-spacing:.02em;
   color:var(--gold);text-transform:none;margin-bottom:12px}
 html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.74rem}
@@ -67,7 +65,6 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
   border:1px solid currentColor;background:rgba(11,10,9,.45);backdrop-filter:blur(6px)}
 .badge i{font-style:normal;width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
 .b-legend{color:var(--legend)} .b-doc{color:var(--doc)}
-.b-contested{color:var(--gold)} .b-unverified{color:#b9b2a6}
 .src-btn{margin-top:16px;font-size:.74rem;font-weight:700;color:rgba(243,236,225,.72);
   border-bottom:1px solid rgba(243,236,225,.3);padding:0 0 2px}
 .src{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease,margin .3s ease;
@@ -78,7 +75,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 /* ---------- top bar ---------- */
 .top{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;align-items:center;gap:10px;
   padding:calc(env(safe-area-inset-top,0px) + 14px) var(--pad) 12px;
-  background:linear-gradient(180deg,rgba(9,8,7,.42),rgba(9,8,7,0))}
+  background:linear-gradient(180deg,rgba(9,8,7,.72),rgba(9,8,7,0))}
 .brand-logo{height:26px;width:auto;display:block}
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.92rem;color:var(--cream);text-decoration:none}
 .bean{width:15px;height:21px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg);flex:0 0 auto}
@@ -103,14 +100,10 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 
 /* ---------- rail ---------- */
 .rail{position:fixed;inset-inline:0;bottom:0;z-index:25;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 16px);
-  background:linear-gradient(0deg,rgba(9,8,7,.8),rgba(9,8,7,.32) 60%,rgba(9,8,7,0))}
+  background:linear-gradient(0deg,rgba(9,8,7,.92),rgba(9,8,7,.55) 60%,rgba(9,8,7,0))}
 .stations{display:flex;justify-content:space-between;font-size:.66rem;font-weight:800;color:rgba(243,236,225,.5);
   letter-spacing:.06em;margin-bottom:7px}
 .stations b{color:var(--gold);font-weight:800}
-.chaps{display:flex;font-size:.55rem;font-weight:800;color:rgba(243,236,225,.42);margin-bottom:8px;letter-spacing:0}
-.chaps b{flex:1;padding:0 2px;text-align:center;white-space:nowrap;overflow:hidden;border-inline-start:1px solid rgba(243,236,225,.14);transition:color .3s}
-.chaps b:first-child{border-inline-start:0}
-.chaps b.on{color:var(--gold)}
 .trackline{position:relative;height:3px;border-radius:3px;background:rgba(243,236,225,.16);overflow:visible}
 .trackline .fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:3px;
   background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .55s cubic-bezier(.22,.61,.36,1)}
@@ -127,7 +120,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 .navbtn:disabled{opacity:.35;cursor:default}
 .navbtn.gold{background:var(--gold);color:#1c1405;border-color:transparent}
 .count{direction:ltr;unicode-bidi:isolate;margin-inline-start:auto;font-size:.74rem;font-weight:800;color:rgba(243,236,225,.6);font-variant-numeric:tabular-nums}
-.hint{position:fixed;inset-inline-end:calc(var(--pad) + 4px);bottom:calc(env(safe-area-inset-bottom,0px) + 152px);z-index:24;
+.hint{position:fixed;inset-inline-end:calc(var(--pad) + 4px);bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:24;
   font-size:.7rem;font-weight:700;color:rgba(243,236,225,.7);display:flex;align-items:center;gap:6px;
   transition:opacity .5s;pointer-events:none}
 .hint.gone{opacity:0}
@@ -147,7 +140,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 .intro .go{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1c1405;font-weight:900;
   padding:15px 30px;border-radius:99px;box-shadow:0 14px 44px rgba(210,171,78,.3)}
 .intro .meta{margin-top:18px;font-size:.72rem;color:rgba(243,236,225,.45);font-weight:700}
-@media (max-width:420px){.cap{padding-bottom:124px}}
+@media (max-width:420px){.cap{padding-bottom:170px}}
 @media (prefers-reduced-motion:reduce){.track{transition:none}.scene .art{transition:none;transform:none}.mhalo{animation:none}}
 </style>
 </head>
@@ -161,7 +154,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
     <p data-ar="مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة."
        data-en="One scene after another: from an Ethiopian slope to the port of Mocha. Swipe, or tap Next, and walk with the bean step by step.">مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة.</p>
     <button class="go" id="go"><span data-ar="ابدأ الرحلة" data-en="Start the journey">ابدأ الرحلة</span> <b id="goArrow">←</b></button>
-    <div class="meta" id="meta"></div>
+    <div class="meta" data-ar="٩ مشاهد · المحطتان الأولى والثانية: إثيوبيا ثم اليمن" data-en="9 scenes · first two stations: Ethiopia, then Yemen">٩ مشاهد · المحطتان الأولى والثانية: إثيوبيا ثم اليمن</div>
   </div>
 </div>
 
@@ -179,9 +172,12 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
     <rect width="200" height="150" fill="url(#sea)"/>
     <path class="mland" d="M30 10.5 L36.7 22.5 L50 42.5 L60 62.5 L70 75 L76.7 83.5 L86.7 91 L100 102 L113.3 105 L133.3 102.5 L153.3 101 L170 110 L200 150 L0 150 L0 10.5 Z"/>
     <path class="mland" d="M30 10.5 L45.7 13 L61.3 32.5 L73.3 52.5 L86.7 67.5 L103.3 85 L113.3 96 L140 92.5 L160 85 L180 72.5 L193.3 50 L190 32.5 L173.3 28.5 L153.3 32.5 L140 50 L136.7 9 L140 0 L30 0 Z"/>
-    <path class="mroute" d="M52 123.5 Q80 108 106.7 83.5 Q101 78 95 72 Q90 66 86 60 Q78 52 70 46 M70 46 Q52 62 40 92 M40 92 Q70 60 96 44 M96 44 Q118 40 140 40"/>
-    
-    <circle class="mdot" data-d="0" cx="52" cy="123.5" r="2.4"/><circle class="mdot" data-d="1" cx="106.7" cy="83.5" r="2.4"/><circle class="mdot" data-d="2" cx="95" cy="72" r="2.4"/><circle class="mdot" data-d="3" cx="86" cy="60" r="2.4"/><circle class="mdot" data-d="4" cx="70" cy="46" r="2.4"/><circle class="mdot" data-d="5" cx="40" cy="92" r="2.4"/><circle class="mdot" data-d="6" cx="96" cy="44" r="2.4"/><circle class="mdot" data-d="7" cx="140" cy="40" r="2.4"/><g id="mk" transform="translate(52 123.5)"><circle class="mhalo" r="3"/><circle class="mnow-dot" r="3.1"/></g>
+    <path class="mroute" d="M52 123.5 Q80 108 106.7 83.5 L102 93.5 M106.7 83.5 Q96 66 78.7 53"/>
+    <circle class="mdot" data-d="0" cx="52" cy="123.5" r="2.4"/>
+    <circle class="mdot" data-d="1" cx="106.7" cy="83.5" r="2.4"/>
+    <circle class="mdot" data-d="2" cx="102" cy="93.5" r="2.4"/>
+    <circle class="mdot" data-d="3" cx="78.7" cy="53" r="2.4"/>
+    <g id="mk" transform="translate(52 123.5)"><circle class="mhalo" r="3"/><circle class="mnow-dot" r="3.1"/></g>
   </svg>
   <div class="mnow" id="mnow">كافا</div>
 </div>
@@ -189,7 +185,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 <div class="deck"><div class="track" id="track"></div></div>
 
 <div class="rail">
-  <div class="chaps" id="chaps"></div>
+  <div class="stations"><b id="stA">إثيوبيا</b><b id="stB">اليمن</b></div>
   <div class="trackline"><div class="fill" id="fill"></div><div class="ties" id="ties"></div><div class="stops" id="stops"></div></div>
   <div class="navrow">
     <button class="navbtn" id="prev"><b class="ar">→</b><span id="prevLbl">السابق</span></button>
@@ -201,228 +197,72 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 <script>
 (function(){
 var SCN=[
- {img:'01-goats-dusk',pos:'78% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
-  place:{ar:'إثيوبيا · هضبة كافا',en:'Ethiopia · the Kafa highlands'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
-  line:{ar:'في هضبة إثيوبية، رأى راعٍ صغير ماعزه تنطّ بعد حبّات حمراء. توقّف ينظر، ثم لاحظ شيئًا آخر: <em>الماعز لم تنم تلك الليلة</em>.',
-        en:'On an Ethiopian slope a young goatherd watched his goats leap after red berries. He stopped to look, then noticed something else: <em>the goats did not sleep that night</em>.'},
+ {img:'01-goats.jpg',mk:[52,123.5],place:{ar:'إثيوبيا · هضبة كافا',en:'Ethiopia · the Kafa highlands'},
+  yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'في هضبة إثيوبية، رأى راعٍ صغير ماعزه تنطّ وتلعب بعد ما أكلت حبّات حمراء من شجرة. توقّف ينظر، وسأل نفسه: أيّ شيء غيّر مزاجها؟',
+        en:'On an Ethiopian slope, a young goatherd saw his goats leap and play after eating red berries from a tree. He stopped to watch and asked himself: what changed their mood?'},
   src:{ar:'أقدم نسخة مطبوعة من حكاية الماعز ظهرت في روما سنة ١٦٧١، والراعي فيها بلا اسم — فهي أسطورة، لا سجل.',
        en:'The oldest printed version of the goat story appeared in Rome in 1671, with no name for the herder, so it is a legend, not a record.'},
   url:'https://www.snopes.com/fact-check/coffee-discovered-dancing-goats/',sl:{ar:'Snopes',en:'Snopes'}},
- {img:'02-door',pos:'38% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
-  place:{ar:'إثيوبيا · باب الدير',en:'Ethiopia · the monastery door'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
-  line:{ar:'حمل الحبّات إلى رهبان الدير. قالوا: لا نعرفها. لكن الراهب الأكبر كان يعرف شيئًا عن السهر، <em>فأخذه من كتفه إلى الداخل</em>.',
-        en:'He carried the berries to the monks. They did not know them. But the eldest monk knew something about staying awake, <em>and led him inside by the shoulder</em>.'},
-  src:{ar:'الحكاية كلها من مجمّع حكايات القهوة الأولى (Coffearium) — أسطورة شعبية، لا وثيقة.',
-       en:'The whole tale comes from Coffearium\u2019s collection of early coffee legends. A folk story, not a document.'},
+ {img:'02-goatherd.jpg',mk:[52,123.5],place:{ar:'إثيوبيا · باب الدير',en:'Ethiopia · the monastery door'},
+  yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'حمل الحبّات في كفّه إلى رهبان الدير، فما عرفوا لها اسمًا ولا فائدة. لم يعرف أحد أنها ستصبح أشهر شجرة في العالم.',
+        en:'He carried the berries in his palm to the monastery, where the monks had no name for them and no use. Nobody knew this would become the most famous tree in the world.'},
+  src:{ar:'الحكاية كلها من مصدر واحد: مجمّع حكايات القهوة الأولى (Coffearium) — أسطورة شعبية، لا وثيقة.',
+       en:'The whole tale comes from one place: Coffearium\u2019s collection of early coffee legends. A folk story, not a document.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'03-ashes',pos:'50% 42%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
-  place:{ar:'إثيوبيا · الرماد',en:'Ethiopia · the ashes'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
-  line:{ar:'رموها في النار لتختفي. في الصباح كان في الرماد شيء أسود ما زال يشمّ. <em>لم يجرؤ أحد أن يلمسه… إلا واحد</em>.',
-        en:'They threw them into the fire to make them disappear. In the morning something black in the ashes still smelled of it. <em>Nobody dared touch it. Except one</em>.'},
+ {img:'03-fire.jpg',mk:[52,123.5],place:{ar:'إثيوبيا · النار',en:'Ethiopia · the fire'},
+  yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'رموها في النار لتختفي، فخرج عبير لم يشمّوه قبل ذلك. من تلك النار أخذ الناس أول درس في التحميص.',
+        en:'They threw them into the fire to make them disappear, and a scent rose that they had never smelled. From that fire came the first lesson in roasting.'},
   src:{ar:'نفس المصدر: الحكاية تروي أن الرهبان حاولوا حرق الحبّات فانقلب الرماد إلى رائحة.',
        en:'Same source: in the tale the monks tried to burn the beans, and the ashes turned into a scent.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'04-cup',pos:'46% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
-  place:{ar:'إثيوبيا · أول فنجان',en:'Ethiopia · the first cup'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
-  line:{ar:'سحقوها، وصبّوا عليها الماء في إناء طين، وشربوا. الحكاية نفسها لم تُكتب إلا سنة ١٦٧١ — <em>فمن رواها كل هذه القرون؟</em>',
-        en:'They crushed it, poured water over it in a clay pot, and drank. The tale itself was not written down until 1671, so <em>who carried it all those centuries?</em>'},
+ {img:'04-roast.jpg',mk:[52,123.5],place:{ar:'إثيوبيا · إناء الطين',en:'Ethiopia · the clay pot'},
+  yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'جمعوا الحبّات المحمّصة من الرماد، سحقوها، وصبّوا عليها الماء في إناء من طين، وشربوا. هكذا تقول الحكاية.',
+        en:'They gathered the roasted beans from the ashes, crushed them, poured water over them in a clay pot, and drank. That is what the story says.'},
   src:{ar:'لا يوجد تسجيل للحكاية قبل ١٦٧١، واسم «كلدي» ظهر في نص فرنسي سنة ١٨٨٢.',
        en:'There is no record of the story before 1671, and the name \u201cKaldi\u201d first appears in a French text of 1882.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'05-night',pos:'50% 46%',mk:[106.7,83.5],mkd:1,ep:2,ch:{ar:'اليمن',en:'Yemen'},
-  place:{ar:'اليمن · ليل الصوفية',en:'Yemen · a Sufi night'},yr:{ar:'القرن ١٥',en:'15th century'},ev:'doc',
-  line:{ar:'في ليل اليمن، احتاج أناس إلى أن يبقوا مستيقظين حتى الفجر. وجدوا شرابًا يفعل ذلك. وبعد سنوات، صار في المدينة مكان اسمه المقهى — <em>وهناك بدأ الخطر</em>.',
-        en:'In a Yemeni night, people needed to stay awake until dawn. They found a drink that did it. A few years later the city had a place called the coffeehouse, <em>and that is where the danger started</em>.'},
+ {img:'05-night.jpg',mk:[106.7,83.5],place:{ar:'اليمن · ليل الصوفية',en:'Yemen · a Sufi night'},
+  yr:{ar:'القرن ١٥',en:'15th century'},ev:'doc',
+  line:{ar:'في ليل اليمن، احتاج أناس إلى أن يبقوا مستيقظين حتى الفجر. وجدوا شرابًا يفعل ذلك. من هنا يبدأ أول فنجان نستطيع أن نؤرّخه.',
+        en:'In a Yemeni night, people needed to stay awake until dawn. They found a drink that did it. Here begins the first cup we can actually date.'},
   src:{ar:'أقدم أدلة موثوقة على شرب القهوة: جماعات الصوفية في اليمن في القرن الخامس عشر، استعملوها للسهر في الذكر.',
        en:'The earliest credible evidence of coffee drinking: Sufi communities in Yemen in the 15th century, who used it to stay awake for night devotions.'},
   url:'https://en.wikipedia.org/wiki/Qahwah',sl:{ar:'Wikipedia: Qahwah',en:'Wikipedia: Qahwah'}},
-/* INS-SCENES */
- {img:"06-mocha",pos:"50% 50%",mk:[110,80],mkd:1,ep:2,ch:{ar:"اليمن",en:"Yemen"},
-  place:{ar:"اليمن · ميناء المخا",en:"Yemen · the port of Mocha"},yr:{ar:"القرن ١٦",en:"16th century"},ev:"doc",
-  line:{ar:"خرج البن من اليمن إلى العالم عبر ميناء المخا، حتى صار اسم الميناء نفسه يعني القهوة في أسواق بعيدة. والسؤال الذي سافر مع كل شحنة: <em>من يستطيع أن يزرعها خارج اليمن؟</em>",
-        en:"Coffee left Yemen through the port of Mocha, until the port’s own name meant coffee in distant markets. And one question travelled with every shipment: <em>who can grow it outside Yemen?</em>"},
-  src:{ar:"أقدم أدلة موثوقة على شرب القهوة من اليمن، وزراعة الأرابيكا بدأت هناك في القرنين ١٥ و١٦؛ واسم المخا انتقل إلى الشراب نفسه.",
-       en:"The earliest credible evidence of coffee drinking comes from Yemen, where arabica cultivation began in the 15th and 16th centuries; the port’s name became the drink’s name."},
-  url:"https://en.wikipedia.org/wiki/Qahwah",sl:{ar:"Wikipedia: Qahwah",en:"Wikipedia: Qahwah"}},
- {img:"07-qahwa",pos:"50% 48%",mk:[104,77],mkd:1,ep:2,ch:{ar:"اليمن",en:"Yemen"},
-  place:{ar:"اليمن · المقهى الأول",en:"Yemen · the first coffeehouse"},yr:{ar:"القرن ١٥",en:"15th century"},ev:"doc",
-  line:{ar:"في المدينة صار للناس مكان اسمه المقهى: مقاعد، وشراب يبقي العين مفتوحة، وكلام لا ينتهي. ولأن الكلام لا ينتهي، <em>بدأ الحكّام يسمعون</em>.",
-        en:"In the city people got a place called the coffeehouse: seats, a drink that keeps the eye open, and talk that never ends. And because the talk never ends, <em>rulers started listening</em>."},
-  src:{ar:"المقاهي كانت قائمة وتجمع الناس قبل ١٥١١ بحسب المصادر التي قرأناها؛ القرار نفسه دليل على وجودها.",
-       en:"Coffeehouses already existed and drew crowds before 1511 according to the sources we read; the ban itself is evidence they existed."},
-  url:"https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/",sl:{ar:"Medievalists.net",en:"Medievalists.net"}},
- {img:"08-terrace",pos:"50% 50%",mk:[100,74],mkd:1,ep:2,ch:{ar:"اليمن",en:"Yemen"},
-  place:{ar:"اليمن · شتلة محروسة",en:"Yemen · a guarded seedling"},yr:{ar:"القرن ١٥–١٦",en:"15th to 16th century"},ev:"doc",
-  line:{ar:"اليمن أمسك البن بيد واحدة: زراعة على المصاطب، وتجارة من ميناء واحد. وحين تُمنع شتلة من الخروج، <em>يظهر دائماً من يحاول تهريبها</em>.",
-        en:"Yemen held coffee in one hand: terrace farming and a single port. And when a seedling is forbidden to leave, <em>someone always tries to carry it out</em>."},
-  src:{ar:"دراسة الجينوم تتفق مع المصادر على أن زراعة الأرابيكا بدأت في اليمن في القرنين ١٥ و١٦.",
-       en:"The genome study agrees with the sources that arabica cultivation began in Yemen in the 15th and 16th centuries."},
-  url:"https://en.wikipedia.org/wiki/Qahwah",sl:{ar:"Wikipedia: Qahwah",en:"Wikipedia: Qahwah"}},
- {img:"09-mecca",pos:"50% 45%",mk:[95,72],mkd:2,ep:3,ch:{ar:"مكة",en:"Mecca"},
-  place:{ar:"مكة · يونيو ١٥١١",en:"Mecca · June 1511"},yr:{ar:"١٥١١",en:"1511"},ev:"doc",
-  line:{ar:"في يونيو ١٥١١ أصدر محتسب مكة قراراً بمنع القهوة، بعد بلاغات عن مجالس في المقاهي تشبه الحانات. <em>والقرار لم يكن النهاية، كان أول محاكمة للقهوة</em>.",
-        en:"In June 1511 Mecca’s market inspector banned coffee, after reports of gatherings in coffeehouses that looked like taverns. <em>The ruling was not the end. It was coffee’s first trial</em>."},
-  src:{ar:"قرار ١٥١١ موثّق في المصادر التي قرأناها؛ لكن لا يوجد مصدر يثبت أن مكة كان فيها أول مقهى في العالم.",
-       en:"The 1511 decision is documented in the sources we read; no source we found proves Mecca had the world’s first coffeehouse."},
-  url:"https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/",sl:{ar:"Medievalists.net",en:"Medievalists.net"}},
- {img:"10-debate",pos:"50% 50%",mk:[94,70],mkd:2,ep:3,ch:{ar:"مكة",en:"Mecca"},
-  place:{ar:"مكة · مجلس النظر",en:"Mecca · the council"},yr:{ar:"١٥١١",en:"1511"},ev:"doc",
-  line:{ar:"جمعوا الفقهاء والأطباء لينظروا في الشراب: مسكر أم منبّه؟ وكل من جلس في ذلك المجلس كان يعرف أن الحكم سيحدد مصير كل مقهى بعده. <em>والنقاش لم ينتهِ في مكة</em>.",
-        en:"They gathered jurists and physicians to judge the drink: intoxicant or stimulant? Everyone in that room knew the verdict would decide the fate of every coffeehouse after it. <em>The argument did not end in Mecca</em>."},
-  src:{ar:"المصدر يصف مجلس النظر والنقاش بين الفقهاء والأطباء في ١٥١١.",
-       en:"The source describes the 1511 council and the argument between jurists and physicians."},
-  url:"https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/",sl:{ar:"Medievalists.net",en:"Medievalists.net"}},
- {img:"11-cairo",pos:"50% 50%",mk:[92,68],mkd:2,ep:3,ch:{ar:"مكة",en:"Mecca"},
-  place:{ar:"القاهرة · العاصمة",en:"Cairo · the capital"},yr:{ar:"نحو ١٥١٠",en:"c. 1510"},ev:"doc",
-  line:{ar:"وصل النزاع إلى القاهرة، عاصمة الدولة المملوكية، حيث كان القرار يُتخذ على مستوى أعلى. وفي أزقة المدينة كان ناس يشربون القهوة وهم ينتظرون الحكم. <em>وما جاء الحكم كما توقّعوا</em>.",
-        en:"The dispute reached Cairo, capital of the Mamluk state, where decisions were made at a higher level. In the alleys people drank coffee while they waited for the verdict. <em>The verdict was not what they expected</em>."},
-  src:{ar:"دراسة أكاديمية عن وصول القهوة إلى القاهرة في العقد الأول من القرن ١٦، وأن نزاع ١٥١١ بلغ العاصمة المملوكية.",
-       en:"An academic study dates coffee’s arrival in Cairo to the first decade of the 16th century, and the 1511 dispute reached the Mamluk capital."},
-  url:"https://doi.org/10.15002/00014518",sl:{ar:"doi 10.15002/00014518",en:"doi 10.15002/00014518"}},
- {img:"12-ban-again",pos:"50% 50%",mk:[88,64],mkd:2,ep:3,ch:{ar:"مكة",en:"Mecca"},
-  place:{ar:"المنع يتكرر",en:"The ban returns"},yr:{ar:"١٥١١ وما بعدها",en:"1511 and after"},ev:"doc",
-  line:{ar:"القهوة مُنعت أكثر من مرة: في مكة، ثم في القاهرة، ثم في إسطنبول بعد قرن. وكل مرة يُغلق باب، يُفتح بعده. <em>لماذا تعود دائماً؟</em>",
-        en:"Coffee was banned more than once: in Mecca, then in Cairo, then in Istanbul a century later. Every time a door closed, it opened again. <em>Why does it always come back?</em>"},
-  src:{ar:"المصادر التي قرأناها تسجّل قرار ١٥١١ ومنعاً لاحقاً في الدولة العثمانية، ولا تعطي قراراً نهائياً واحداً بل سلسلة منع وعودة.",
-       en:"The sources we read record the 1511 decision and later Ottoman bans. They give no single final verdict, but a series of bans and returns."},
-  url:"https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/",sl:{ar:"Medievalists.net",en:"Medievalists.net"}},
- {img:"13-istanbul",pos:"50% 50%",mk:[86,60],mkd:3,ep:4,ch:{ar:"إسطنبول",en:"Istanbul"},
-  place:{ar:"إسطنبول · تاختكالا",en:"Istanbul · Tahtakale"},yr:{ar:"نحو ١٥٥٤",en:"c. 1554"},ev:"doc",
-  line:{ar:"بعد أربعين سنة تقريباً، دخل تاجران من حلب ودمشق إلى إسطنبول وفتحا أولى المقاهي في حي تاختكالا. <em>وخلال سنوات قليلة، كانت المدينة كلها تجلس في هذه الأماكن</em>.",
-        en:"Some forty years later two merchants, from Aleppo and Damascus, opened the city’s first coffeehouses in Tahtakale. <em>Within a few years the whole city was sitting in them</em>."},
-  src:{ar:"المؤرخ العثماني بيچوي، وكتب بعد عقود، ذكر التاجرين حكيم وشمس والمقاهي في تاختكالا نحو ١٥٥٤.",
-       en:"The Ottoman historian Peçevi, writing decades later, named the merchants Hakem and Shems and the Tahtakale coffeehouses around 1554."},
-  url:"https://thingshavehistory.com/posts/first-coffeehouse-constantinople/",sl:{ar:"Things Have History",en:"Things Have History"}},
- {img:"14-majlis",pos:"50% 50%",mk:[84,58],mkd:3,ep:4,ch:{ar:"إسطنبول",en:"Istanbul"},
-  place:{ar:"إسطنبول · المجلس",en:"Istanbul · the assembly"},yr:{ar:"القرن ١٦",en:"16th century"},ev:"doc",
-  line:{ar:"في المقهى صار الناس يقرأون الأخبار ويتجادلون في الشعر والسياسة، ورجل بلا مال يستطيع أن يسمع أخبار المدينة كلها بكوب واحد. <em>وهذا بالضبط ما جعل الحكّام قلقين</em>.",
-        en:"In the coffeehouse people read news and argued about poetry and politics, and a man with no money could hear the whole city’s news for one cup. <em>That is exactly what made rulers nervous</em>."},
-  src:{ar:"المصادر تصف مقاهي إسطنبول كمكان للقراءة والنقاش العام في القرن ١٦.",
-       en:"The sources describe Istanbul’s coffeehouses as places of reading and public argument in the 16th century."},
-  url:"https://thingshavehistory.com/posts/first-coffeehouse-constantinople/",sl:{ar:"Things Have History",en:"Things Have History"}},
- {img:"15-crackdown",pos:"50% 45%",mk:[82,55],mkd:3,ep:4,ch:{ar:"إسطنبول",en:"Istanbul"},
-  place:{ar:"إسطنبول · الإغلاق",en:"Istanbul · the crackdown"},yr:{ar:"القرن ١٧",en:"17th century"},ev:"doc",
-  line:{ar:"في سنوات صعبة أُغلقت المقاهي وصودرت أدواتها، لأن الكلام فيها صار أخطر من الشراب. <em>وهكذا عرف العالم أول رقابة على مكان اسمه مقهى</em>.",
-        en:"In hard years coffeehouses were shut and their fittings seized, because the talk inside had become more dangerous than the drink. <em>The world got its first censorship of a room called a coffeehouse</em>."},
-  src:{ar:"المصادر التي قرأناها تسجّل إغلاقات ومنعاً للمقاهي في الدولة العثمانية في القرن ١٧.",
-       en:"The sources we read record closures and bans of coffeehouses in the Ottoman state in the 17th century."},
-  url:"https://www.hurriyetdailynews.com/coffee-and-coffeehouses-among-the-ottomans-76123",sl:{ar:"Hurriyet Daily News",en:"Hurriyet Daily News"}},
- {img:"16-turkish",pos:"50% 50%",mk:[80,50],mkd:3,ep:4,ch:{ar:"إسطنبول",en:"Istanbul"},
-  place:{ar:"إسطنبول · الطريقة",en:"Istanbul · the method"},yr:{ar:"٢٠١٣",en:"2013"},ev:"doc",
-  line:{ar:"الطريقة نفسها صارت تقاليد: ركوة على النار، رغوة، وفنجان صغير. اليونسكو سجّلت ثقافة القهوة التركية سنة ٢٠١٣. <em>ومن هذه المدينة تعبر القهوة إلى أوروبا</em>.",
-        en:"The method itself became tradition: a pot on the fire, foam, and a small cup. UNESCO listed Turkish coffee culture in 2013. <em>And from this city coffee crosses into Europe</em>."},
-  src:{ar:"اليونسكو سجّلت «ثقافة القهوة التركية وتقاليدها» في قائمة التراث غير المادي سنة ٢٠١٣.",
-       en:"UNESCO inscribed Turkish coffee culture and tradition on its intangible heritage list in 2013."},
-  url:"https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645",sl:{ar:"UNESCO",en:"UNESCO"}},
- {img:"17-venice",pos:"50% 50%",mk:[74,50],mkd:4,ep:5,ch:{ar:"أوروبا",en:"Europe"},
-  place:{ar:"البندقية · المصادر تختلف",en:"Venice · sources disagree"},yr:{ar:"من ١٦٣٢ إلى ١٦٤٧",en:"1632 to 1647"},ev:"contested",
-  line:{ar:"كلمة caffè ظهرت في البندقية سنة ١٥٧٠. أما أول مقهى في أوروبا، فالمصادر تختلف: ليفورنو ١٦٣٢، البندقية ١٦٤٠، أو ١٦٤٧. <em>وثلاثة تواريخ تعني أن أحداً لا يملك الوثيقة الحاسمة</em>.",
-        en:"The word caffè appears in Venice in 1570. Europe’s first coffeehouse is another matter: Livorno 1632, Venice 1640, or 1647. <em>Three dates mean nobody holds the decisive document</em>."},
-  src:{ar:"ويكيبيديا تذكر ليفورنو ١٦٣٢ أو البندقية ١٦٤٠، وموقع مدينة فيينا الرسمي يقول البندقية ١٦٤٧.",
-       en:"Wikipedia lists Livorno 1632 or Venice 1640; the City of Vienna’s own site says Venice 1647."},
-  url:"https://en.wikipedia.org/wiki/Coffeehouse",sl:{ar:"Wikipedia: Coffeehouse",en:"Wikipedia: Coffeehouse"}},
- {img:"18-london",pos:"50% 50%",mk:[72,48],mkd:4,ep:5,ch:{ar:"أوروبا",en:"Europe"},
-  place:{ar:"لندن · كورنهيل",en:"London · Cornhill"},yr:{ar:"نحو ١٦٥٢",en:"c. 1652"},ev:"doc",
-  line:{ar:"في فناء كنيسة سانت مايكل كورنهيل بنى باسكوا روزي كوخاً صغيراً، وبدأ يبيع شراباً أسود، ونشر ورقة يقول فيها إنه «فضيلة». <em>وفي سنوات، صار في لندن مئات الأماكن مثله</em>.",
-        en:"In the churchyard of St Michael Cornhill, Pasqua Rosee built a small shed, began selling a black drink, and published a handbill calling it a virtue. <em>Within years London had hundreds of such places</em>."},
-  src:{ar:"قاموس أكسفورد للسير الوطنية يوثّق باسكوا روزي ومقهى كورنهيل حوالي ١٦٥٢، وورقة «فضيلة شراب القهوة».",
-       en:"The Oxford DNB documents Pasqua Rosee, the Cornhill coffeehouse around 1652, and the handbill on the virtue of the coffee drink."},
-  url:"https://blog.oup.com/2012/10/pasqua-rosee-and-the-coffee-shop/",sl:{ar:"Oxford DNB blog",en:"Oxford DNB blog"}},
- {img:"19-penny",pos:"50% 50%",mk:[70,46],mkd:4,ep:5,ch:{ar:"أوروبا",en:"Europe"},
-  place:{ar:"لندن · جامعات الفلس",en:"London · penny universities"},yr:{ar:"القرن ١٧",en:"17th century"},ev:"doc",
-  line:{ar:"بنس واحد يدخلك مقهى، فتسمع نقاشاً في الفلسفة والسياسة والتجارة. سمّوها «جامعات الفلس». <em>وفي ١٦٧٥ قرر الملك أن هذا كثير</em>.",
-        en:"One penny got you into a coffeehouse, and you heard argument about philosophy, politics and trade. They called them penny universities. <em>In 1675 the king decided that was too much</em>."},
-  src:{ar:"المصادر تصف مقاهي لندن كمكان للنقاش العام، وتذكر لقب «جامعات الفلس».",
-       en:"The sources describe London’s coffeehouses as places of public argument, and record the name penny universities."},
-  url:"https://en.wikipedia.org/wiki/Coffeehouse",sl:{ar:"Wikipedia: Coffeehouse",en:"Wikipedia: Coffeehouse"}},
- {img:"20-proclamation",pos:"50% 45%",mk:[68,44],mkd:4,ep:5,ch:{ar:"أوروبا",en:"Europe"},
-  place:{ar:"لندن · ٢٩ ديسمبر ١٦٧٥",en:"London · 29 December 1675"},yr:{ar:"١٦٧٥",en:"1675"},ev:"doc",
-  line:{ar:"في ٢٩ ديسمبر ١٦٧٥ أصدر تشارلز الثاني إعلاناً بإغلاق المقاهي. الغضب كان أسرع من التنفيذ، <em>وبعد أيام قليلة سُحب الإعلان</em>.",
-        en:"On 29 December 1675 Charles II issued a proclamation closing the coffeehouses. The uproar moved faster than enforcement, <em>and within days the proclamation was withdrawn</em>."},
-  src:{ar:"نص الإعلان الملكي ١٦٧٥ محفوظ، وسحب القرار بعد أيام موثّق في المصادر التي قرأناها.",
-       en:"The text of the 1675 royal proclamation survives, and the sources we read record its withdrawal days later."},
-  url:"https://quod.lib.umich.edu/e/eebo2/B19975.0001.001/1:1?rgn=div1&view=fulltext",sl:{ar:"Proclamation, 1675",en:"Proclamation, 1675"}},
- {img:"21-lloyds",pos:"50% 50%",mk:[66,42],mkd:4,ep:5,ch:{ar:"أوروبا",en:"Europe"},
-  place:{ar:"لندن · مقهى لويد",en:"London · Lloyd’s"},yr:{ar:"١٦٨٨",en:"1688"},ev:"doc",
-  line:{ar:"في ١٦٨٨ ورد اسم مقهى إدوارد لويد في «لندن غازيت». من مقهى يجتمع فيه أصحاب السفن خرج سوق التأمين الذي ما زال اسمه لويدز. <em>قهوة صنعت سوقاً</em>.",
-        en:"In 1688 Edward Lloyd’s coffee house was first named in the London Gazette. From a room where shipowners met came the insurance market that still carries his name. <em>A coffeehouse built a market</em>."},
-  src:{ar:"موقع لويدز نفسه يوثّق أصل المؤسسة من مقهى إدوارد لويد، وورود الاسم في لندن غازيت ١٦٨٨.",
-       en:"Lloyd’s own history page documents the market’s origin in Edward Lloyd’s coffee house and the name’s appearance in the London Gazette in 1688."},
-  url:"https://www.lloyds.com/about-lloyds/history/coffee-and-commerce",sl:{ar:"Lloyd’s",en:"Lloyd’s"}},
- {img:"22-vienna",pos:"50% 50%",mk:[72,52],mkd:4,ep:5,ch:{ar:"أوروبا",en:"Europe"},
-  place:{ar:"فيينا · ١٦٨٣",en:"Vienna · 1683"},yr:{ar:"١٦٨٣",en:"1683"},ev:"contested",
-  line:{ar:"الأسطورة تقول إن أكياس البن تُركت بعد الحصار، وإن كولشيتسكي حصل على رخصة أول مقهى. لكن موقع مدينة فيينا نفسه يقول إن أول مقهى فتحه الأرمني ديوداتو، <em>وإن كولشيتسكي أسطورة</em>.",
-        en:"The legend says sacks of coffee were left behind after the siege and Kolschitzky won the first café licence. But the City of Vienna’s own site says the Armenian Diodato opened the first coffeehouse, <em>and treats Kolschitzky as legend</em>."},
-  src:{ar:"موقع مدينة فيينا يصف حكاية كولشيتسكي كأسطورة، ويذكر ديوداتو كأول مقهى، وكرامرشس ١٧٢٠ كأول من قدّم الجرائد.",
-       en:"The City of Vienna’s site calls the Kolschitzky story a legend, names Diodato’s as the first coffeehouse, and Kramersches (1720) as the first to offer newspapers."},
-  url:"https://www.wien.gv.at/en/leisure/viennese-coffee-culture",sl:{ar:"City of Vienna",en:"City of Vienna"}},
- {img:"23-java",pos:"50% 50%",mk:[58,60],mkd:5,ep:6,ch:{ar:"العالم",en:"World"},
-  place:{ar:"جاوة · باتافيا",en:"Java · Batavia"},yr:{ar:"١٦٩٦ – ١٧١١",en:"1696 to 1711"},ev:"doc",
-  line:{ar:"شتلات أرابيكا خرجت من اليمن إلى ملبار، ومنها إلى باتافيا (جاكرتا) سنة ١٦٩٦، وأول شحنة إلى أوروبا سنة ١٧١١. <em>اليمن لم يعد وحده</em>.",
-        en:"Arabica seedlings left Yemen for Malabar, then reached Batavia (Jakarta) in 1696, and the first shipment to Europe followed in 1711. <em>Yemen was no longer alone</em>."},
-  src:{ar:"ويكيبيديا (مصدر ثانوي) تذكر ١٦٩٦ لوصول الشتلات إلى باتافيا و١٧١١ لأول شحنة تصدير.",
-       en:"Wikipedia (a secondary source) gives 1696 for the seedlings reaching Batavia and 1711 for the first export shipment."},
-  url:"https://en.wikipedia.org/wiki/Coffee_production_in_Indonesia",sl:{ar:"Wikipedia: coffee in Indonesia",en:"Wikipedia: coffee in Indonesia"}},
- {img:"24-martinique",pos:"50% 50%",mk:[48,80],mkd:5,ep:6,ch:{ar:"العالم",en:"World"},
-  place:{ar:"المارتينيك · ١٧٢٠",en:"Martinique · 1720"},yr:{ar:"نحو ١٧٢٠",en:"c. 1720"},ev:"doc",
-  line:{ar:"عبر المحيط: ضابط فرنسي حمل شتلة إلى المارتينيك حوالي ١٧٢٠، وفي ١٧٢٨ وصلت نبتة واحدة إلى جامايكا، ومنها بدأ بن بلو ماونتن. <em>نبتة واحدة تكفي لتبدأ سلالة</em>.",
-        en:"Across the ocean: a French officer carried a seedling to Martinique around 1720, and in 1728 a single plant reached Jamaica, where Blue Mountain coffee began. <em>One plant is enough to start a line</em>."},
-  src:{ar:"Coffee Review يوثّق رحلة دو كلييو إلى المارتينيك، وتاريخ بن بلو ماونتن يذكر نبتة ١٧٢٨ إلى جامايكا.",
-       en:"Coffee Review documents de Clieu’s voyage to Martinique, and Blue Mountain’s history records the 1728 plant to Jamaica."},
-  url:"https://www.coffeereview.com/coffee-reference/coffee-basics/coffee-history/from-europe-to-the-caribbean/",sl:{ar:"Coffee Review",en:"Coffee Review"}},
- {img:"25-brazil",pos:"50% 50%",mk:[40,92],mkd:5,ep:6,ch:{ar:"العالم",en:"World"},
-  place:{ar:"البرازيل · ١٧٢٧",en:"Brazil · 1727"},yr:{ar:"١٧٢٧",en:"1727"},ev:"doc",
-  line:{ar:"في ١٧٢٧ وصل البن إلى البرازيل من غويانا الفرنسية. ومع ذلك، لم تصدّر البرازيل كميات معتبرة إلا بعد نحو ثمانين سنة. <em>ثمانون سنة بين الوصول والسيطرة</em>.",
-        en:"In 1727 coffee reached Brazil from French Guiana. Even so, Brazil took nearly eighty years to export meaningful amounts. <em>Eighty years between arrival and command</em>."},
-  src:{ar:"الأرشيف الوطني البرازيلي يوثّق وصول البن ١٧٢٧، وستيفن توبيك يقدّر أن التصدير المعتبر تأخر نحو ٨٠ سنة.",
-       en:"Brazil’s National Archive documents coffee’s arrival in 1727, and Steven Topik estimates meaningful exports came about 80 years later."},
-  url:"https://historialuso.arquivonacional.gov.br/index.php/historia-luso-brasileira/assuntos/brasil/caminhos-do-caf%C3%A9",sl:{ar:"Arquivo Nacional",en:"Arquivo Nacional"}},
- {img:"26-milan",pos:"50% 50%",mk:[74,50],mkd:6,ep:7,ch:{ar:"الآلة",en:"The machine"},
-  place:{ar:"ميلانو · الإسبريسو خطوة خطوة",en:"Milan · espresso, step by step"},yr:{ar:"١٨٨٤ – ١٩٦١",en:"1884 to 1961"},ev:"doc",
-  line:{ar:"١٨٨٤ موريوندو، ١٩٠١ بيتسيرا، ١٩٣٨ جاجيا بالرافعة وأول كريما، ١٩٦١ فايما E61 بمضخة. <em>لم يخترعه أحد في يوم واحد</em>.",
-        en:"1884 Moriondo, 1901 Bezzera, 1938 Gaggia’s lever and the first crema, 1961 the Faema E61 with a motor pump. <em>Nobody invented it in a single day</em>."},
-  src:{ar:"الجمعية الإيطالية لتاريخ الإسبريسو وجاجيا يوثّقان التسلسل: ١٨٨٤، ١٩٠١، ١٩٣٨، ١٩٦١.",
-       en:"The Italian espresso history association and Gaggia document the sequence: 1884, 1901, 1938, 1961."},
-  url:"https://www.aeki-aice.org/en/history-of-espresso/",sl:{ar:"AEKI",en:"AEKI"}},
- {img:"27-waves",pos:"50% 50%",mk:[96,44],mkd:6,ep:7,ch:{ar:"الآلة",en:"The machine"},
-  place:{ar:"بيركلي · ١٩٦٦",en:"Berkeley · 1966"},yr:{ar:"١٩٦٦ – ١٩٨٢",en:"1966 to 1982"},ev:"doc",
-  line:{ar:"١٩٦٦ بيتس في بيركلي، ١٩٧٤ كنوتسن تصوغ «القهوة المختصة»، ١٩٨٢ تأسيس SCAA. <em>ثم جاء من قال إن الفنجان يمكن قياسه</em>.",
-        en:"1966 Peet’s in Berkeley, 1974 Knutsen coins specialty coffee, 1982 the SCAA is founded. <em>Then came the people who said a cup could be measured</em>."},
-  src:{ar:"مكتبة UC Davis توثّق الموجة الثانية، وSprudge يذكر كنوتسن ١٩٧٤ وتأسيس SCAA ١٩٨٢.",
-       en:"UC Davis Library documents the second wave; Sprudge records Knutsen in 1974 and the SCAA in 1982."},
-  url:"https://sprudge.com/what-is-specialty-coffee-180293.html",sl:{ar:"Sprudge",en:"Sprudge"}},
- {img:"28-third",pos:"50% 50%",mk:[120,60],mkd:6,ep:7,ch:{ar:"الآلة",en:"The machine"},
-  place:{ar:"الموجة الثالثة",en:"The third wave"},yr:{ar:"١٩٩٩ – ٢٠١٦",en:"1999 to 2016"},ev:"contested",
-  line:{ar:"عجلة النكهات صدرت ١٩٩٥ وحُدّثت ٢٠١٦. و«الموجة الثالثة» تُنسب لروثجيب ٢٠٠٣، لكن كاسل استخدم العبارة في ديسمبر ١٩٩٩. <em>من قالها أولاً؟ المصادر لا تتفق</em>.",
-        en:"The flavor wheel appeared in 1995 and was updated in 2016. The third wave is credited to Rothgeb in 2003, but Castle used the phrase in December 1999. <em>Who said it first? The sources disagree</em>."},
-  src:{ar:"ويكيبيديا تتابع تاريخ المصطلح: كاسل ديسمبر ١٩٩٩ وروثجيب ٢٠٠٣. عجلة SCA ١٩٩٥ وتحديث ٢٠١٦.",
-       en:"Wikipedia traces the term: Castle in December 1999 and Rothgeb in 2003. The SCA wheel dates to 1995, updated in 2016."},
-  url:"https://en.wikipedia.org/wiki/Third_wave_of_coffee",sl:{ar:"Wikipedia: third wave",en:"Wikipedia: third wave"}},
- {img:"29-today",pos:"50% 50%",mk:[140,40],mkd:7,ep:8,ch:{ar:"اليوم",en:"Today"},
-  place:{ar:"العالم · ٢٠٢٣/٢٤",en:"The world · 2023/24"},yr:{ar:"اليوم",en:"Today"},ev:"contested",
-  line:{ar:"توقعات منظمة القهوة الدولية لموسم ٢٠٢٣/٢٤: ١٧٨ مليون كيس، منها ١٠٢ مليون أرابيكا. وفيتنام ثاني أكبر منتج بعد أن كانت أقل من مليوني كيس في التسعينات. <em>وأنت تشرب واحداً من هذه الأكياس الآن</em>.",
-        en:"The ICO forecast 178 million bags for 2023/24, 102 million of them arabica. Vietnam is now the second-largest producer, from under two million bags in the early 1990s. <em>You are drinking one of those bags right now</em>."},
-  src:{ar:"أرقام الإنتاج توقعات ICO لا أرقام نهائية؛ وملف فيتنام من ICO يوثّق قفزتها.",
-       en:"Production figures are ICO forecasts, not final numbers; ICO’s Vietnam profile documents the jump."},
-  url:"https://www.comunicaffe.com/ico-sees-2023-24-world-production-at-178-million-bags-up-5-8-on-year/",sl:{ar:"ICO via Comunicaffe",en:"ICO via Comunicaffe"}},
- {img:"30-final",pos:"50% 50%",mk:[150,44],mkd:7,ep:8,ch:{ar:"اليوم",en:"Today"},
-  place:{ar:"فنجانك",en:"Your cup"},yr:{ar:"الآن",en:"Now"},ev:"contested",
-  line:{ar:"حتى آخر تفصيلة مختلف عليها: الفلات وايت سيدني في الثمانينات، أو كوينزلاند أبكر، أو نيوزيلندا. من معزة على هضبة إلى فنجان في يدك، <em>ولا أحد يعرف أول من شرب</em>.",
-        en:"Even the last detail is disputed: the flat white is Sydney in the 1980s, or earlier in Queensland, or New Zealand. From a goat on a hillside to the cup in your hand, <em>and nobody knows who drank first</em>."},
-  src:{ar:"تقرير ABC يتتبع أصل الفلات وايت بين سيدني وكوينزلاند ونيوزيلندا بلا حسم.",
-       en:"An ABC report traces the flat white between Sydney, Queensland and New Zealand without a final answer."},
-  url:"https://www.abc.net.au/news/2024-04-03/who-invented-the-flat-white-queensland/103659040",sl:{ar:"ABC News",en:"ABC News"}},
-/* /INS-SCENES */
- {teaser:true,mk:[150,44],mkd:7,ep:8,ch:{ar:'',en:''},place:{ar:'الحكاية كاملة',en:'The whole story'},
-  yr:{ar:'خلصت الرحلة',en:'The journey is done'},ev:'',
-  line:{ar:'من معزة على هضبة إلى فنجان في يدك. ثلاثون مشهداً، وحكاية واحدة.',
-        en:'From a goat on a hillside to the cup in your hand. Thirty scenes, one story.'},
-  src:{ar:'المصادر اتقرأت في ٥ ديسمبر ٢٠٢٦. كل مشهد مبني على الصفحة المذكورة فيه.',
-       en:'Sources read on 5 December 2026. Every scene rests on the page cited in it.'},
+ {img:'06-pour.jpg',mk:[106.7,83.5],place:{ar:'اليمن · الصبّ',en:'Yemen · the pour'},
+  yr:{ar:'القرن ١٥',en:'15th century'},ev:'doc',
+  line:{ar:'وصار للقهوة طقس: إناء فخّاري صغير، وفناجين بلا أيدي، وصبّ لا يتوقّف حتى تمتلئ كلها.',
+        en:'Coffee became a ritual: a small clay pot, cups without handles, and a pour that does not stop until every cup is full.'},
+  src:{ar:'طقس الصبّ اليمني وأدواته الفخّارية موصوفة في المصادر نفسها التي تذكر انتشار القهوة من اليمن.',
+       en:'The Yemeni pour and its clay vessels are described in the same sources that record coffee spreading out of Yemen.'},
+  url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
+ {img:'07-terraces.jpg',mk:[106.7,83.5],place:{ar:'اليمن · المدرجات',en:'Yemen · the terraces'},
+  yr:{ar:'القرنان ١٥–١٦',en:'15th to 16th century'},ev:'doc',
+  line:{ar:'ثم خرجت من الغابة إلى الجبل. قطعوا المدرجات حجرًا حجرًا وزرعوها، فصارت القهوة محصولًا يُنتظر، لا شجرة تُصادَف.',
+        en:'Then it left the forest for the mountain. They cut terraces stone by stone and planted it, so coffee became a crop people wait for, not a tree they happen upon.'},
+  src:{ar:'دراسة الجينوم (Nature Genetics 2024) تتفق مع بدء زراعة الأرابيكا في اليمن في القرنين ١٥ و١٦.',
+       en:'The 2024 Nature Genetics genome study agrees that arabica cultivation began in Yemen in the 15th to 16th century.'},
+  url:'https://www.nature.com/articles/s41588-024-01695-w',sl:{ar:'Nature Genetics 2024',en:'Nature Genetics 2024'}},
+ {img:'08-mocha.jpg',mk:[102,93.5],place:{ar:'اليمن · ميناء المخا',en:'Yemen · the port of Mocha'},
+  yr:{ar:'القرن ١٦',en:'16th century'},ev:'doc',
+  line:{ar:'ومن ميناء المخا خرجت الحبّة إلى البحر، وحملت معها اسم الميناء. من هنا بدأت القهوة تسافر، ومن هنا جاء اسم «موكا».',
+        en:'From the port of Mocha the bean went out to sea and carried the port\u2019s name with it. Here coffee began to travel, and here the word \u201cmocha\u201d came from.'},
+  src:{ar:'المخا كانت ميناء تصدير البن اليمني إلى أوروبا، ومن اسمها جاء اسم «موكا» للبن.',
+       en:'Mocha was the port that shipped Yemeni coffee to Europe, and the coffee name \u201cmocha\u201d comes from it.'},
+  url:'https://en.wikipedia.org/wiki/Coffeehouse',sl:{ar:'Wikipedia: Coffeehouse',en:'Wikipedia: Coffeehouse'}},
+ {teaser:true,mk:[78.7,53],place:{ar:'المحطة الجاية',en:'Next station'},
+  yr:{ar:'مكة ١٥١١',en:'Mecca, 1511'},ev:'',
+  line:{ar:'مكة ١٥١١: أول قرار يمنع القهوة في السجل. بعدها إسطنبول، البندقية، فيينا، والبرازيل — الرحلة لسه طويلة.',
+        en:'Mecca, 1511: the first recorded ban on coffee. Then Istanbul, Venice, Vienna, Brazil. The journey is long.'},
+  src:{ar:'المصادر اتقرأت في ٥ ديسمبر ٢٠٢٦. كل مشهد مبني على الصفحات المذكورة فيه.',
+       en:'Sources read on 5 December 2026. Every scene rests on the pages cited in it.'},
   url:'',sl:''}
 ];
-var MARK={legend:{ar:'أسطورة',en:'Legend',m:'\u201C'},doc:{ar:'موثّق',en:'Documented',m:'\u2713'},contested:{ar:'مختلف عليه',en:'Contested',m:'\u2248'},unverified:{ar:'غير مثبت',en:'Unverified',m:'?'}};
-var MKLAB={ar:['كفا','اليمن','مكة','إسطنبول','أوروبا','العالم','الآلة','اليوم'],en:['Kafa','Yemen','Mecca','Istanbul','Europe','World','The machine','Today']};
+var MARK={legend:{ar:'أسطورة',en:'Legend',m:'\u201C'},doc:{ar:'موثّق',en:'Documented',m:'\u2713'}};
+var MKLAB={ar:['كافا','اليمن','المخا','مكة'],en:['Kafa','Yemen','Mocha','Mecca']};
 var lang='ar', i=0, track=document.getElementById('track'), busy=false;
 function T(o){return (o&&(o[lang]||o.ar))||''}
 function num(n){n=String(n);return lang==='ar'?n.replace(/[0-9]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]}):n}
@@ -430,15 +270,15 @@ function build(){
   var h='';
   SCN.forEach(function(s,k){
     h+='<figure class="scene'+(s.teaser?' teaser':'')+'" data-k="'+k+'">';
-    if(s.teaser){h+='<img class="art" src="img/08-mocha-1800.webp" srcset="img/08-mocha-1200.webp 1200w,img/08-mocha-1800.webp 1800w" sizes="100vw" alt="" loading="lazy" decoding="async">';}
-    else{h+='<picture><source media="(max-width:700px)" srcset="img/'+s.img+'-p-1200.webp 1200w,img/'+s.img+'-p-1800.webp 1800w" sizes="100vw"><img class="art" src="img/'+s.img+'-1800.webp" srcset="img/'+s.img+'-1200.webp 1200w,img/'+s.img+'-1800.webp 1800w" sizes="100vw" alt="" style="object-position:'+(s.pos||'50% 50%')+'" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async"></picture>';}
+    if(s.teaser){h+='<img class="art" src="img/08-mocha.jpg" alt="" loading="lazy" decoding="async">';}
+    else{h+='<img class="art" src="img/'+s.img+'" alt="" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';}
     h+='<div class="scrim"></div>';
     if(s.ev){var m=MARK[s.ev];h+='<div class="badge b-'+s.ev+'"><i></i>'+T({ar:m.ar,en:m.en})+'</div>';}
     if(s.teaser){
       h+='<div class="endcard"><img class="endlogo" src="../images/logo/lucca-academy-light.svg" alt="Lucca Academy">'
        +'<div class="ek">'+T(s.place)+'</div><h2>'+T(s.yr)+'</h2><p class="etext">'+T(s.line)+'</p>'
        +'<div class="endbtns"><button type="button" class="btn-gold" id="restart">'+(lang==='ar'?'ابدأ من الأول':'Start over')+'</button>'
-       +'<a class="btn-line" href="https://www.youtube.com/@luccaacademy" target="_blank" rel="noopener">'+(lang==='ar'?'القناة على يوتيوب':'The channel on YouTube')+'</a></div>'
+       +'<a class="btn-line" href="espresso-why.html">'+(lang==='ar'?'شوف درس الإسبريسو':'See the espresso lesson')+'</a></div>'
        +'<div class="esrc">'+T(s.src)+'</div></div>';
       h+='</figure>';return;
     }
@@ -451,12 +291,6 @@ function build(){
   track.innerHTML=h;
   var st='';SCN.forEach(function(s,k){st+='<b data-k="'+k+'"></b>'});
   document.getElementById('stops').innerHTML=st;
-  var gr=[];
-  SCN.forEach(function(s,k){if(s.teaser)return;var n=T(s.ch);if(!gr.length||gr[gr.length-1].n!==n)gr.push({n:n,start:k,c:1});else gr[gr.length-1].c++;});
-  var chh='';gr.forEach(function(g){chh+='<b data-s="'+g.start+'" style="flex:'+g.c+'">'+g.n+'</b>'});
-  document.getElementById('chaps').innerHTML=chh;
-  var mt=document.getElementById('meta');
-  if(mt)mt.textContent=num(SCN.length-1)+' '+(lang==='ar'?'مشاهد':'scenes')+' · '+gr.map(function(g){return g.n}).join(lang==='ar'?' ثم ':' then ');
   var ti='';for(var j=0;j<SCN.length-1;j++){ti+='<b></b>'}
   document.getElementById('ties').innerHTML=ti;
   var rb=document.getElementById('restart');
@@ -479,10 +313,11 @@ function paint(){
   document.getElementById('next').disabled=(i===SCN.length-1);
   var s=SCN[i],mk=document.getElementById('mk');
   mk.setAttribute('transform','translate('+s.mk[0]+' '+s.mk[1]+')');
-  var dk=(s.mkd==null?0:s.mkd);
+  var dk=(i<4?0:(i<7?1:(i===7?2:3)));
   document.querySelectorAll('.mdot').forEach(function(d,k){d.classList.toggle('done',k<=dk)});
   document.getElementById('mnow').textContent=MKLAB[lang][dk];
-  document.querySelectorAll('#chaps b').forEach(function(b){b.classList.toggle('on',(+b.dataset.s)<=i)});
+  var a=document.getElementById('stA'),b=document.getElementById('stB');
+  a.style.color=(i<4?'var(--gold)':'');b.style.color=(i>=4&&i<8?'var(--gold)':'');
   var nx=SCN[i+1];if(nx&&nx.img){var p=new Image();p.src='img/'+nx.img;}
   if(i>0)document.getElementById('hint').classList.add('gone');
 }
@@ -496,6 +331,8 @@ function setLang(l){
   document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
   document.querySelectorAll('[data-ar][data-en]').forEach(function(el){var v=el.getAttribute('data-'+lang);if(v!=null)el.textContent=v});
   document.getElementById('langBtn').textContent=(lang==='ar'?'English':'العربية');
+  document.getElementById('stA').textContent=(lang==='ar'?'إثيوبيا':'Ethiopia');
+  document.getElementById('stB').textContent=(lang==='ar'?'اليمن':'Yemen');
   document.getElementById('prevLbl').textContent=(lang==='ar'?'السابق':'Back');
   document.getElementById('nextLbl').textContent=(lang==='ar'?'التالي':'Next');
   document.querySelectorAll('.navbtn .ar').forEach(function(b){b.textContent=(lang==='ar'?'\u2190':'\u2192')});
