@@ -157,7 +157,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
     <p data-ar="مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة."
        data-en="One scene after another: from an Ethiopian slope to the port of Mocha. Swipe, or tap Next, and walk with the bean step by step.">مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة.</p>
     <button class="go" id="go"><span data-ar="ابدأ الرحلة" data-en="Start the journey">ابدأ الرحلة</span> <b id="goArrow">←</b></button>
-    <div class="meta" data-ar="٩ مشاهد · المحطتان الأولى والثانية: إثيوبيا ثم اليمن" data-en="9 scenes · first two stations: Ethiopia, then Yemen">٩ مشاهد · المحطتان الأولى والثانية: إثيوبيا ثم اليمن</div>
+    <div class="meta" id="meta"></div>
   </div>
 </div>
 
@@ -277,6 +277,8 @@ function build(){
   SCN.forEach(function(s,k){if(s.teaser)return;var n=T(s.ch);if(!gr.length||gr[gr.length-1].n!==n)gr.push({n:n,start:k,c:1});else gr[gr.length-1].c++;});
   var chh='';gr.forEach(function(g){chh+='<b data-s="'+g.start+'" style="flex:'+g.c+'">'+g.n+'</b>'});
   document.getElementById('chaps').innerHTML=chh;
+  var mt=document.getElementById('meta');
+  if(mt)mt.textContent=num(SCN.length-1)+' '+(lang==='ar'?'مشاهد':'scenes')+' · '+gr.map(function(g){return g.n}).join(lang==='ar'?' ثم ':' then ');
   var ti='';for(var j=0;j<SCN.length-1;j++){ti+='<b></b>'}
   document.getElementById('ties').innerHTML=ti;
   var rb=document.getElementById('restart');
