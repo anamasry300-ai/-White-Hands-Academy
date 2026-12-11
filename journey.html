@@ -48,6 +48,8 @@ html[lang="ar"] .endcard .ek{letter-spacing:.02em;font-size:.82rem;text-transfor
   padding:13px 22px;font-weight:800;font-size:.9rem;color:var(--cream);text-decoration:none;background:rgba(20,17,14,.5)}
 .btn-line:hover{border-color:var(--gold);color:var(--gold)}
 .endcard .esrc{max-width:32rem;font-size:.72rem;line-height:1.65;color:rgba(243,236,225,.5);margin-top:4px}
+.scene picture{position:absolute;inset:0;display:block}
+@media (max-width:700px){.scene .art{object-position:50% 62%!important}}
 .scrim{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(9,8,7,.34) 0%,rgba(9,8,7,0) 24%,rgba(9,8,7,0) 44%,rgba(9,8,7,.5) 72%,rgba(9,8,7,.88) 100%)}
 .cap{position:absolute;inset-inline:0;bottom:0;padding:0 var(--pad) 140px;max-width:860px;margin:0 auto}
@@ -64,6 +66,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
   border:1px solid currentColor;background:rgba(11,10,9,.45);backdrop-filter:blur(6px)}
 .badge i{font-style:normal;width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
 .b-legend{color:var(--legend)} .b-doc{color:var(--doc)}
+.b-contested{color:var(--gold)} .b-unverified{color:#b9b2a6}
 .src-btn{margin-top:16px;font-size:.74rem;font-weight:700;color:rgba(243,236,225,.72);
   border-bottom:1px solid rgba(243,236,225,.3);padding:0 0 2px}
 .src{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease,margin .3s ease;
@@ -417,7 +420,7 @@ var SCN=[
        en:'Sources read on 5 December 2026. Every scene rests on the page cited in it.'},
   url:'',sl:''}
 ];
-var MARK={legend:{ar:'أسطورة',en:'Legend',m:'\u201C'},doc:{ar:'موثّق',en:'Documented',m:'\u2713'}};
+var MARK={legend:{ar:'أسطورة',en:'Legend',m:'\u201C'},doc:{ar:'موثّق',en:'Documented',m:'\u2713'},contested:{ar:'مختلف عليه',en:'Contested',m:'\u2248'},unverified:{ar:'غير مثبت',en:'Unverified',m:'?'}};
 var MKLAB={ar:['كفا','اليمن','مكة والقاهرة','إسطنبول','أوروبا','العالم الجديد','الآلة','اليوم'],en:['Kafa','Yemen','Mecca and Cairo','Istanbul','Europe','New World','The machine','Today']};
 var lang='ar', i=0, track=document.getElementById('track'), busy=false;
 function T(o){return (o&&(o[lang]||o.ar))||''}
@@ -427,7 +430,7 @@ function build(){
   SCN.forEach(function(s,k){
     h+='<figure class="scene'+(s.teaser?' teaser':'')+'" data-k="'+k+'">';
     if(s.teaser){h+='<img class="art" src="images/journey/08-mocha-1800.webp" srcset="images/journey/08-mocha-1200.webp 1200w,images/journey/08-mocha-1800.webp 1800w,images/journey/08-mocha-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">';}
-    else{h+='<img class="art" src="images/journey/'+s.img+'-1800.webp" srcset="images/journey/'+s.img+'-1200.webp 1200w,images/journey/'+s.img+'-1800.webp 1800w,images/journey/'+s.img+'-2400.webp 2400w" sizes="100vw" alt="" style="object-position:'+(s.pos||'50% 50%')+'" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';}
+    else{h+='<picture><source media="(max-width:700px)" srcset="images/journey/'+s.img+'-p-1200.webp 1200w,images/journey/'+s.img+'-p-1800.webp 1800w,images/journey/'+s.img+'-p-2400.webp 2400w" sizes="100vw"><img class="art" src="images/journey/'+s.img+'-1800.webp" srcset="images/journey/'+s.img+'-1200.webp 1200w,images/journey/'+s.img+'-1800.webp 1800w,images/journey/'+s.img+'-2400.webp 2400w" sizes="100vw" alt="" style="object-position:'+(s.pos||'50% 50%')+'" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async"></picture>';}
     h+='<div class="scrim"></div>';
     if(s.ev){var m=MARK[s.ev];h+='<div class="badge b-'+s.ev+'"><i></i>'+T({ar:m.ar,en:m.en})+'</div>';}
     if(s.teaser){
