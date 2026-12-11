@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>رحلة القهوة — معاينة | أكاديمية لوكا</title>
+<meta name="description" content="رحلة القهوة مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا، صورة واحدة وحكاية واحدة في كل مشهد.">
+<meta name="theme-color" content="#0f0d0b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'%3E%3Cellipse cx='40' cy='50' rx='18' ry='26' fill='%23d4a85a' transform='rotate(-10,40,50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#d2ab4e; --gold2:#b8912f; --cream:#f3ece1; --dim:#c3bab0; --bg:#0f0d0b;
+  --doc:#7bd0a0; --legend:#f0c463;
+  --pad:clamp(18px,5vw,34px);
+}
+*{box-sizing:border-box}
+figure{margin:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);
+  font-family:'Cairo',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang="en"] body{font-family:'Inter','Cairo',system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- deck ---------- */
+.deck{position:fixed;inset:0;height:100dvh;overflow:hidden;direction:ltr;background:#0b0a09}
+.track{display:flex;height:100%;will-change:transform;transition:transform .62s cubic-bezier(.22,.61,.36,1)}
+.scene{position:relative;flex:0 0 100%;margin:0;height:100%;overflow:hidden;direction:rtl}
+html[lang="en"] .scene{direction:ltr}
+.scene .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);
+  transition:transform 9s linear;background:#171310}
+.scene.on .art{transform:scale(1)}
+.scene.teaser .scrim{background:linear-gradient(180deg,rgba(9,8,7,.86) 0%,rgba(9,8,7,.7) 38%,rgba(9,8,7,.92) 100%)}
+.endcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 86px) var(--pad) calc(env(safe-area-inset-bottom,0px) + 116px)}
+.endlogo{height:clamp(34px,9vw,46px);width:auto;display:block;margin-bottom:2px}
+.endcard .ek{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+html[lang="ar"] .endcard .ek{letter-spacing:.02em;font-size:.82rem;text-transform:none}
+.endcard h2{text-wrap:balance;margin:0;font-size:clamp(1.9rem,7.4vw,2.9rem);font-weight:900;line-height:1.2;
+  background:linear-gradient(180deg,#fff 15%,#e7cf9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.endcard .etext{margin:0;max-width:34rem;font-size:clamp(.98rem,3.7vw,1.12rem);line-height:1.7;color:rgba(243,236,225,.8)}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1c1405;font-weight:900;
+  padding:13px 24px;border-radius:99px;box-shadow:0 12px 36px rgba(210,171,78,.28)}
+.btn-line{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(243,236,225,.24);border-radius:99px;
+  padding:13px 22px;font-weight:800;font-size:.9rem;color:var(--cream);text-decoration:none;background:rgba(20,17,14,.5)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.endcard .esrc{max-width:32rem;font-size:.72rem;line-height:1.65;color:rgba(243,236,225,.5);margin-top:4px}
+.scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,8,7,.62) 0%,rgba(9,8,7,.06) 30%,rgba(9,8,7,.42) 58%,rgba(9,8,7,.93) 88%,#0b0a09 100%)}
+.cap{position:absolute;inset-inline:0;bottom:0;padding:0 var(--pad) 140px;max-width:860px;margin:0 auto}
+.place{display:block;font-size:.82rem;font-weight:700;letter-spacing:.02em;
+  color:var(--gold);text-transform:none;margin-bottom:12px}
+html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.74rem}
+.place .yr{color:var(--dim);font-weight:600}
+.place .yr::before{content:'\00B7';margin:0 8px;color:rgba(210,171,78,.6)}
+.line{margin:0;font-size:clamp(1.32rem,5.1vw,2.05rem);line-height:1.42;font-weight:700;letter-spacing:-.01em;
+  text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.line em{font-style:normal;color:var(--gold)}
+.badge{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);inset-inline-start:var(--pad);
+  display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;padding:5px 12px;border-radius:99px;
+  border:1px solid currentColor;background:rgba(11,10,9,.45);backdrop-filter:blur(6px)}
+.badge i{font-style:normal;width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.b-legend{color:var(--legend)} .b-doc{color:var(--doc)}
+.src-btn{margin-top:16px;font-size:.74rem;font-weight:700;color:rgba(243,236,225,.72);
+  border-bottom:1px solid rgba(243,236,225,.3);padding:0 0 2px}
+.src{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease,margin .3s ease;
+  font-size:.76rem;line-height:1.7;color:rgba(243,236,225,.66);margin-top:0}
+.src.open{max-height:180px;opacity:1;margin-top:10px}
+.src a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(210,171,78,.4)}
+
+/* ---------- top bar ---------- */
+.top{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) var(--pad) 12px;
+  background:linear-gradient(180deg,rgba(9,8,7,.72),rgba(9,8,7,0))}
+.brand-logo{height:26px;width:auto;display:block}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.92rem;color:var(--cream);text-decoration:none}
+.bean{width:15px;height:21px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg);flex:0 0 auto}
+.top .sp{flex:1}
+.chip{font-size:.72rem;font-weight:800;border:1px solid rgba(243,236,225,.22);border-radius:99px;padding:5px 12px;
+  background:rgba(11,10,9,.35);backdrop-filter:blur(6px)}
+.chip:hover{border-color:rgba(210,171,78,.6)}
+
+/* ---------- map ---------- */
+.mapbox{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);inset-inline-end:var(--pad);z-index:20;
+  width:clamp(104px,29vw,140px);padding:7px 7px 5px;border-radius:14px;border:1px solid rgba(210,171,78,.22);
+  background:rgba(12,10,9,.55);backdrop-filter:blur(8px);opacity:.94;transition:opacity .4s}
+.mapbox svg{display:block;width:100%;height:auto;direction:ltr}
+.mapbox .mnow{font-size:.6rem;text-align:center;color:var(--dim);font-weight:700;margin-top:2px;letter-spacing:.02em}
+.mland{fill:#382d21;stroke:rgba(243,236,225,.16);stroke-width:.8}
+.mroute{fill:none;stroke:rgba(210,171,78,.75);stroke-width:1.7;stroke-dasharray:2.5 2.5}
+.mdot{fill:#7d6a3d;stroke:#0d1116;stroke-width:.6}
+.mdot.done{fill:var(--gold)}
+.mnow-dot{fill:var(--gold);filter:drop-shadow(0 0 5px rgba(210,171,78,.9))}
+.mhalo{fill:none;stroke:var(--gold);stroke-opacity:.55;stroke-width:1.2;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{r:3;stroke-opacity:.7}100%{r:11;stroke-opacity:0}}
+
+/* ---------- rail ---------- */
+.rail{position:fixed;inset-inline:0;bottom:0;z-index:25;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 16px);
+  background:linear-gradient(0deg,rgba(9,8,7,.92),rgba(9,8,7,.55) 60%,rgba(9,8,7,0))}
+.stations{display:flex;justify-content:space-between;font-size:.66rem;font-weight:800;color:rgba(243,236,225,.5);
+  letter-spacing:.06em;margin-bottom:7px}
+.stations b{color:var(--gold);font-weight:800}
+.chaps{display:flex;font-size:.62rem;font-weight:800;color:rgba(243,236,225,.42);margin-bottom:6px}
+.chaps b{flex:1;padding:0 4px;text-align:center;border-inline-start:1px solid rgba(243,236,225,.14);transition:color .3s}
+.chaps b:first-child{border-inline-start:0}
+.chaps b.on{color:var(--gold)}
+.trackline{position:relative;height:3px;border-radius:3px;background:rgba(243,236,225,.16);overflow:visible}
+.trackline .fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:3px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .55s cubic-bezier(.22,.61,.36,1)}
+.ties{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.ties b{width:2px;height:9px;border-radius:1px;background:rgba(243,236,225,.28)}
+.stops{position:absolute;inset-inline:0;top:-3px;height:9px;display:flex;justify-content:space-between;align-items:center}
+.stops b{width:9px;height:9px;border-radius:50%;background:#2a2521;border:1px solid rgba(243,236,225,.35);transition:.35s}
+.stops b.past{background:var(--gold2);border-color:var(--gold2)}
+.stops b.now{background:var(--gold);border-color:#fff3d0;box-shadow:0 0 0 4px rgba(210,171,78,.22);transform:scale(1.15)}
+.navrow{display:flex;align-items:center;gap:12px;margin-top:12px}
+.navbtn{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;padding:9px 16px;border-radius:99px;
+  border:1px solid rgba(243,236,225,.2);background:rgba(20,17,14,.6);transition:.2s}
+.navbtn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.navbtn.gold{background:var(--gold);color:#1c1405;border-color:transparent}
+.count{direction:ltr;unicode-bidi:isolate;margin-inline-start:auto;font-size:.74rem;font-weight:800;color:rgba(243,236,225,.6);font-variant-numeric:tabular-nums}
+.hint{position:fixed;inset-inline-end:calc(var(--pad) + 4px);bottom:calc(env(safe-area-inset-bottom,0px) + 108px);z-index:24;
+  font-size:.7rem;font-weight:700;color:rgba(243,236,225,.7);display:flex;align-items:center;gap:6px;
+  transition:opacity .5s;pointer-events:none}
+.hint.gone{opacity:0}
+.hint span{animation:sway 1.8s ease-in-out infinite}
+@keyframes sway{50%{transform:translateX(-6px)}}
+
+/* ---------- intro ---------- */
+.intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;text-align:center;padding:32px;
+  background:radial-gradient(120% 80% at 50% 0%,#2a2015 0%,#0b0a09 68%);transition:opacity .6s,visibility .6s}
+.intro.gone{opacity:0;visibility:hidden}
+.intro-in{max-width:560px}
+.intro-logo{height:34px;width:auto;display:block;margin:0 auto 18px}
+.intro .k{font-size:.74rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.intro h1{font-size:clamp(2rem,8.6vw,3.4rem);line-height:1.16;margin:14px 0 12px;font-weight:900;
+  background:linear-gradient(180deg,#fff 15%,#e7cf9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:rgba(243,236,225,.78);font-size:clamp(.95rem,3.6vw,1.06rem);line-height:1.75;margin:0 0 26px}
+.intro .go{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1c1405;font-weight:900;
+  padding:15px 30px;border-radius:99px;box-shadow:0 14px 44px rgba(210,171,78,.3)}
+.intro .meta{margin-top:18px;font-size:.72rem;color:rgba(243,236,225,.45);font-weight:700}
+@media (max-width:420px){.cap{padding-bottom:124px}}
+@media (prefers-reduced-motion:reduce){.track{transition:none}.scene .art{transition:none;transform:none}.mhalo{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <div class="intro-in">
+    <img class="intro-logo" src="../images/logo/lucca-academy-light.svg" alt="Lucca Academy" height="34">
+    <div class="k" data-ar="رحلة القهوة" data-en="The coffee journey">رحلة القهوة</div>
+    <h1 data-ar="حكاية تبدأ بشجرة" data-en="A story that starts with a tree">حكاية تبدأ بشجرة</h1>
+    <p data-ar="مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة."
+       data-en="One scene after another: from an Ethiopian slope to the port of Mocha. Swipe, or tap Next, and walk with the bean step by step.">مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة.</p>
+    <button class="go" id="go"><span data-ar="ابدأ الرحلة" data-en="Start the journey">ابدأ الرحلة</span> <b id="goArrow">←</b></button>
+    <div class="meta" data-ar="٩ مشاهد · المحطتان الأولى والثانية: إثيوبيا ثم اليمن" data-en="9 scenes · first two stations: Ethiopia, then Yemen">٩ مشاهد · المحطتان الأولى والثانية: إثيوبيا ثم اليمن</div>
+  </div>
+</div>
+
+<div class="top">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../images/logo/lucca-academy-light.svg" alt="Lucca Academy — أكاديمية لوكا" height="26"></a>
+  <div class="sp"></div>
+  <button class="chip" id="langBtn">English</button>
+</div>
+
+<div class="mapbox" id="mapbox" aria-hidden="true">
+  <svg viewBox="0 0 200 150" id="msvg">
+    <defs>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a20"/><stop offset="1" stop-color="#0d1116"/></linearGradient>
+    </defs>
+    <rect width="200" height="150" fill="url(#sea)"/>
+    <path class="mland" d="M30 10.5 L36.7 22.5 L50 42.5 L60 62.5 L70 75 L76.7 83.5 L86.7 91 L100 102 L113.3 105 L133.3 102.5 L153.3 101 L170 110 L200 150 L0 150 L0 10.5 Z"/>
+    <path class="mland" d="M30 10.5 L45.7 13 L61.3 32.5 L73.3 52.5 L86.7 67.5 L103.3 85 L113.3 96 L140 92.5 L160 85 L180 72.5 L193.3 50 L190 32.5 L173.3 28.5 L153.3 32.5 L140 50 L136.7 9 L140 0 L30 0 Z"/>
+    <path class="mroute" d="M52 123.5 Q80 108 106.7 83.5 L102 93.5 M106.7 83.5 Q96 66 78.7 53"/>
+    <circle class="mdot" data-d="0" cx="52" cy="123.5" r="2.4"/>
+    <circle class="mdot" data-d="1" cx="106.7" cy="83.5" r="2.4"/>
+    <circle class="mdot" data-d="2" cx="102" cy="93.5" r="2.4"/>
+    <circle class="mdot" data-d="3" cx="78.7" cy="53" r="2.4"/>
+    <g id="mk" transform="translate(52 123.5)"><circle class="mhalo" r="3"/><circle class="mnow-dot" r="3.1"/></g>
+  </svg>
+  <div class="mnow" id="mnow">كافا</div>
+</div>
+
+<div class="deck"><div class="track" id="track"></div></div>
+
+<div class="rail">
+  <div class="chaps" id="chaps"></div>
+  <div class="trackline"><div class="fill" id="fill"></div><div class="ties" id="ties"></div><div class="stops" id="stops"></div></div>
+  <div class="navrow">
+    <button class="navbtn" id="prev"><b class="ar">→</b><span id="prevLbl">السابق</span></button>
+    <button class="navbtn gold" id="next"><span id="nextLbl">التالي</span> <b class="ar">←</b></button>
+    <div class="count" id="count">١ / ٩</div>
+  </div>
+</div>
+<div class="hint gone" id="hint"><span>⇠</span><i id="hintTxt">اسحب</i></div>
+<script>
+(function(){
+var SCN=[
+ {img:'01-goats-dusk.jpg',pos:'78% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+  place:{ar:'إثيوبيا · هضبة كافا',en:'Ethiopia · the Kafa highlands'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'في هضبة إثيوبية، رأى راعٍ صغير ماعزه تنطّ بعد حبّات حمراء. توقّف ينظر، ثم لاحظ شيئًا آخر: <em>الماعز لم تنم تلك الليلة</em>.',
+        en:'On an Ethiopian slope a young goatherd watched his goats leap after red berries. He stopped to look, then noticed something else: <em>the goats did not sleep that night</em>.'},
+  src:{ar:'أقدم نسخة مطبوعة من حكاية الماعز ظهرت في روما سنة ١٦٧١، والراعي فيها بلا اسم — فهي أسطورة، لا سجل.',
+       en:'The oldest printed version of the goat story appeared in Rome in 1671, with no name for the herder, so it is a legend, not a record.'},
+  url:'https://www.snopes.com/fact-check/coffee-discovered-dancing-goats/',sl:{ar:'Snopes',en:'Snopes'}},
+ {img:'02-door.jpg',pos:'38% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+  place:{ar:'إثيوبيا · باب الدير',en:'Ethiopia · the monastery door'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'حمل الحبّات إلى رهبان الدير. قالوا: لا نعرفها. لكن الراهب الأكبر كان يعرف شيئًا عن السهر، <em>فأخذه من كتفه إلى الداخل</em>.',
+        en:'He carried the berries to the monks. They did not know them. But the eldest monk knew something about staying awake, <em>and led him inside by the shoulder</em>.'},
+  src:{ar:'الحكاية كلها من مجمّع حكايات القهوة الأولى (Coffearium) — أسطورة شعبية، لا وثيقة.',
+       en:'The whole tale comes from Coffearium\u2019s collection of early coffee legends. A folk story, not a document.'},
+  url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
+ {img:'03-ashes.jpg',pos:'50% 42%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+  place:{ar:'إثيوبيا · الرماد',en:'Ethiopia · the ashes'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'رموها في النار لتختفي. في الصباح كان في الرماد شيء أسود ما زال يشمّ. <em>لم يجرؤ أحد أن يلمسه… إلا واحد</em>.',
+        en:'They threw them into the fire to make them disappear. In the morning something black in the ashes still smelled of it. <em>Nobody dared touch it. Except one</em>.'},
+  src:{ar:'نفس المصدر: الحكاية تروي أن الرهبان حاولوا حرق الحبّات فانقلب الرماد إلى رائحة.',
+       en:'Same source: in the tale the monks tried to burn the beans, and the ashes turned into a scent.'},
+  url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
+ {img:'04-cup.jpg',pos:'46% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+  place:{ar:'إثيوبيا · أول فنجان',en:'Ethiopia · the first cup'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'سحقوها، وصبّوا عليها الماء في إناء طين، وشربوا. الحكاية نفسها لم تُكتب إلا سنة ١٦٧١ — <em>فمن رواها كل هذه القرون؟</em>',
+        en:'They crushed it, poured water over it in a clay pot, and drank. The tale itself was not written down until 1671, so <em>who carried it all those centuries?</em>'},
+  src:{ar:'لا يوجد تسجيل للحكاية قبل ١٦٧١، واسم «كلدي» ظهر في نص فرنسي سنة ١٨٨٢.',
+       en:'There is no record of the story before 1671, and the name \u201cKaldi\u201d first appears in a French text of 1882.'},
+  url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
+ {img:'05-night.jpg',pos:'50% 46%',mk:[106.7,83.5],mkd:1,ep:2,ch:{ar:'اليمن',en:'Yemen'},
+  place:{ar:'اليمن · ليل الصوفية',en:'Yemen · a Sufi night'},yr:{ar:'القرن ١٥',en:'15th century'},ev:'doc',
+  line:{ar:'في ليل اليمن، احتاج أناس إلى أن يبقوا مستيقظين حتى الفجر. وجدوا شرابًا يفعل ذلك. وبعد سنوات، صار في المدينة مكان اسمه المقهى — <em>وهناك بدأ الخطر</em>.',
+        en:'In a Yemeni night, people needed to stay awake until dawn. They found a drink that did it. A few years later the city had a place called the coffeehouse, <em>and that is where the danger started</em>.'},
+  src:{ar:'أقدم أدلة موثوقة على شرب القهوة: جماعات الصوفية في اليمن في القرن الخامس عشر، استعملوها للسهر في الذكر.',
+       en:'The earliest credible evidence of coffee drinking: Sufi communities in Yemen in the 15th century, who used it to stay awake for night devotions.'},
+  url:'https://en.wikipedia.org/wiki/Qahwah',sl:{ar:'Wikipedia: Qahwah',en:'Wikipedia: Qahwah'}},
+ {teaser:true,mk:[78.7,53],mkd:3,ep:2,ch:{ar:'',en:''},place:{ar:'الحلقة الجاية',en:'Next episode'},
+  yr:{ar:'اليمن: المدينة التي لا تنام',en:'Yemen: the city that never sleeps'},ev:'',
+  line:{ar:'المقهى اتفتح، والناس بدأت تتكلم… والحكام بدأوا يسمعوا.',
+        en:'The coffeehouse opened, people started talking, and the rulers started listening.'},
+  src:{ar:'المصادر اتقرأت في ٥ ديسمبر ٢٠٢٦. كل مشهد مبني على الصفحة المذكورة فيه.',
+       en:'Sources read on 5 December 2026. Every scene rests on the page cited in it.'},
+  url:'',sl:''}
+];
+var MARK={legend:{ar:'أسطورة',en:'Legend',m:'\u201C'},doc:{ar:'موثّق',en:'Documented',m:'\u2713'}};
+var MKLAB={ar:['كافا','اليمن','المخا','مكة'],en:['Kafa','Yemen','Mocha','Mecca']};
+var lang='ar', i=0, track=document.getElementById('track'), busy=false;
+function T(o){return (o&&(o[lang]||o.ar))||''}
+function num(n){n=String(n);return lang==='ar'?n.replace(/[0-9]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]}):n}
+function build(){
+  var h='';
+  SCN.forEach(function(s,k){
+    h+='<figure class="scene'+(s.teaser?' teaser':'')+'" data-k="'+k+'">';
+    if(s.teaser){h+='<img class="art" src="img/08-mocha.jpg" alt="" loading="lazy" decoding="async">';}
+    else{h+='<img class="art" src="img/'+s.img+'" alt="" style="object-position:'+(s.pos||'50% 50%')+'" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';}
+    h+='<div class="scrim"></div>';
+    if(s.ev){var m=MARK[s.ev];h+='<div class="badge b-'+s.ev+'"><i></i>'+T({ar:m.ar,en:m.en})+'</div>';}
+    if(s.teaser){
+      h+='<div class="endcard"><img class="endlogo" src="../images/logo/lucca-academy-light.svg" alt="Lucca Academy">'
+       +'<div class="ek">'+T(s.place)+'</div><h2>'+T(s.yr)+'</h2><p class="etext">'+T(s.line)+'</p>'
+       +'<div class="endbtns"><button type="button" class="btn-gold" id="restart">'+(lang==='ar'?'ابدأ من الأول':'Start over')+'</button>'
+       +'<a class="btn-line" href="../espresso-why.html">'+(lang==='ar'?'شوف درس الإسبريسو':'See the espresso lesson')+'</a></div>'
+       +'<div class="esrc">'+T(s.src)+'</div></div>';
+      h+='</figure>';return;
+    }
+    h+='<figcaption class="cap"><div class="place"><span>'+T(s.place)+'</span> <span class="yr">'+T(s.yr)+'</span></div>';
+    h+='<p class="line">'+T(s.line)+'</p>';
+    if(s.url){h+='<button class="src-btn" type="button">'+(lang==='ar'?'المصدر':'Source')+'</button><div class="src">'+T(s.src)+' <a href="'+s.url+'" target="_blank" rel="noopener">'+T(s.sl)+'</a></div>';}
+    else{h+='<div class="src" style="max-height:none;opacity:1;margin-top:14px">'+T(s.src)+'</div>';}
+    h+='</figcaption></figure>';
+  });
+  track.innerHTML=h;
+  var st='';SCN.forEach(function(s,k){st+='<b data-k="'+k+'"></b>'});
+  document.getElementById('stops').innerHTML=st;
+  var gr=[];
+  SCN.forEach(function(s,k){if(s.teaser)return;var n=T(s.ch);if(!gr.length||gr[gr.length-1].n!==n)gr.push({n:n,start:k,c:1});else gr[gr.length-1].c++;});
+  var chh='';gr.forEach(function(g){chh+='<b data-s="'+g.start+'" style="flex:'+g.c+'">'+g.n+'</b>'});
+  document.getElementById('chaps').innerHTML=chh;
+  var ti='';for(var j=0;j<SCN.length-1;j++){ti+='<b></b>'}
+  document.getElementById('ties').innerHTML=ti;
+  var rb=document.getElementById('restart');
+  if(rb)rb.addEventListener('click',function(){i=0;paint();document.getElementById('intro').classList.add('gone')});
+  track.querySelectorAll('.src-btn').forEach(function(b){
+    b.addEventListener('click',function(){b.nextElementSibling.classList.toggle('open')});
+  });
+  paint();
+}
+function paint(){
+  track.style.transform='translateX(-'+(i*100)+'%)';
+  var sc=track.querySelectorAll('.scene');
+  sc.forEach(function(el,k){el.classList.toggle('on',k===i)});
+  document.querySelectorAll('#stops b').forEach(function(b,k){
+    b.className=k<i?'past':(k===i?'now':'');
+  });
+  document.getElementById('fill').style.width=(SCN.length>1?(i/(SCN.length-1)*100):0)+'%';
+  document.getElementById('count').textContent=num(i+1)+' / '+num(SCN.length);
+  document.getElementById('prev').disabled=(i===0);
+  document.getElementById('next').disabled=(i===SCN.length-1);
+  var s=SCN[i],mk=document.getElementById('mk');
+  mk.setAttribute('transform','translate('+s.mk[0]+' '+s.mk[1]+')');
+  var dk=(s.mkd==null?0:s.mkd);
+  document.querySelectorAll('.mdot').forEach(function(d,k){d.classList.toggle('done',k<=dk)});
+  document.getElementById('mnow').textContent=MKLAB[lang][dk];
+  document.querySelectorAll('#chaps b').forEach(function(b){b.classList.toggle('on',(+b.dataset.s)<=i)});
+  var nx=SCN[i+1];if(nx&&nx.img){var p=new Image();p.src='img/'+nx.img;}
+  if(i>0)document.getElementById('hint').classList.add('gone');
+}
+function go(n){
+  if(n<0||n>SCN.length-1||n===i)return;
+  i=n;paint();
+}
+function setLang(l){
+  lang=(l==='en')?'en':'ar';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
+  document.querySelectorAll('[data-ar][data-en]').forEach(function(el){var v=el.getAttribute('data-'+lang);if(v!=null)el.textContent=v});
+  document.getElementById('langBtn').textContent=(lang==='ar'?'English':'العربية');
+  document.getElementById('prevLbl').textContent=(lang==='ar'?'السابق':'Back');
+  document.getElementById('nextLbl').textContent=(lang==='ar'?'التالي':'Next');
+  document.querySelectorAll('.navbtn .ar').forEach(function(b){b.textContent=(lang==='ar'?'\u2190':'\u2192')});
+  var pb=document.querySelector('#prev .ar'),nb=document.querySelector('#next .ar');
+  if(pb)pb.textContent=(lang==='ar'?'\u2192':'\u2190');
+  if(nb)nb.textContent=(lang==='ar'?'\u2190':'\u2192');
+  document.getElementById('goArrow').textContent=(lang==='ar'?'\u2190':'\u2192');
+  document.getElementById('hintTxt').textContent=(lang==='ar'?'اسحب':'Swipe');
+  try{localStorage.setItem('wha_lang',lang)}catch(e){}
+  build();
+}
+document.getElementById('langBtn').addEventListener('click',function(){setLang(lang==='ar'?'en':'ar')});
+document.getElementById('next').addEventListener('click',function(){go(i+1)});
+document.getElementById('prev').addEventListener('click',function(){go(i-1)});
+document.getElementById('go').addEventListener('click',function(){
+  document.getElementById('intro').classList.add('gone');
+  document.getElementById('hint').classList.remove('gone');
+  setTimeout(function(){document.getElementById('hint').classList.add('gone')},4200);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){go(i+1);e.preventDefault()}
+  if(e.key==='ArrowRight'||e.key==='PageUp'){go(i-1);e.preventDefault()}
+});
+var sx=0,sy=0,st=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+document.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Date.now()-st>900)return;
+  if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?go(i+1):go(i-1)}
+},{passive:true});
+var wl=0,acc=0;
+document.addEventListener('wheel',function(e){
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){acc+=e.deltaX}else{acc+=e.deltaY}
+  var now=Date.now();
+  if(now-wl<620)return;
+  if(Math.abs(acc)>34){acc>0?go(i+1):go(i-1);wl=now;acc=0}
+},{passive:true});
+try{var s=localStorage.getItem('wha_lang');if(s==='en'){setLang('en')}else{build()}}catch(e){build()}
+})();
+</script>
+</body>
+</html>
