@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .track{display:flex;height:100%;will-change:transform;transition:transform .62s cubic-bezier(.22,.61,.36,1)}
 .scene{position:relative;flex:0 0 100%;margin:0;height:100%;overflow:hidden;direction:rtl}
 html[lang="en"] .scene{direction:ltr}
-.scene .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);
+.scene .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);
   transition:transform 9s linear;background:#171310}
 .scene.on .art{transform:scale(1)}
 .scene.teaser .scrim{background:linear-gradient(180deg,rgba(9,8,7,.86) 0%,rgba(9,8,7,.7) 38%,rgba(9,8,7,.92) 100%)}
@@ -38,7 +38,7 @@ html[lang="en"] .scene{direction:ltr}
 .endlogo{height:clamp(34px,9vw,46px);width:auto;display:block;margin-bottom:2px}
 .endcard .ek{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 html[lang="ar"] .endcard .ek{letter-spacing:.02em;font-size:.82rem;text-transform:none}
-.endcard h2{margin:0;font-size:clamp(1.9rem,7.4vw,2.9rem);font-weight:900;line-height:1.2;
+.endcard h2{text-wrap:balance;margin:0;font-size:clamp(1.9rem,7.4vw,2.9rem);font-weight:900;line-height:1.2;
   background:linear-gradient(180deg,#fff 15%,#e7cf9a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .endcard .etext{margin:0;max-width:34rem;font-size:clamp(.98rem,3.7vw,1.12rem);line-height:1.7;color:rgba(243,236,225,.8)}
 .endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
@@ -49,7 +49,7 @@ html[lang="ar"] .endcard .ek{letter-spacing:.02em;font-size:.82rem;text-transfor
 .btn-line:hover{border-color:var(--gold);color:var(--gold)}
 .endcard .esrc{max-width:32rem;font-size:.72rem;line-height:1.65;color:rgba(243,236,225,.5);margin-top:4px}
 .scrim{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(9,8,7,.62) 0%,rgba(9,8,7,.06) 30%,rgba(9,8,7,.42) 58%,rgba(9,8,7,.93) 88%,#0b0a09 100%)}
+  background:linear-gradient(180deg,rgba(9,8,7,.34) 0%,rgba(9,8,7,0) 24%,rgba(9,8,7,0) 44%,rgba(9,8,7,.5) 72%,rgba(9,8,7,.88) 100%)}
 .cap{position:absolute;inset-inline:0;bottom:0;padding:0 var(--pad) 140px;max-width:860px;margin:0 auto}
 .place{display:block;font-size:.82rem;font-weight:700;letter-spacing:.02em;
   color:var(--gold);text-transform:none;margin-bottom:12px}
@@ -74,7 +74,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 /* ---------- top bar ---------- */
 .top{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;align-items:center;gap:10px;
   padding:calc(env(safe-area-inset-top,0px) + 14px) var(--pad) 12px;
-  background:linear-gradient(180deg,rgba(9,8,7,.72),rgba(9,8,7,0))}
+  background:linear-gradient(180deg,rgba(9,8,7,.42),rgba(9,8,7,0))}
 .brand-logo{height:26px;width:auto;display:block}
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.92rem;color:var(--cream);text-decoration:none}
 .bean{width:15px;height:21px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg);flex:0 0 auto}
@@ -99,10 +99,14 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 
 /* ---------- rail ---------- */
 .rail{position:fixed;inset-inline:0;bottom:0;z-index:25;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 16px);
-  background:linear-gradient(0deg,rgba(9,8,7,.92),rgba(9,8,7,.55) 60%,rgba(9,8,7,0))}
+  background:linear-gradient(0deg,rgba(9,8,7,.8),rgba(9,8,7,.32) 60%,rgba(9,8,7,0))}
 .stations{display:flex;justify-content:space-between;font-size:.66rem;font-weight:800;color:rgba(243,236,225,.5);
   letter-spacing:.06em;margin-bottom:7px}
 .stations b{color:var(--gold);font-weight:800}
+.chaps{display:flex;font-size:.62rem;font-weight:800;color:rgba(243,236,225,.42);margin-bottom:6px}
+.chaps b{flex:1;padding:0 4px;text-align:center;border-inline-start:1px solid rgba(243,236,225,.14);transition:color .3s}
+.chaps b:first-child{border-inline-start:0}
+.chaps b.on{color:var(--gold)}
 .trackline{position:relative;height:3px;border-radius:3px;background:rgba(243,236,225,.16);overflow:visible}
 .trackline .fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:3px;
   background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .55s cubic-bezier(.22,.61,.36,1)}
@@ -153,7 +157,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
     <p data-ar="مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة."
        data-en="One scene after another: from an Ethiopian slope to the port of Mocha. Swipe, or tap Next, and walk with the bean step by step.">مشهد وراء مشهد: من هضبة إثيوبية إلى ميناء المخا. اسحب بإيدك، أو دوس «التالي»، وامشِ مع الحبّة خطوة خطوة.</p>
     <button class="go" id="go"><span data-ar="ابدأ الرحلة" data-en="Start the journey">ابدأ الرحلة</span> <b id="goArrow">←</b></button>
-    <div class="meta" data-ar="٩ مشاهد · المحطتان الأولى والثانية: إثيوبيا ثم اليمن" data-en="9 scenes · first two stations: Ethiopia, then Yemen">٩ مشاهد · المحطتان الأولى والثانية: إثيوبيا ثم اليمن</div>
+    <div class="meta" id="meta"></div>
   </div>
 </div>
 
@@ -184,7 +188,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 <div class="deck"><div class="track" id="track"></div></div>
 
 <div class="rail">
-  <div class="stations"><b id="stA">إثيوبيا</b><b id="stB">اليمن</b></div>
+  <div class="chaps" id="chaps"></div>
   <div class="trackline"><div class="fill" id="fill"></div><div class="ties" id="ties"></div><div class="stops" id="stops"></div></div>
   <div class="navrow">
     <button class="navbtn" id="prev"><b class="ar">→</b><span id="prevLbl">السابق</span></button>
@@ -196,68 +200,47 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 <script>
 (function(){
 var SCN=[
- {img:'01-goats.jpg',mk:[52,123.5],place:{ar:'إثيوبيا · هضبة كافا',en:'Ethiopia · the Kafa highlands'},
-  yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
-  line:{ar:'في هضبة إثيوبية، رأى راعٍ صغير ماعزه تنطّ وتلعب بعد ما أكلت حبّات حمراء من شجرة. توقّف ينظر، وسأل نفسه: أيّ شيء غيّر مزاجها؟',
-        en:'On an Ethiopian slope, a young goatherd saw his goats leap and play after eating red berries from a tree. He stopped to watch and asked himself: what changed their mood?'},
+ {img:'01-goats-dusk',pos:'78% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+  place:{ar:'إثيوبيا · هضبة كافا',en:'Ethiopia · the Kafa highlands'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'في هضبة إثيوبية، رأى راعٍ صغير ماعزه تنطّ بعد حبّات حمراء. توقّف ينظر، ثم لاحظ شيئًا آخر: <em>الماعز لم تنم تلك الليلة</em>.',
+        en:'On an Ethiopian slope a young goatherd watched his goats leap after red berries. He stopped to look, then noticed something else: <em>the goats did not sleep that night</em>.'},
   src:{ar:'أقدم نسخة مطبوعة من حكاية الماعز ظهرت في روما سنة ١٦٧١، والراعي فيها بلا اسم — فهي أسطورة، لا سجل.',
        en:'The oldest printed version of the goat story appeared in Rome in 1671, with no name for the herder, so it is a legend, not a record.'},
   url:'https://www.snopes.com/fact-check/coffee-discovered-dancing-goats/',sl:{ar:'Snopes',en:'Snopes'}},
- {img:'02-goatherd.jpg',mk:[52,123.5],place:{ar:'إثيوبيا · باب الدير',en:'Ethiopia · the monastery door'},
-  yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
-  line:{ar:'حمل الحبّات في كفّه إلى رهبان الدير، فما عرفوا لها اسمًا ولا فائدة. لم يعرف أحد أنها ستصبح أشهر شجرة في العالم.',
-        en:'He carried the berries in his palm to the monastery, where the monks had no name for them and no use. Nobody knew this would become the most famous tree in the world.'},
-  src:{ar:'الحكاية كلها من مصدر واحد: مجمّع حكايات القهوة الأولى (Coffearium) — أسطورة شعبية، لا وثيقة.',
-       en:'The whole tale comes from one place: Coffearium\u2019s collection of early coffee legends. A folk story, not a document.'},
+ {img:'02-door',pos:'38% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+  place:{ar:'إثيوبيا · باب الدير',en:'Ethiopia · the monastery door'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'حمل الحبّات إلى رهبان الدير. قالوا: لا نعرفها. لكن الراهب الأكبر كان يعرف شيئًا عن السهر، <em>فأخذه من كتفه إلى الداخل</em>.',
+        en:'He carried the berries to the monks. They did not know them. But the eldest monk knew something about staying awake, <em>and led him inside by the shoulder</em>.'},
+  src:{ar:'الحكاية كلها من مجمّع حكايات القهوة الأولى (Coffearium) — أسطورة شعبية، لا وثيقة.',
+       en:'The whole tale comes from Coffearium\u2019s collection of early coffee legends. A folk story, not a document.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'03-fire.jpg',mk:[52,123.5],place:{ar:'إثيوبيا · النار',en:'Ethiopia · the fire'},
-  yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
-  line:{ar:'رموها في النار لتختفي، فخرج عبير لم يشمّوه قبل ذلك. من تلك النار أخذ الناس أول درس في التحميص.',
-        en:'They threw them into the fire to make them disappear, and a scent rose that they had never smelled. From that fire came the first lesson in roasting.'},
+ {img:'03-ashes',pos:'50% 42%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+  place:{ar:'إثيوبيا · الرماد',en:'Ethiopia · the ashes'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'رموها في النار لتختفي. في الصباح كان في الرماد شيء أسود ما زال يشمّ. <em>لم يجرؤ أحد أن يلمسه… إلا واحد</em>.',
+        en:'They threw them into the fire to make them disappear. In the morning something black in the ashes still smelled of it. <em>Nobody dared touch it. Except one</em>.'},
   src:{ar:'نفس المصدر: الحكاية تروي أن الرهبان حاولوا حرق الحبّات فانقلب الرماد إلى رائحة.',
        en:'Same source: in the tale the monks tried to burn the beans, and the ashes turned into a scent.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'04-roast.jpg',mk:[52,123.5],place:{ar:'إثيوبيا · إناء الطين',en:'Ethiopia · the clay pot'},
-  yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
-  line:{ar:'جمعوا الحبّات المحمّصة من الرماد، سحقوها، وصبّوا عليها الماء في إناء من طين، وشربوا. هكذا تقول الحكاية.',
-        en:'They gathered the roasted beans from the ashes, crushed them, poured water over them in a clay pot, and drank. That is what the story says.'},
+ {img:'04-cup',pos:'46% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+  place:{ar:'إثيوبيا · أول فنجان',en:'Ethiopia · the first cup'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
+  line:{ar:'سحقوها، وصبّوا عليها الماء في إناء طين، وشربوا. الحكاية نفسها لم تُكتب إلا سنة ١٦٧١ — <em>فمن رواها كل هذه القرون؟</em>',
+        en:'They crushed it, poured water over it in a clay pot, and drank. The tale itself was not written down until 1671, so <em>who carried it all those centuries?</em>'},
   src:{ar:'لا يوجد تسجيل للحكاية قبل ١٦٧١، واسم «كلدي» ظهر في نص فرنسي سنة ١٨٨٢.',
        en:'There is no record of the story before 1671, and the name \u201cKaldi\u201d first appears in a French text of 1882.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'05-night.jpg',mk:[106.7,83.5],place:{ar:'اليمن · ليل الصوفية',en:'Yemen · a Sufi night'},
-  yr:{ar:'القرن ١٥',en:'15th century'},ev:'doc',
-  line:{ar:'في ليل اليمن، احتاج أناس إلى أن يبقوا مستيقظين حتى الفجر. وجدوا شرابًا يفعل ذلك. من هنا يبدأ أول فنجان نستطيع أن نؤرّخه.',
-        en:'In a Yemeni night, people needed to stay awake until dawn. They found a drink that did it. Here begins the first cup we can actually date.'},
+ {img:'05-night',pos:'50% 46%',mk:[106.7,83.5],mkd:1,ep:2,ch:{ar:'اليمن',en:'Yemen'},
+  place:{ar:'اليمن · ليل الصوفية',en:'Yemen · a Sufi night'},yr:{ar:'القرن ١٥',en:'15th century'},ev:'doc',
+  line:{ar:'في ليل اليمن، احتاج أناس إلى أن يبقوا مستيقظين حتى الفجر. وجدوا شرابًا يفعل ذلك. وبعد سنوات، صار في المدينة مكان اسمه المقهى — <em>وهناك بدأ الخطر</em>.',
+        en:'In a Yemeni night, people needed to stay awake until dawn. They found a drink that did it. A few years later the city had a place called the coffeehouse, <em>and that is where the danger started</em>.'},
   src:{ar:'أقدم أدلة موثوقة على شرب القهوة: جماعات الصوفية في اليمن في القرن الخامس عشر، استعملوها للسهر في الذكر.',
        en:'The earliest credible evidence of coffee drinking: Sufi communities in Yemen in the 15th century, who used it to stay awake for night devotions.'},
   url:'https://en.wikipedia.org/wiki/Qahwah',sl:{ar:'Wikipedia: Qahwah',en:'Wikipedia: Qahwah'}},
- {img:'06-pour.jpg',mk:[106.7,83.5],place:{ar:'اليمن · الصبّ',en:'Yemen · the pour'},
-  yr:{ar:'القرن ١٥',en:'15th century'},ev:'doc',
-  line:{ar:'وصار للقهوة طقس: إناء فخّاري صغير، وفناجين بلا أيدي، وصبّ لا يتوقّف حتى تمتلئ كلها.',
-        en:'Coffee became a ritual: a small clay pot, cups without handles, and a pour that does not stop until every cup is full.'},
-  src:{ar:'طقس الصبّ اليمني وأدواته الفخّارية موصوفة في المصادر نفسها التي تذكر انتشار القهوة من اليمن.',
-       en:'The Yemeni pour and its clay vessels are described in the same sources that record coffee spreading out of Yemen.'},
-  url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'07-terraces.jpg',mk:[106.7,83.5],place:{ar:'اليمن · المدرجات',en:'Yemen · the terraces'},
-  yr:{ar:'القرنان ١٥–١٦',en:'15th to 16th century'},ev:'doc',
-  line:{ar:'ثم خرجت من الغابة إلى الجبل. قطعوا المدرجات حجرًا حجرًا وزرعوها، فصارت القهوة محصولًا يُنتظر، لا شجرة تُصادَف.',
-        en:'Then it left the forest for the mountain. They cut terraces stone by stone and planted it, so coffee became a crop people wait for, not a tree they happen upon.'},
-  src:{ar:'دراسة الجينوم (Nature Genetics 2024) تتفق مع بدء زراعة الأرابيكا في اليمن في القرنين ١٥ و١٦.',
-       en:'The 2024 Nature Genetics genome study agrees that arabica cultivation began in Yemen in the 15th to 16th century.'},
-  url:'https://www.nature.com/articles/s41588-024-01695-w',sl:{ar:'Nature Genetics 2024',en:'Nature Genetics 2024'}},
- {img:'08-mocha.jpg',mk:[102,93.5],place:{ar:'اليمن · ميناء المخا',en:'Yemen · the port of Mocha'},
-  yr:{ar:'القرن ١٦',en:'16th century'},ev:'doc',
-  line:{ar:'ومن ميناء المخا خرجت الحبّة إلى البحر، وحملت معها اسم الميناء. من هنا بدأت القهوة تسافر، ومن هنا جاء اسم «موكا».',
-        en:'From the port of Mocha the bean went out to sea and carried the port\u2019s name with it. Here coffee began to travel, and here the word \u201cmocha\u201d came from.'},
-  src:{ar:'المخا كانت ميناء تصدير البن اليمني إلى أوروبا، ومن اسمها جاء اسم «موكا» للبن.',
-       en:'Mocha was the port that shipped Yemeni coffee to Europe, and the coffee name \u201cmocha\u201d comes from it.'},
-  url:'https://en.wikipedia.org/wiki/Coffeehouse',sl:{ar:'Wikipedia: Coffeehouse',en:'Wikipedia: Coffeehouse'}},
- {teaser:true,mk:[78.7,53],place:{ar:'المحطة الجاية',en:'Next station'},
-  yr:{ar:'مكة ١٥١١',en:'Mecca, 1511'},ev:'',
-  line:{ar:'مكة ١٥١١: أول قرار يمنع القهوة في السجل. بعدها إسطنبول، البندقية، فيينا، والبرازيل — الرحلة لسه طويلة.',
-        en:'Mecca, 1511: the first recorded ban on coffee. Then Istanbul, Venice, Vienna, Brazil. The journey is long.'},
-  src:{ar:'المصادر اتقرأت في ٥ ديسمبر ٢٠٢٦. كل مشهد مبني على الصفحات المذكورة فيه.',
-       en:'Sources read on 5 December 2026. Every scene rests on the pages cited in it.'},
+ {teaser:true,mk:[78.7,53],mkd:3,ep:2,ch:{ar:'',en:''},place:{ar:'الحلقة الجاية',en:'Next episode'},
+  yr:{ar:'اليمن: المدينة التي لا تنام',en:'Yemen: the city that never sleeps'},ev:'',
+  line:{ar:'المقهى اتفتح، والناس بدأت تتكلم… والحكام بدأوا يسمعوا.',
+        en:'The coffeehouse opened, people started talking, and the rulers started listening.'},
+  src:{ar:'المصادر اتقرأت في ٥ ديسمبر ٢٠٢٦. كل مشهد مبني على الصفحة المذكورة فيه.',
+       en:'Sources read on 5 December 2026. Every scene rests on the page cited in it.'},
   url:'',sl:''}
 ];
 var MARK={legend:{ar:'أسطورة',en:'Legend',m:'\u201C'},doc:{ar:'موثّق',en:'Documented',m:'\u2713'}};
@@ -269,8 +252,8 @@ function build(){
   var h='';
   SCN.forEach(function(s,k){
     h+='<figure class="scene'+(s.teaser?' teaser':'')+'" data-k="'+k+'">';
-    if(s.teaser){h+='<img class="art" src="images/journey/08-mocha.jpg" alt="" loading="lazy" decoding="async">';}
-    else{h+='<img class="art" src="images/journey/'+s.img+'" alt="" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';}
+    if(s.teaser){h+='<img class="art" src="images/journey/08-mocha-1800.webp" srcset="images/journey/08-mocha-1200.webp 1200w,images/journey/08-mocha-1800.webp 1800w,images/journey/08-mocha-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">';}
+    else{h+='<img class="art" src="images/journey/'+s.img+'-1800.webp" srcset="images/journey/'+s.img+'-1200.webp 1200w,images/journey/'+s.img+'-1800.webp 1800w,images/journey/'+s.img+'-2400.webp 2400w" sizes="100vw" alt="" style="object-position:'+(s.pos||'50% 50%')+'" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';}
     h+='<div class="scrim"></div>';
     if(s.ev){var m=MARK[s.ev];h+='<div class="badge b-'+s.ev+'"><i></i>'+T({ar:m.ar,en:m.en})+'</div>';}
     if(s.teaser){
@@ -290,6 +273,12 @@ function build(){
   track.innerHTML=h;
   var st='';SCN.forEach(function(s,k){st+='<b data-k="'+k+'"></b>'});
   document.getElementById('stops').innerHTML=st;
+  var gr=[];
+  SCN.forEach(function(s,k){if(s.teaser)return;var n=T(s.ch);if(!gr.length||gr[gr.length-1].n!==n)gr.push({n:n,start:k,c:1});else gr[gr.length-1].c++;});
+  var chh='';gr.forEach(function(g){chh+='<b data-s="'+g.start+'" style="flex:'+g.c+'">'+g.n+'</b>'});
+  document.getElementById('chaps').innerHTML=chh;
+  var mt=document.getElementById('meta');
+  if(mt)mt.textContent=num(SCN.length-1)+' '+(lang==='ar'?'مشاهد':'scenes')+' · '+gr.map(function(g){return g.n}).join(lang==='ar'?' ثم ':' then ');
   var ti='';for(var j=0;j<SCN.length-1;j++){ti+='<b></b>'}
   document.getElementById('ties').innerHTML=ti;
   var rb=document.getElementById('restart');
@@ -312,11 +301,10 @@ function paint(){
   document.getElementById('next').disabled=(i===SCN.length-1);
   var s=SCN[i],mk=document.getElementById('mk');
   mk.setAttribute('transform','translate('+s.mk[0]+' '+s.mk[1]+')');
-  var dk=(i<4?0:(i<7?1:(i===7?2:3)));
+  var dk=(s.mkd==null?0:s.mkd);
   document.querySelectorAll('.mdot').forEach(function(d,k){d.classList.toggle('done',k<=dk)});
   document.getElementById('mnow').textContent=MKLAB[lang][dk];
-  var a=document.getElementById('stA'),b=document.getElementById('stB');
-  a.style.color=(i<4?'var(--gold)':'');b.style.color=(i>=4&&i<8?'var(--gold)':'');
+  document.querySelectorAll('#chaps b').forEach(function(b){b.classList.toggle('on',(+b.dataset.s)<=i)});
   var nx=SCN[i+1];if(nx&&nx.img){var p=new Image();p.src='images/journey/'+nx.img;}
   if(i>0)document.getElementById('hint').classList.add('gone');
 }
@@ -330,8 +318,6 @@ function setLang(l){
   document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
   document.querySelectorAll('[data-ar][data-en]').forEach(function(el){var v=el.getAttribute('data-'+lang);if(v!=null)el.textContent=v});
   document.getElementById('langBtn').textContent=(lang==='ar'?'English':'العربية');
-  document.getElementById('stA').textContent=(lang==='ar'?'إثيوبيا':'Ethiopia');
-  document.getElementById('stB').textContent=(lang==='ar'?'اليمن':'Yemen');
   document.getElementById('prevLbl').textContent=(lang==='ar'?'السابق':'Back');
   document.getElementById('nextLbl').textContent=(lang==='ar'?'التالي':'Next');
   document.querySelectorAll('.navbtn .ar').forEach(function(b){b.textContent=(lang==='ar'?'\u2190':'\u2192')});
