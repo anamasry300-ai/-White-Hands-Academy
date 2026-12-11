@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .track{display:flex;height:100%;will-change:transform;transition:transform .62s cubic-bezier(.22,.61,.36,1)}
 .scene{position:relative;flex:0 0 100%;margin:0;height:100%;overflow:hidden;direction:rtl}
 html[lang="en"] .scene{direction:ltr}
-.scene .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);
+.scene .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);
   transition:transform 9s linear;background:#171310}
 .scene.on .art{transform:scale(1)}
 .scene.teaser .scrim{background:linear-gradient(180deg,rgba(9,8,7,.86) 0%,rgba(9,8,7,.7) 38%,rgba(9,8,7,.92) 100%)}
@@ -50,7 +50,7 @@ html[lang="ar"] .endcard .ek{letter-spacing:.02em;font-size:.82rem;text-transfor
 .btn-line:hover{border-color:var(--gold);color:var(--gold)}
 .endcard .esrc{max-width:32rem;font-size:.72rem;line-height:1.65;color:rgba(243,236,225,.5);margin-top:4px}
 .scrim{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(9,8,7,.62) 0%,rgba(9,8,7,.06) 30%,rgba(9,8,7,.42) 58%,rgba(9,8,7,.93) 88%,#0b0a09 100%)}
+  background:linear-gradient(180deg,rgba(9,8,7,.34) 0%,rgba(9,8,7,0) 24%,rgba(9,8,7,0) 44%,rgba(9,8,7,.5) 72%,rgba(9,8,7,.88) 100%)}
 .cap{position:absolute;inset-inline:0;bottom:0;padding:0 var(--pad) 140px;max-width:860px;margin:0 auto}
 .place{display:block;font-size:.82rem;font-weight:700;letter-spacing:.02em;
   color:var(--gold);text-transform:none;margin-bottom:12px}
@@ -75,7 +75,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 /* ---------- top bar ---------- */
 .top{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;align-items:center;gap:10px;
   padding:calc(env(safe-area-inset-top,0px) + 14px) var(--pad) 12px;
-  background:linear-gradient(180deg,rgba(9,8,7,.72),rgba(9,8,7,0))}
+  background:linear-gradient(180deg,rgba(9,8,7,.42),rgba(9,8,7,0))}
 .brand-logo{height:26px;width:auto;display:block}
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.92rem;color:var(--cream);text-decoration:none}
 .bean{width:15px;height:21px;border-radius:50%;background:linear-gradient(145deg,#e8c070,#a87c28);transform:rotate(-12deg);flex:0 0 auto}
@@ -100,7 +100,7 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 
 /* ---------- rail ---------- */
 .rail{position:fixed;inset-inline:0;bottom:0;z-index:25;padding:0 var(--pad) calc(env(safe-area-inset-bottom,0px) + 16px);
-  background:linear-gradient(0deg,rgba(9,8,7,.92),rgba(9,8,7,.55) 60%,rgba(9,8,7,0))}
+  background:linear-gradient(0deg,rgba(9,8,7,.8),rgba(9,8,7,.32) 60%,rgba(9,8,7,0))}
 .stations{display:flex;justify-content:space-between;font-size:.66rem;font-weight:800;color:rgba(243,236,225,.5);
   letter-spacing:.06em;margin-bottom:7px}
 .stations b{color:var(--gold);font-weight:800}
@@ -201,35 +201,35 @@ html[lang="en"] .place{letter-spacing:.12em;text-transform:uppercase;font-size:.
 <script>
 (function(){
 var SCN=[
- {img:'01-goats-dusk.jpg',pos:'78% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+ {img:'01-goats-dusk',pos:'78% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
   place:{ar:'إثيوبيا · هضبة كافا',en:'Ethiopia · the Kafa highlands'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
   line:{ar:'في هضبة إثيوبية، رأى راعٍ صغير ماعزه تنطّ بعد حبّات حمراء. توقّف ينظر، ثم لاحظ شيئًا آخر: <em>الماعز لم تنم تلك الليلة</em>.',
         en:'On an Ethiopian slope a young goatherd watched his goats leap after red berries. He stopped to look, then noticed something else: <em>the goats did not sleep that night</em>.'},
   src:{ar:'أقدم نسخة مطبوعة من حكاية الماعز ظهرت في روما سنة ١٦٧١، والراعي فيها بلا اسم — فهي أسطورة، لا سجل.',
        en:'The oldest printed version of the goat story appeared in Rome in 1671, with no name for the herder, so it is a legend, not a record.'},
   url:'https://www.snopes.com/fact-check/coffee-discovered-dancing-goats/',sl:{ar:'Snopes',en:'Snopes'}},
- {img:'02-door.jpg',pos:'38% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+ {img:'02-door',pos:'38% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
   place:{ar:'إثيوبيا · باب الدير',en:'Ethiopia · the monastery door'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
   line:{ar:'حمل الحبّات إلى رهبان الدير. قالوا: لا نعرفها. لكن الراهب الأكبر كان يعرف شيئًا عن السهر، <em>فأخذه من كتفه إلى الداخل</em>.',
         en:'He carried the berries to the monks. They did not know them. But the eldest monk knew something about staying awake, <em>and led him inside by the shoulder</em>.'},
   src:{ar:'الحكاية كلها من مجمّع حكايات القهوة الأولى (Coffearium) — أسطورة شعبية، لا وثيقة.',
        en:'The whole tale comes from Coffearium\u2019s collection of early coffee legends. A folk story, not a document.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'03-ashes.jpg',pos:'50% 42%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+ {img:'03-ashes',pos:'50% 42%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
   place:{ar:'إثيوبيا · الرماد',en:'Ethiopia · the ashes'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
   line:{ar:'رموها في النار لتختفي. في الصباح كان في الرماد شيء أسود ما زال يشمّ. <em>لم يجرؤ أحد أن يلمسه… إلا واحد</em>.',
         en:'They threw them into the fire to make them disappear. In the morning something black in the ashes still smelled of it. <em>Nobody dared touch it. Except one</em>.'},
   src:{ar:'نفس المصدر: الحكاية تروي أن الرهبان حاولوا حرق الحبّات فانقلب الرماد إلى رائحة.',
        en:'Same source: in the tale the monks tried to burn the beans, and the ashes turned into a scent.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'04-cup.jpg',pos:'46% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
+ {img:'04-cup',pos:'46% 50%',mk:[52,123.5],mkd:0,ep:1,ch:{ar:'كفا',en:'Kafa'},
   place:{ar:'إثيوبيا · أول فنجان',en:'Ethiopia · the first cup'},yr:{ar:'حكاية بلا تاريخ',en:'a tale with no date'},ev:'legend',
   line:{ar:'سحقوها، وصبّوا عليها الماء في إناء طين، وشربوا. الحكاية نفسها لم تُكتب إلا سنة ١٦٧١ — <em>فمن رواها كل هذه القرون؟</em>',
         en:'They crushed it, poured water over it in a clay pot, and drank. The tale itself was not written down until 1671, so <em>who carried it all those centuries?</em>'},
   src:{ar:'لا يوجد تسجيل للحكاية قبل ١٦٧١، واسم «كلدي» ظهر في نص فرنسي سنة ١٨٨٢.',
        en:'There is no record of the story before 1671, and the name \u201cKaldi\u201d first appears in a French text of 1882.'},
   url:'https://coffearium.org/entries/where-coffee-comes-from-legends-and-evidence/',sl:{ar:'Coffearium',en:'Coffearium'}},
- {img:'05-night.jpg',pos:'50% 46%',mk:[106.7,83.5],mkd:1,ep:2,ch:{ar:'اليمن',en:'Yemen'},
+ {img:'05-night',pos:'50% 46%',mk:[106.7,83.5],mkd:1,ep:2,ch:{ar:'اليمن',en:'Yemen'},
   place:{ar:'اليمن · ليل الصوفية',en:'Yemen · a Sufi night'},yr:{ar:'القرن ١٥',en:'15th century'},ev:'doc',
   line:{ar:'في ليل اليمن، احتاج أناس إلى أن يبقوا مستيقظين حتى الفجر. وجدوا شرابًا يفعل ذلك. وبعد سنوات، صار في المدينة مكان اسمه المقهى — <em>وهناك بدأ الخطر</em>.',
         en:'In a Yemeni night, people needed to stay awake until dawn. They found a drink that did it. A few years later the city had a place called the coffeehouse, <em>and that is where the danger started</em>.'},
@@ -253,8 +253,8 @@ function build(){
   var h='';
   SCN.forEach(function(s,k){
     h+='<figure class="scene'+(s.teaser?' teaser':'')+'" data-k="'+k+'">';
-    if(s.teaser){h+='<img class="art" src="img/08-mocha.jpg" alt="" loading="lazy" decoding="async">';}
-    else{h+='<img class="art" src="img/'+s.img+'" alt="" style="object-position:'+(s.pos||'50% 50%')+'" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';}
+    if(s.teaser){h+='<img class="art" src="img/08-mocha-1800.webp" srcset="img/08-mocha-1200.webp 1200w,img/08-mocha-1800.webp 1800w,img/08-mocha-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">';}
+    else{h+='<img class="art" src="img/'+s.img+'-1800.webp" srcset="img/'+s.img+'-1200.webp 1200w,img/'+s.img+'-1800.webp 1800w,img/'+s.img+'-2400.webp 2400w" sizes="100vw" alt="" style="object-position:'+(s.pos||'50% 50%')+'" '+(k<2?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';}
     h+='<div class="scrim"></div>';
     if(s.ev){var m=MARK[s.ev];h+='<div class="badge b-'+s.ev+'"><i></i>'+T({ar:m.ar,en:m.en})+'</div>';}
     if(s.teaser){
