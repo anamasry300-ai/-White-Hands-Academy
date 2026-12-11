@@ -1,0 +1,927 @@
+[
+ {
+  "n": 6,
+  "img": "06-mocha",
+  "pos": "50% 50%",
+  "mk": [
+   110,
+   80
+  ],
+  "mkd": 1,
+  "ep": 2,
+  "ch": {
+   "ar": "اليمن",
+   "en": "Yemen"
+  },
+  "place": {
+   "ar": "اليمن · ميناء المخا",
+   "en": "Yemen · the port of Mocha"
+  },
+  "yr": {
+   "ar": "القرن ١٦",
+   "en": "16th century"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "خرج البن من اليمن إلى العالم عبر ميناء المخا، حتى صار اسم الميناء نفسه يعني القهوة في أسواق بعيدة. والسؤال الذي سافر مع كل شحنة: <em>من يستطيع أن يزرعها خارج اليمن؟</em>",
+   "en": "Coffee left Yemen through the port of Mocha, until the port’s own name meant coffee in distant markets. And one question travelled with every shipment: <em>who can grow it outside Yemen?</em>"
+  },
+  "src": {
+   "ar": "أقدم أدلة موثوقة على شرب القهوة من اليمن، وزراعة الأرابيكا بدأت هناك في القرنين ١٥ و١٦؛ واسم المخا انتقل إلى الشراب نفسه.",
+   "en": "The earliest credible evidence of coffee drinking comes from Yemen, where arabica cultivation began in the 15th and 16th centuries; the port’s name became the drink’s name."
+  },
+  "url": "https://en.wikipedia.org/wiki/Qahwah",
+  "sl": {
+   "ar": "Wikipedia: Qahwah",
+   "en": "Wikipedia: Qahwah"
+  }
+ },
+ {
+  "n": 7,
+  "img": "07-qahwa",
+  "pos": "50% 48%",
+  "mk": [
+   104,
+   77
+  ],
+  "mkd": 1,
+  "ep": 2,
+  "ch": {
+   "ar": "اليمن",
+   "en": "Yemen"
+  },
+  "place": {
+   "ar": "اليمن · المقهى الأول",
+   "en": "Yemen · the first coffeehouse"
+  },
+  "yr": {
+   "ar": "القرن ١٥",
+   "en": "15th century"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "في المدينة صار للناس مكان اسمه المقهى: مقاعد، وشراب يبقي العين مفتوحة، وكلام لا ينتهي. ولأن الكلام لا ينتهي، <em>بدأ الحكّام يسمعون</em>.",
+   "en": "In the city people got a place called the coffeehouse: seats, a drink that keeps the eye open, and talk that never ends. And because the talk never ends, <em>rulers started listening</em>."
+  },
+  "src": {
+   "ar": "المقاهي كانت قائمة وتجمع الناس قبل ١٥١١ بحسب المصادر التي قرأناها؛ القرار نفسه دليل على وجودها.",
+   "en": "Coffeehouses already existed and drew crowds before 1511 according to the sources we read; the ban itself is evidence they existed."
+  },
+  "url": "https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/",
+  "sl": {
+   "ar": "Medievalists.net",
+   "en": "Medievalists.net"
+  }
+ },
+ {
+  "n": 8,
+  "img": "08-terrace",
+  "pos": "50% 50%",
+  "mk": [
+   100,
+   74
+  ],
+  "mkd": 1,
+  "ep": 2,
+  "ch": {
+   "ar": "اليمن",
+   "en": "Yemen"
+  },
+  "place": {
+   "ar": "اليمن · شتلة محروسة",
+   "en": "Yemen · a guarded seedling"
+  },
+  "yr": {
+   "ar": "القرن ١٥–١٦",
+   "en": "15th to 16th century"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "اليمن أمسك البن بيد واحدة: زراعة على المصاطب، وتجارة من ميناء واحد. وحين تُمنع شتلة من الخروج، <em>يظهر دائماً من يحاول تهريبها</em>.",
+   "en": "Yemen held coffee in one hand: terrace farming and a single port. And when a seedling is forbidden to leave, <em>someone always tries to carry it out</em>."
+  },
+  "src": {
+   "ar": "دراسة الجينوم تتفق مع المصادر على أن زراعة الأرابيكا بدأت في اليمن في القرنين ١٥ و١٦.",
+   "en": "The genome study agrees with the sources that arabica cultivation began in Yemen in the 15th and 16th centuries."
+  },
+  "url": "https://en.wikipedia.org/wiki/Qahwah",
+  "sl": {
+   "ar": "Wikipedia: Qahwah",
+   "en": "Wikipedia: Qahwah"
+  }
+ },
+ {
+  "n": 9,
+  "img": "09-mecca",
+  "pos": "50% 45%",
+  "mk": [
+   95,
+   72
+  ],
+  "mkd": 2,
+  "ep": 3,
+  "ch": {
+   "ar": "مكة والقاهرة",
+   "en": "Mecca and Cairo"
+  },
+  "place": {
+   "ar": "مكة · يونيو ١٥١١",
+   "en": "Mecca · June 1511"
+  },
+  "yr": {
+   "ar": "١٥١١",
+   "en": "1511"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "في يونيو ١٥١١ أصدر محتسب مكة قراراً بمنع القهوة، بعد بلاغات عن مجالس في المقاهي تشبه الحانات. <em>والقرار لم يكن النهاية، كان أول محاكمة للقهوة</em>.",
+   "en": "In June 1511 Mecca’s market inspector banned coffee, after reports of gatherings in coffeehouses that looked like taverns. <em>The ruling was not the end. It was coffee’s first trial</em>."
+  },
+  "src": {
+   "ar": "قرار ١٥١١ موثّق في المصادر التي قرأناها؛ لكن لا يوجد مصدر يثبت أن مكة كان فيها أول مقهى في العالم.",
+   "en": "The 1511 decision is documented in the sources we read; no source we found proves Mecca had the world’s first coffeehouse."
+  },
+  "url": "https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/",
+  "sl": {
+   "ar": "Medievalists.net",
+   "en": "Medievalists.net"
+  }
+ },
+ {
+  "n": 10,
+  "img": "10-debate",
+  "pos": "50% 50%",
+  "mk": [
+   94,
+   70
+  ],
+  "mkd": 2,
+  "ep": 3,
+  "ch": {
+   "ar": "مكة والقاهرة",
+   "en": "Mecca and Cairo"
+  },
+  "place": {
+   "ar": "مكة · مجلس النظر",
+   "en": "Mecca · the council"
+  },
+  "yr": {
+   "ar": "١٥١١",
+   "en": "1511"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "جمعوا الفقهاء والأطباء لينظروا في الشراب: مسكر أم منبّه؟ وكل من جلس في ذلك المجلس كان يعرف أن الحكم سيحدد مصير كل مقهى بعده. <em>والنقاش لم ينتهِ في مكة</em>.",
+   "en": "They gathered jurists and physicians to judge the drink: intoxicant or stimulant? Everyone in that room knew the verdict would decide the fate of every coffeehouse after it. <em>The argument did not end in Mecca</em>."
+  },
+  "src": {
+   "ar": "المصدر يصف مجلس النظر والنقاش بين الفقهاء والأطباء في ١٥١١.",
+   "en": "The source describes the 1511 council and the argument between jurists and physicians."
+  },
+  "url": "https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/",
+  "sl": {
+   "ar": "Medievalists.net",
+   "en": "Medievalists.net"
+  }
+ },
+ {
+  "n": 11,
+  "img": "11-cairo",
+  "pos": "50% 50%",
+  "mk": [
+   92,
+   68
+  ],
+  "mkd": 2,
+  "ep": 3,
+  "ch": {
+   "ar": "مكة والقاهرة",
+   "en": "Mecca and Cairo"
+  },
+  "place": {
+   "ar": "القاهرة · العاصمة",
+   "en": "Cairo · the capital"
+  },
+  "yr": {
+   "ar": "نحو ١٥١٠",
+   "en": "c. 1510"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "وصل النزاع إلى القاهرة، عاصمة الدولة المملوكية، حيث كان القرار يُتخذ على مستوى أعلى. وفي أزقة المدينة كان ناس يشربون القهوة وهم ينتظرون الحكم. <em>وما جاء الحكم كما توقّعوا</em>.",
+   "en": "The dispute reached Cairo, capital of the Mamluk state, where decisions were made at a higher level. In the alleys people drank coffee while they waited for the verdict. <em>The verdict was not what they expected</em>."
+  },
+  "src": {
+   "ar": "دراسة أكاديمية عن وصول القهوة إلى القاهرة في العقد الأول من القرن ١٦، وأن نزاع ١٥١١ بلغ العاصمة المملوكية.",
+   "en": "An academic study dates coffee’s arrival in Cairo to the first decade of the 16th century, and the 1511 dispute reached the Mamluk capital."
+  },
+  "url": "https://doi.org/10.15002/00014518",
+  "sl": {
+   "ar": "doi 10.15002/00014518",
+   "en": "doi 10.15002/00014518"
+  }
+ },
+ {
+  "n": 12,
+  "img": "12-ban-again",
+  "pos": "50% 50%",
+  "mk": [
+   88,
+   64
+  ],
+  "mkd": 2,
+  "ep": 3,
+  "ch": {
+   "ar": "مكة والقاهرة",
+   "en": "Mecca and Cairo"
+  },
+  "place": {
+   "ar": "المنع يتكرر",
+   "en": "The ban returns"
+  },
+  "yr": {
+   "ar": "١٥١١ وما بعدها",
+   "en": "1511 and after"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "القهوة مُنعت أكثر من مرة: في مكة، ثم في القاهرة، ثم في إسطنبول بعد قرن. وكل مرة يُغلق باب، يُفتح بعده. <em>لماذا تعود دائماً؟</em>",
+   "en": "Coffee was banned more than once: in Mecca, then in Cairo, then in Istanbul a century later. Every time a door closed, it opened again. <em>Why does it always come back?</em>"
+  },
+  "src": {
+   "ar": "المصادر التي قرأناها تسجّل قرار ١٥١١ ومنعاً لاحقاً في الدولة العثمانية، ولا تعطي قراراً نهائياً واحداً بل سلسلة منع وعودة.",
+   "en": "The sources we read record the 1511 decision and later Ottoman bans. They give no single final verdict, but a series of bans and returns."
+  },
+  "url": "https://www.medievalists.net/2025/09/brewing-controversy-how-coffee-sparked-fierce-debate-in-the-16th-century/",
+  "sl": {
+   "ar": "Medievalists.net",
+   "en": "Medievalists.net"
+  }
+ },
+ {
+  "n": 13,
+  "img": "13-istanbul",
+  "pos": "50% 50%",
+  "mk": [
+   86,
+   60
+  ],
+  "mkd": 3,
+  "ep": 4,
+  "ch": {
+   "ar": "إسطنبول",
+   "en": "Istanbul"
+  },
+  "place": {
+   "ar": "إسطنبول · تاختكالا",
+   "en": "Istanbul · Tahtakale"
+  },
+  "yr": {
+   "ar": "نحو ١٥٥٤",
+   "en": "c. 1554"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "بعد أربعين سنة تقريباً، دخل تاجران من حلب ودمشق إلى إسطنبول وفتحا أولى المقاهي في حي تاختكالا. <em>وخلال سنوات قليلة، كانت المدينة كلها تجلس في هذه الأماكن</em>.",
+   "en": "Some forty years later two merchants, from Aleppo and Damascus, opened the city’s first coffeehouses in Tahtakale. <em>Within a few years the whole city was sitting in them</em>."
+  },
+  "src": {
+   "ar": "المؤرخ العثماني بيچوي، وكتب بعد عقود، ذكر التاجرين حكيم وشمس والمقاهي في تاختكالا نحو ١٥٥٤.",
+   "en": "The Ottoman historian Peçevi, writing decades later, named the merchants Hakem and Shems and the Tahtakale coffeehouses around 1554."
+  },
+  "url": "https://thingshavehistory.com/posts/first-coffeehouse-constantinople/",
+  "sl": {
+   "ar": "Things Have History",
+   "en": "Things Have History"
+  }
+ },
+ {
+  "n": 14,
+  "img": "14-majlis",
+  "pos": "50% 50%",
+  "mk": [
+   84,
+   58
+  ],
+  "mkd": 3,
+  "ep": 4,
+  "ch": {
+   "ar": "إسطنبول",
+   "en": "Istanbul"
+  },
+  "place": {
+   "ar": "إسطنبول · المجلس",
+   "en": "Istanbul · the assembly"
+  },
+  "yr": {
+   "ar": "القرن ١٦",
+   "en": "16th century"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "في المقهى صار الناس يقرأون الأخبار ويتجادلون في الشعر والسياسة، ورجل بلا مال يستطيع أن يسمع أخبار المدينة كلها بكوب واحد. <em>وهذا بالضبط ما جعل الحكّام قلقين</em>.",
+   "en": "In the coffeehouse people read news and argued about poetry and politics, and a man with no money could hear the whole city’s news for one cup. <em>That is exactly what made rulers nervous</em>."
+  },
+  "src": {
+   "ar": "المصادر تصف مقاهي إسطنبول كمكان للقراءة والنقاش العام في القرن ١٦.",
+   "en": "The sources describe Istanbul’s coffeehouses as places of reading and public argument in the 16th century."
+  },
+  "url": "https://thingshavehistory.com/posts/first-coffeehouse-constantinople/",
+  "sl": {
+   "ar": "Things Have History",
+   "en": "Things Have History"
+  }
+ },
+ {
+  "n": 15,
+  "img": "15-crackdown",
+  "pos": "50% 45%",
+  "mk": [
+   82,
+   55
+  ],
+  "mkd": 3,
+  "ep": 4,
+  "ch": {
+   "ar": "إسطنبول",
+   "en": "Istanbul"
+  },
+  "place": {
+   "ar": "إسطنبول · الإغلاق",
+   "en": "Istanbul · the crackdown"
+  },
+  "yr": {
+   "ar": "القرن ١٧",
+   "en": "17th century"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "في سنوات صعبة أُغلقت المقاهي وصودرت أدواتها، لأن الكلام فيها صار أخطر من الشراب. <em>وهكذا عرف العالم أول رقابة على مكان اسمه مقهى</em>.",
+   "en": "In hard years coffeehouses were shut and their fittings seized, because the talk inside had become more dangerous than the drink. <em>The world got its first censorship of a room called a coffeehouse</em>."
+  },
+  "src": {
+   "ar": "المصادر التي قرأناها تسجّل إغلاقات ومنعاً للمقاهي في الدولة العثمانية في القرن ١٧.",
+   "en": "The sources we read record closures and bans of coffeehouses in the Ottoman state in the 17th century."
+  },
+  "url": "https://www.hurriyetdailynews.com/coffee-and-coffeehouses-among-the-ottomans-76123",
+  "sl": {
+   "ar": "Hurriyet Daily News",
+   "en": "Hurriyet Daily News"
+  }
+ },
+ {
+  "n": 16,
+  "img": "16-turkish",
+  "pos": "50% 50%",
+  "mk": [
+   80,
+   50
+  ],
+  "mkd": 3,
+  "ep": 4,
+  "ch": {
+   "ar": "إسطنبول",
+   "en": "Istanbul"
+  },
+  "place": {
+   "ar": "إسطنبول · الطريقة",
+   "en": "Istanbul · the method"
+  },
+  "yr": {
+   "ar": "٢٠١٣",
+   "en": "2013"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "الطريقة نفسها صارت تقاليد: ركوة على النار، رغوة، وفنجان صغير. اليونسكو سجّلت ثقافة القهوة التركية سنة ٢٠١٣. <em>ومن هذه المدينة تعبر القهوة إلى أوروبا</em>.",
+   "en": "The method itself became tradition: a pot on the fire, foam, and a small cup. UNESCO listed Turkish coffee culture in 2013. <em>And from this city coffee crosses into Europe</em>."
+  },
+  "src": {
+   "ar": "اليونسكو سجّلت «ثقافة القهوة التركية وتقاليدها» في قائمة التراث غير المادي سنة ٢٠١٣.",
+   "en": "UNESCO inscribed Turkish coffee culture and tradition on its intangible heritage list in 2013."
+  },
+  "url": "https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645",
+  "sl": {
+   "ar": "UNESCO",
+   "en": "UNESCO"
+  }
+ },
+ {
+  "n": 17,
+  "img": "17-venice",
+  "pos": "50% 50%",
+  "mk": [
+   74,
+   50
+  ],
+  "mkd": 4,
+  "ep": 5,
+  "ch": {
+   "ar": "أوروبا",
+   "en": "Europe"
+  },
+  "place": {
+   "ar": "البندقية · المصادر تختلف",
+   "en": "Venice · sources disagree"
+  },
+  "yr": {
+   "ar": "من ١٦٣٢ إلى ١٦٤٧",
+   "en": "1632 to 1647"
+  },
+  "ev": "contested",
+  "line": {
+   "ar": "كلمة caffè ظهرت في البندقية سنة ١٥٧٠. أما أول مقهى في أوروبا، فالمصادر تختلف: ليفورنو ١٦٣٢، البندقية ١٦٤٠، أو ١٦٤٧. <em>وثلاثة تواريخ تعني أن أحداً لا يملك الوثيقة الحاسمة</em>.",
+   "en": "The word caffè appears in Venice in 1570. Europe’s first coffeehouse is another matter: Livorno 1632, Venice 1640, or 1647. <em>Three dates mean nobody holds the decisive document</em>."
+  },
+  "src": {
+   "ar": "ويكيبيديا تذكر ليفورنو ١٦٣٢ أو البندقية ١٦٤٠، وموقع مدينة فيينا الرسمي يقول البندقية ١٦٤٧.",
+   "en": "Wikipedia lists Livorno 1632 or Venice 1640; the City of Vienna’s own site says Venice 1647."
+  },
+  "url": "https://en.wikipedia.org/wiki/Coffeehouse",
+  "sl": {
+   "ar": "Wikipedia: Coffeehouse",
+   "en": "Wikipedia: Coffeehouse"
+  }
+ },
+ {
+  "n": 18,
+  "img": "18-london",
+  "pos": "50% 50%",
+  "mk": [
+   72,
+   48
+  ],
+  "mkd": 4,
+  "ep": 5,
+  "ch": {
+   "ar": "أوروبا",
+   "en": "Europe"
+  },
+  "place": {
+   "ar": "لندن · كورنهيل",
+   "en": "London · Cornhill"
+  },
+  "yr": {
+   "ar": "نحو ١٦٥٢",
+   "en": "c. 1652"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "في فناء كنيسة سانت مايكل كورنهيل بنى باسكوا روزي كوخاً صغيراً، وبدأ يبيع شراباً أسود، ونشر ورقة يقول فيها إنه «فضيلة». <em>وفي سنوات، صار في لندن مئات الأماكن مثله</em>.",
+   "en": "In the churchyard of St Michael Cornhill, Pasqua Rosee built a small shed, began selling a black drink, and published a handbill calling it a virtue. <em>Within years London had hundreds of such places</em>."
+  },
+  "src": {
+   "ar": "قاموس أكسفورد للسير الوطنية يوثّق باسكوا روزي ومقهى كورنهيل حوالي ١٦٥٢، وورقة «فضيلة شراب القهوة».",
+   "en": "The Oxford DNB documents Pasqua Rosee, the Cornhill coffeehouse around 1652, and the handbill on the virtue of the coffee drink."
+  },
+  "url": "https://blog.oup.com/2012/10/pasqua-rosee-and-the-coffee-shop/",
+  "sl": {
+   "ar": "Oxford DNB blog",
+   "en": "Oxford DNB blog"
+  }
+ },
+ {
+  "n": 19,
+  "img": "19-penny",
+  "pos": "50% 50%",
+  "mk": [
+   70,
+   46
+  ],
+  "mkd": 4,
+  "ep": 5,
+  "ch": {
+   "ar": "أوروبا",
+   "en": "Europe"
+  },
+  "place": {
+   "ar": "لندن · جامعات الفلس",
+   "en": "London · penny universities"
+  },
+  "yr": {
+   "ar": "القرن ١٧",
+   "en": "17th century"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "بنس واحد يدخلك مقهى، فتسمع نقاشاً في الفلسفة والسياسة والتجارة. سمّوها «جامعات الفلس». <em>وفي ١٦٧٥ قرر الملك أن هذا كثير</em>.",
+   "en": "One penny got you into a coffeehouse, and you heard argument about philosophy, politics and trade. They called them penny universities. <em>In 1675 the king decided that was too much</em>."
+  },
+  "src": {
+   "ar": "المصادر تصف مقاهي لندن كمكان للنقاش العام، وتذكر لقب «جامعات الفلس».",
+   "en": "The sources describe London’s coffeehouses as places of public argument, and record the name penny universities."
+  },
+  "url": "https://en.wikipedia.org/wiki/Coffeehouse",
+  "sl": {
+   "ar": "Wikipedia: Coffeehouse",
+   "en": "Wikipedia: Coffeehouse"
+  }
+ },
+ {
+  "n": 20,
+  "img": "20-proclamation",
+  "pos": "50% 45%",
+  "mk": [
+   68,
+   44
+  ],
+  "mkd": 4,
+  "ep": 5,
+  "ch": {
+   "ar": "أوروبا",
+   "en": "Europe"
+  },
+  "place": {
+   "ar": "لندن · ٢٩ ديسمبر ١٦٧٥",
+   "en": "London · 29 December 1675"
+  },
+  "yr": {
+   "ar": "١٦٧٥",
+   "en": "1675"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "في ٢٩ ديسمبر ١٦٧٥ أصدر تشارلز الثاني إعلاناً بإغلاق المقاهي. الغضب كان أسرع من التنفيذ، <em>وبعد أيام قليلة سُحب الإعلان</em>.",
+   "en": "On 29 December 1675 Charles II issued a proclamation closing the coffeehouses. The uproar moved faster than enforcement, <em>and within days the proclamation was withdrawn</em>."
+  },
+  "src": {
+   "ar": "نص الإعلان الملكي ١٦٧٥ محفوظ، وسحب القرار بعد أيام موثّق في المصادر التي قرأناها.",
+   "en": "The text of the 1675 royal proclamation survives, and the sources we read record its withdrawal days later."
+  },
+  "url": "https://quod.lib.umich.edu/e/eebo2/B19975.0001.001/1:1?rgn=div1&view=fulltext",
+  "sl": {
+   "ar": "Proclamation, 1675",
+   "en": "Proclamation, 1675"
+  }
+ },
+ {
+  "n": 21,
+  "img": "21-lloyds",
+  "pos": "50% 50%",
+  "mk": [
+   66,
+   42
+  ],
+  "mkd": 4,
+  "ep": 5,
+  "ch": {
+   "ar": "أوروبا",
+   "en": "Europe"
+  },
+  "place": {
+   "ar": "لندن · مقهى لويد",
+   "en": "London · Lloyd’s"
+  },
+  "yr": {
+   "ar": "١٦٨٨",
+   "en": "1688"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "في ١٦٨٨ ورد اسم مقهى إدوارد لويد في «لندن غازيت». من مقهى يجتمع فيه أصحاب السفن خرج سوق التأمين الذي ما زال اسمه لويدز. <em>قهوة صنعت سوقاً</em>.",
+   "en": "In 1688 Edward Lloyd’s coffee house was first named in the London Gazette. From a room where shipowners met came the insurance market that still carries his name. <em>A coffeehouse built a market</em>."
+  },
+  "src": {
+   "ar": "موقع لويدز نفسه يوثّق أصل المؤسسة من مقهى إدوارد لويد، وورود الاسم في لندن غازيت ١٦٨٨.",
+   "en": "Lloyd’s own history page documents the market’s origin in Edward Lloyd’s coffee house and the name’s appearance in the London Gazette in 1688."
+  },
+  "url": "https://www.lloyds.com/about-lloyds/history/coffee-and-commerce",
+  "sl": {
+   "ar": "Lloyd’s",
+   "en": "Lloyd’s"
+  }
+ },
+ {
+  "n": 22,
+  "img": "22-vienna",
+  "pos": "50% 50%",
+  "mk": [
+   72,
+   52
+  ],
+  "mkd": 4,
+  "ep": 5,
+  "ch": {
+   "ar": "أوروبا",
+   "en": "Europe"
+  },
+  "place": {
+   "ar": "فيينا · ١٦٨٣",
+   "en": "Vienna · 1683"
+  },
+  "yr": {
+   "ar": "١٦٨٣",
+   "en": "1683"
+  },
+  "ev": "contested",
+  "line": {
+   "ar": "الأسطورة تقول إن أكياس البن تُركت بعد الحصار، وإن كولشيتسكي حصل على رخصة أول مقهى. لكن موقع مدينة فيينا نفسه يقول إن أول مقهى فتحه الأرمني ديوداتو، <em>وإن كولشيتسكي أسطورة</em>.",
+   "en": "The legend says sacks of coffee were left behind after the siege and Kolschitzky won the first café licence. But the City of Vienna’s own site says the Armenian Diodato opened the first coffeehouse, <em>and treats Kolschitzky as legend</em>."
+  },
+  "src": {
+   "ar": "موقع مدينة فيينا يصف حكاية كولشيتسكي كأسطورة، ويذكر ديوداتو كأول مقهى، وكرامرشس ١٧٢٠ كأول من قدّم الجرائد.",
+   "en": "The City of Vienna’s site calls the Kolschitzky story a legend, names Diodato’s as the first coffeehouse, and Kramersches (1720) as the first to offer newspapers."
+  },
+  "url": "https://www.wien.gv.at/en/leisure/viennese-coffee-culture",
+  "sl": {
+   "ar": "City of Vienna",
+   "en": "City of Vienna"
+  }
+ },
+ {
+  "n": 23,
+  "img": "23-java",
+  "pos": "50% 50%",
+  "mk": [
+   58,
+   60
+  ],
+  "mkd": 5,
+  "ep": 6,
+  "ch": {
+   "ar": "العالم الجديد",
+   "en": "New World"
+  },
+  "place": {
+   "ar": "جاوة · باتافيا",
+   "en": "Java · Batavia"
+  },
+  "yr": {
+   "ar": "١٦٩٦ – ١٧١١",
+   "en": "1696 to 1711"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "شتلات أرابيكا خرجت من اليمن إلى ملبار، ومنها إلى باتافيا (جاكرتا) سنة ١٦٩٦، وأول شحنة إلى أوروبا سنة ١٧١١. <em>اليمن لم يعد وحده</em>.",
+   "en": "Arabica seedlings left Yemen for Malabar, then reached Batavia (Jakarta) in 1696, and the first shipment to Europe followed in 1711. <em>Yemen was no longer alone</em>."
+  },
+  "src": {
+   "ar": "ويكيبيديا (مصدر ثانوي) تذكر ١٦٩٦ لوصول الشتلات إلى باتافيا و١٧١١ لأول شحنة تصدير.",
+   "en": "Wikipedia (a secondary source) gives 1696 for the seedlings reaching Batavia and 1711 for the first export shipment."
+  },
+  "url": "https://en.wikipedia.org/wiki/Coffee_production_in_Indonesia",
+  "sl": {
+   "ar": "Wikipedia: coffee in Indonesia",
+   "en": "Wikipedia: coffee in Indonesia"
+  }
+ },
+ {
+  "n": 24,
+  "img": "24-martinique",
+  "pos": "50% 50%",
+  "mk": [
+   48,
+   80
+  ],
+  "mkd": 5,
+  "ep": 6,
+  "ch": {
+   "ar": "العالم الجديد",
+   "en": "New World"
+  },
+  "place": {
+   "ar": "المارتينيك · ١٧٢٠",
+   "en": "Martinique · 1720"
+  },
+  "yr": {
+   "ar": "نحو ١٧٢٠",
+   "en": "c. 1720"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "عبر المحيط: ضابط فرنسي حمل شتلة إلى المارتينيك حوالي ١٧٢٠، وفي ١٧٢٨ وصلت نبتة واحدة إلى جامايكا، ومنها بدأ بن بلو ماونتن. <em>نبتة واحدة تكفي لتبدأ سلالة</em>.",
+   "en": "Across the ocean: a French officer carried a seedling to Martinique around 1720, and in 1728 a single plant reached Jamaica, where Blue Mountain coffee began. <em>One plant is enough to start a line</em>."
+  },
+  "src": {
+   "ar": "Coffee Review يوثّق رحلة دو كلييو إلى المارتينيك، وتاريخ بن بلو ماونتن يذكر نبتة ١٧٢٨ إلى جامايكا.",
+   "en": "Coffee Review documents de Clieu’s voyage to Martinique, and Blue Mountain’s history records the 1728 plant to Jamaica."
+  },
+  "url": "https://www.coffeereview.com/coffee-reference/coffee-basics/coffee-history/from-europe-to-the-caribbean/",
+  "sl": {
+   "ar": "Coffee Review",
+   "en": "Coffee Review"
+  }
+ },
+ {
+  "n": 25,
+  "img": "25-brazil",
+  "pos": "50% 50%",
+  "mk": [
+   40,
+   92
+  ],
+  "mkd": 5,
+  "ep": 6,
+  "ch": {
+   "ar": "العالم الجديد",
+   "en": "New World"
+  },
+  "place": {
+   "ar": "البرازيل · ١٧٢٧",
+   "en": "Brazil · 1727"
+  },
+  "yr": {
+   "ar": "١٧٢٧",
+   "en": "1727"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "في ١٧٢٧ وصل البن إلى البرازيل من غويانا الفرنسية. ومع ذلك، لم تصدّر البرازيل كميات معتبرة إلا بعد نحو ثمانين سنة. <em>ثمانون سنة بين الوصول والسيطرة</em>.",
+   "en": "In 1727 coffee reached Brazil from French Guiana. Even so, Brazil took nearly eighty years to export meaningful amounts. <em>Eighty years between arrival and command</em>."
+  },
+  "src": {
+   "ar": "الأرشيف الوطني البرازيلي يوثّق وصول البن ١٧٢٧، وستيفن توبيك يقدّر أن التصدير المعتبر تأخر نحو ٨٠ سنة.",
+   "en": "Brazil’s National Archive documents coffee’s arrival in 1727, and Steven Topik estimates meaningful exports came about 80 years later."
+  },
+  "url": "https://historialuso.arquivonacional.gov.br/index.php/historia-luso-brasileira/assuntos/brasil/caminhos-do-caf%C3%A9",
+  "sl": {
+   "ar": "Arquivo Nacional",
+   "en": "Arquivo Nacional"
+  }
+ },
+ {
+  "n": 26,
+  "img": "26-milan",
+  "pos": "50% 50%",
+  "mk": [
+   74,
+   50
+  ],
+  "mkd": 6,
+  "ep": 7,
+  "ch": {
+   "ar": "الآلة",
+   "en": "The machine"
+  },
+  "place": {
+   "ar": "ميلانو · الإسبريسو خطوة خطوة",
+   "en": "Milan · espresso, step by step"
+  },
+  "yr": {
+   "ar": "١٨٨٤ – ١٩٦١",
+   "en": "1884 to 1961"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "١٨٨٤ موريوندو، ١٩٠١ بيتسيرا، ١٩٣٨ جاجيا بالرافعة وأول كريما، ١٩٦١ فايما E61 بمضخة. <em>لم يخترعه أحد في يوم واحد</em>.",
+   "en": "1884 Moriondo, 1901 Bezzera, 1938 Gaggia’s lever and the first crema, 1961 the Faema E61 with a motor pump. <em>Nobody invented it in a single day</em>."
+  },
+  "src": {
+   "ar": "الجمعية الإيطالية لتاريخ الإسبريسو وجاجيا يوثّقان التسلسل: ١٨٨٤، ١٩٠١، ١٩٣٨، ١٩٦١.",
+   "en": "The Italian espresso history association and Gaggia document the sequence: 1884, 1901, 1938, 1961."
+  },
+  "url": "https://www.aeki-aice.org/en/history-of-espresso/",
+  "sl": {
+   "ar": "AEKI",
+   "en": "AEKI"
+  }
+ },
+ {
+  "n": 27,
+  "img": "27-waves",
+  "pos": "50% 50%",
+  "mk": [
+   96,
+   44
+  ],
+  "mkd": 6,
+  "ep": 7,
+  "ch": {
+   "ar": "الآلة",
+   "en": "The machine"
+  },
+  "place": {
+   "ar": "بيركلي · ١٩٦٦",
+   "en": "Berkeley · 1966"
+  },
+  "yr": {
+   "ar": "١٩٦٦ – ١٩٨٢",
+   "en": "1966 to 1982"
+  },
+  "ev": "doc",
+  "line": {
+   "ar": "١٩٦٦ بيتس في بيركلي، ١٩٧٤ كنوتسن تصوغ «القهوة المختصة»، ١٩٨٢ تأسيس SCAA. <em>ثم جاء من قال إن الفنجان يمكن قياسه</em>.",
+   "en": "1966 Peet’s in Berkeley, 1974 Knutsen coins specialty coffee, 1982 the SCAA is founded. <em>Then came the people who said a cup could be measured</em>."
+  },
+  "src": {
+   "ar": "مكتبة UC Davis توثّق الموجة الثانية، وSprudge يذكر كنوتسن ١٩٧٤ وتأسيس SCAA ١٩٨٢.",
+   "en": "UC Davis Library documents the second wave; Sprudge records Knutsen in 1974 and the SCAA in 1982."
+  },
+  "url": "https://sprudge.com/what-is-specialty-coffee-180293.html",
+  "sl": {
+   "ar": "Sprudge",
+   "en": "Sprudge"
+  }
+ },
+ {
+  "n": 28,
+  "img": "28-third",
+  "pos": "50% 50%",
+  "mk": [
+   120,
+   60
+  ],
+  "mkd": 6,
+  "ep": 7,
+  "ch": {
+   "ar": "الآلة",
+   "en": "The machine"
+  },
+  "place": {
+   "ar": "الموجة الثالثة",
+   "en": "The third wave"
+  },
+  "yr": {
+   "ar": "١٩٩٩ – ٢٠١٦",
+   "en": "1999 to 2016"
+  },
+  "ev": "contested",
+  "line": {
+   "ar": "عجلة النكهات صدرت ١٩٩٥ وحُدّثت ٢٠١٦. و«الموجة الثالثة» تُنسب لروثجيب ٢٠٠٣، لكن كاسل استخدم العبارة في ديسمبر ١٩٩٩. <em>من قالها أولاً؟ المصادر لا تتفق</em>.",
+   "en": "The flavor wheel appeared in 1995 and was updated in 2016. The third wave is credited to Rothgeb in 2003, but Castle used the phrase in December 1999. <em>Who said it first? The sources disagree</em>."
+  },
+  "src": {
+   "ar": "ويكيبيديا تتابع تاريخ المصطلح: كاسل ديسمبر ١٩٩٩ وروثجيب ٢٠٠٣. عجلة SCA ١٩٩٥ وتحديث ٢٠١٦.",
+   "en": "Wikipedia traces the term: Castle in December 1999 and Rothgeb in 2003. The SCA wheel dates to 1995, updated in 2016."
+  },
+  "url": "https://en.wikipedia.org/wiki/Third_wave_of_coffee",
+  "sl": {
+   "ar": "Wikipedia: third wave",
+   "en": "Wikipedia: third wave"
+  }
+ },
+ {
+  "n": 29,
+  "img": "29-today",
+  "pos": "50% 50%",
+  "mk": [
+   140,
+   40
+  ],
+  "mkd": 7,
+  "ep": 8,
+  "ch": {
+   "ar": "اليوم",
+   "en": "Today"
+  },
+  "place": {
+   "ar": "العالم · ٢٠٢٣/٢٤",
+   "en": "The world · 2023/24"
+  },
+  "yr": {
+   "ar": "اليوم",
+   "en": "Today"
+  },
+  "ev": "contested",
+  "line": {
+   "ar": "توقعات منظمة القهوة الدولية لموسم ٢٠٢٣/٢٤: ١٧٨ مليون كيس، منها ١٠٢ مليون أرابيكا. وفيتنام ثاني أكبر منتج بعد أن كانت أقل من مليوني كيس في التسعينات. <em>وأنت تشرب واحداً من هذه الأكياس الآن</em>.",
+   "en": "The ICO forecast 178 million bags for 2023/24, 102 million of them arabica. Vietnam is now the second-largest producer, from under two million bags in the early 1990s. <em>You are drinking one of those bags right now</em>."
+  },
+  "src": {
+   "ar": "أرقام الإنتاج توقعات ICO لا أرقام نهائية؛ وملف فيتنام من ICO يوثّق قفزتها.",
+   "en": "Production figures are ICO forecasts, not final numbers; ICO’s Vietnam profile documents the jump."
+  },
+  "url": "https://www.comunicaffe.com/ico-sees-2023-24-world-production-at-178-million-bags-up-5-8-on-year/",
+  "sl": {
+   "ar": "ICO via Comunicaffe",
+   "en": "ICO via Comunicaffe"
+  }
+ },
+ {
+  "n": 30,
+  "img": "30-final",
+  "pos": "50% 50%",
+  "mk": [
+   150,
+   44
+  ],
+  "mkd": 7,
+  "ep": 8,
+  "ch": {
+   "ar": "اليوم",
+   "en": "Today"
+  },
+  "place": {
+   "ar": "فنجانك",
+   "en": "Your cup"
+  },
+  "yr": {
+   "ar": "الآن",
+   "en": "Now"
+  },
+  "ev": "contested",
+  "line": {
+   "ar": "حتى آخر تفصيلة مختلف عليها: الفلات وايت سيدني في الثمانينات، أو كوينزلاند أبكر، أو نيوزيلندا. من معزة على هضبة إلى فنجان في يدك، <em>ولا أحد يعرف أول من شرب</em>.",
+   "en": "Even the last detail is disputed: the flat white is Sydney in the 1980s, or earlier in Queensland, or New Zealand. From a goat on a hillside to the cup in your hand, <em>and nobody knows who drank first</em>."
+  },
+  "src": {
+   "ar": "تقرير ABC يتتبع أصل الفلات وايت بين سيدني وكوينزلاند ونيوزيلندا بلا حسم.",
+   "en": "An ABC report traces the flat white between Sydney, Queensland and New Zealand without a final answer."
+  },
+  "url": "https://www.abc.net.au/news/2024-04-03/who-invented-the-flat-white-queensland/103659040",
+  "sl": {
+   "ar": "ABC News",
+   "en": "ABC News"
+  }
+ }
+]
